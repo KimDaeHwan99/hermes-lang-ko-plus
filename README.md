@@ -36,6 +36,8 @@ hermes config set display.language ko
 
 Restart Desktop (and any running gateway) so it reloads the language list. Plugins are per profile: install the pack in the profile your Desktop backend runs, or pass `-p <profile>`.
 
+**Then turn on the Desktop half.** After a command-line install Desktop copies `desktop/plugin.js` into place but leaves it switched off, as it does for every package's Desktop half. Until you switch it on, the strings that live there (chat intro lines, the composer placeholder, sentences with optional parts) stay English. In Desktop open Agents → your agent → Plugins, find **Korean language pack (plus)** under *Runs in the app*, and turn its switch on. It takes effect at once and the choice is remembered. (Seen on Hermes Desktop 1.0.0, new interface.)
+
 ### Verify
 
 ```bash

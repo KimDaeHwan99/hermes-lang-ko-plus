@@ -36,6 +36,8 @@ hermes config set display.language ko
 
 언어 목록을 다시 읽도록 Desktop(과 실행 중인 게이트웨이)을 다시 시작하세요. 플러그인은 프로필별로 설치됩니다. Desktop 백엔드가 사용하는 프로필에 설치하거나 `-p <프로필>`을 붙이세요.
 
+**그다음 Desktop 쪽 절반을 켜세요.** 명령줄로 설치하면 Desktop이 `desktop/plugin.js`를 제자리에 복사하지만 꺼진 상태로 둡니다(모든 패키지의 Desktop 쪽 절반이 이렇게 동작합니다). 켜기 전까지는 그 안에 든 문자열(대화 인사말, 입력창 안내 문구, 선택적 부분이 있는 문장)이 영어로 남습니다. Desktop에서 에이전트 → 사용하는 에이전트 → Plugins를 열고, *Runs in the app* 아래의 **Korean language pack (plus)** 스위치를 켜세요. 바로 적용되며 선택은 기억됩니다. (Hermes Desktop 1.0.0, 새 인터페이스에서 확인)
+
 ### 확인
 
 ```bash
