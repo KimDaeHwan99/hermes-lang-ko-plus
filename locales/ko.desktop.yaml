@@ -3,7 +3,7 @@
 # where the redesigned interface words a key differently (i18n/redesign/en.ts), the Korean follows that wording.
 # One JSON-quoted "key": "value" pair per line, sorted by key. Function entries use positional {0}, {1}.
 # Entries that need code (branches, arrays, intro tables) live in desktop/plugin.js and are absent here.
-# 6016 entries.
+# 6017 entries.
 "agents.activeCount": "{0}개 활성"
 "agents.ageDays": "{0}일 전"
 "agents.ageHours": "{0}시간 전"
@@ -1028,6 +1028,7 @@
 "composer.commandDescs./goal": "달성할 때까지 에이전트가 여러 턴에 걸쳐 수행할 상시 목표 설정"
 "composer.commandDescs./handoff": "이 대화를 메시징 플랫폼으로 넘기기"
 "composer.commandDescs./hatch": "새 펫 생성 (펫 생성기 열기)"
+"composer.commandDescs./heartbeat": "대화가 쉬는 동안 이 대화에 다시 들어오는 반복 프롬프트 설정"
 "composer.commandDescs./help": "데스크톱 슬래시 명령 표시"
 "composer.commandDescs./import": "에이전트 아카이브를 새 에이전트로 가져오기"
 "composer.commandDescs./init": "저장소를 스캔해 AGENTS.md 프로젝트 지침 생성 또는 업데이트"

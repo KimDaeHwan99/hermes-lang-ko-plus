@@ -6,14 +6,14 @@ Korean (한국어) language pack for [Hermes Desktop](https://github.com/NousRes
 
 It has two halves that install as one plugin:
 
-- `locales/ko.desktop.yaml`: 6,016 plain-text strings.
+- `locales/ko.desktop.yaml`: 6,017 plain-text strings.
 - `desktop/plugin.js`: 59 entries that a YAML pack cannot express (sentences with optional parts, on/off wording, rotating placeholders, correct Korean particles after names) and the chat intro lines for all 15 personalities.
 
 ## Relation to hermes-lang-ko
 
 This pack is derived from [dandacompany/hermes-lang-ko](https://github.com/dandacompany/hermes-lang-ko) 0.2.4 by Dante Labs (MIT), which targets Hermes 0.22.5. Updates for newer Hermes versions were offered there as pull requests [#1](https://github.com/dandacompany/hermes-lang-ko/pull/1) (2026-10-25) and [#2](https://github.com/dandacompany/hermes-lang-ko/pull/2) and have had no maintainer response, so they are published here as a separate plugin. Everything here may be merged back into the original under the same license.
 
-Compared with hermes-lang-ko 0.2.4: 819 strings added, 752 revised, 176 removed (keys Hermes no longer has, or entries that moved into the Desktop half).
+Compared with hermes-lang-ko 0.2.4: 820 strings added, 752 revised, 176 removed (keys Hermes no longer has, or entries that moved into the Desktop half).
 
 Both packs register the language id `ko`. Install only one of them: remove `hermes-lang-ko` before installing this pack.
 
@@ -49,7 +49,7 @@ Measured against `apps/desktop/src/i18n/en.ts` at hermes-agent `7847a8e6cc` (6,1
 
 | | Entries |
 | --- | --- |
-| Translated in `ko.desktop.yaml` | 6,016 |
+| Translated in `ko.desktop.yaml` | 6,017 |
 | Translated in `desktop/plugin.js` | 59, plus the intro lines (15 personalities × 5, and 5 for custom personalities) |
 | Left identical to English on purpose | 75 (brand names, URLs, units and format-only patterns such as `${a} · ${b}`) |
 
@@ -74,7 +74,7 @@ Some screens of the redesigned interface keep their text in per-module tables th
 
 ## How it was reviewed
 
-Every entry was compared with its English source in two full passes (36 review batches, about 730 findings), and each finding was accepted, edited or rejected individually. A consistency pass then unified terms across the catalog. The translation and review were done with AI assistance (Claude) under the direction of a native Korean speaker. Mistakes are still possible in 6,000 strings: please open an issue with the screen and the wording you expected.
+Every entry was compared with its English source in two full passes (36 review batches, about 730 findings), and each finding was accepted, edited or rejected individually. A consistency pass then unified terms across the catalog. Both halves were also loaded through Hermes Desktop's own language registry (v1.0.0 sources): every entry has the type Hermes expects, and the result is the same whichever half loads first. The translation and review were done with AI assistance (Claude) under the direction of a native Korean speaker. Mistakes are still possible in 6,000 strings: please open an issue with the screen and the wording you expected.
 
 ## Updating to a new Hermes version
 
