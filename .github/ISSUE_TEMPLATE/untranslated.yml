@@ -1,0 +1,34 @@
+name: 영어로 남은 문구 알리기
+description: 한국어로 나와야 할 것 같은데 영어로 보이는 문구를 알려 주세요.
+title: "[영어로 남음] "
+labels: ["untranslated"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        먼저 확인해 주세요.
+        - 입력창 안내 문구나 인사말만 영어라면 화면용 스위치가 꺼져 있는 경우가 많습니다. README의 "방법 2: 명령어로 설치"에 있는 스위치 켜기를 따라 해 보세요.
+        - 설정 일부, 라이브러리의 표 머리글, 왼쪽 메뉴의 Connections·Notifications 등은 Hermes 구조상 어떤 언어 팩으로도 번역할 수 없습니다(README의 "영어가 남아 있는 화면이 있어요" 참고).
+
+        위 두 경우가 아니라면 아래에 적어 주세요. 대화 내용이나 개인 정보가 스크린샷에 보이지 않는지 올리기 전에 확인해 주세요.
+  - type: input
+    id: where
+    attributes:
+      label: 어느 화면인가요?
+      placeholder: "예: 에이전트 → Plugins"
+    validations:
+      required: true
+  - type: textarea
+    id: text
+    attributes:
+      label: 영어로 보이는 문구
+      placeholder: 화면에 보이는 영어를 그대로 적거나 스크린샷을 붙여 주세요.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Hermes 버전
+      description: 설정 → 정보에서 볼 수 있습니다. 모르면 비워 두세요.
+    validations:
+      required: false

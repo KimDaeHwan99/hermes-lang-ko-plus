@@ -1,0 +1,38 @@
+name: 오역·어색한 번역 알리기
+description: 틀렸거나 어색한 한국어 문구를 알려 주세요.
+title: "[번역] "
+labels: ["translation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        한국어로 편하게 적어 주세요. 스크린샷이 있으면 가장 빨리 찾을 수 있습니다.
+        대화 내용이나 개인 정보가 스크린샷에 보이지 않는지 올리기 전에 확인해 주세요.
+  - type: input
+    id: where
+    attributes:
+      label: 어느 화면인가요?
+      placeholder: "예: 설정 → 화면, 새 대화의 입력창"
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: 지금 보이는 문구
+      placeholder: 화면에 보이는 그대로 적어 주세요.
+    validations:
+      required: true
+  - type: textarea
+    id: better
+    attributes:
+      label: 더 나은 표현
+      placeholder: 이렇게 바꾸면 좋겠다는 표현과 이유(선택)를 적어 주세요.
+    validations:
+      required: false
+  - type: input
+    id: version
+    attributes:
+      label: Hermes 버전
+      description: 설정 → 정보에서 볼 수 있습니다. 모르면 비워 두세요.
+    validations:
+      required: false
