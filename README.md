@@ -1,6 +1,6 @@
 # Hermes Desktop 한국어 언어 팩 (hermes-lang-ko-plus)
 
-[Hermes Desktop](https://github.com/NousResearch/hermes-agent) 화면을 한국어로 바꿔 주는 플러그인입니다. Hermes 1.0의 영어 문구 6,000여 개를 하나씩 원문과 대조해 번역하고 검수했습니다.
+[Hermes Desktop](https://github.com/NousResearch/hermes-agent) 화면을 한국어로 바꿔 주는 한글화 플러그인입니다. Hermes 1.0의 영어 문구 6,000여 개를 하나씩 원문과 대조해 번역하고 검수했습니다.
 
 English: [README.en.md](README.en.md)
 
@@ -24,7 +24,7 @@ English: [README.en.md](README.en.md)
 ### 방법 1: Hermes Desktop 화면에서 설치
 
 1. 왼쪽 메뉴에서 **Hermes Market**을 엽니다.
-2. 플러그인 검색 칸에 `hermes-lang-ko-plus`를 입력하고, 목록에 나온 항목을 골라 설치합니다. 이름이 비슷한 `hermes-lang-ko`는 다른 팩이니 끝에 `-plus`가 붙은 것을 고르세요.
+2. 플러그인 검색 칸에 `한국어` 또는 `hermes-lang-ko-plus`를 입력하고, 목록에 나온 항목을 골라 설치합니다. 이름이 비슷한 `hermes-lang-ko`는 다른 팩이니 끝에 `-plus`가 붙은 것을 고르세요.
 3. [한국어로 바꾸기](#한국어로-바꾸기)로 넘어갑니다.
 
 목록에 보이지 않으면(목록이 아직 새로 고쳐지지 않았을 수 있습니다) 저장소 주소로 직접 설치할 수 있습니다.
@@ -204,8 +204,7 @@ Hermes 1.0의 새 인터페이스(기본값)가 용어를 바꿨기 때문입니
 
 ## 개발자·기여자용
 
-<details>
-<summary>파일 구성과 새 Hermes 버전에 맞추는 방법</summary>
+파일 구성과 새 Hermes 버전에 맞추는 방법입니다. 사용만 한다면 읽지 않아도 됩니다.
 
 | 파일 | 내용 |
 | --- | --- |
@@ -225,8 +224,6 @@ hermes plugins validate .
 - 분기나 배열이 필요한 항목은 `desktop/plugin.js`에 넣고 YAML에는 남기지 않습니다. 두 파일이 같은 키를 정의하면 검사가 실패합니다.
 - 키 이름은 그대로인데 영어 뜻이 바뀌는 경우도 있으므로, YAML 머리말에 적힌 리비전과 영어 값을 비교해 보세요.
 - 새 인터페이스가 다르게 표기하는 키(약 590개)는 새 인터페이스의 영어(`apps/desktop/src/i18n/redesign/en.ts`)를 기준으로 번역합니다.
-
-</details>
 
 ## 출처와 라이선스
 
