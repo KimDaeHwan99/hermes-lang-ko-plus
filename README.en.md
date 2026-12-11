@@ -23,14 +23,16 @@ Both packs register the language id `ko`. Install only one of them: remove `herm
 
 ## Install
 
+Listed in the Hermes plugin catalog since 2026-12-11 ([NousResearch/hermes-agent#167827](https://github.com/NousResearch/hermes-agent/pull/167827)), so it can be installed by name. The catalog pins a reviewed commit; use `KimDaeHwan99/hermes-lang-ko-plus` instead of the name to get the latest commit of this repository.
+
 ### Hermes Desktop
 
-Capabilities → Plugins → **Install from Git**, enter `https://github.com/KimDaeHwan99/hermes-lang-ko-plus`, keep both the agent and the Desktop target selected, then **Review repository** and **Install**. Choose **한국어** in the language switcher (or run the last command below) and restart Desktop.
+Find `hermes-lang-ko-plus` in the plugin list and install it, or use Capabilities → Plugins → **Install from Git**: enter `https://github.com/KimDaeHwan99/hermes-lang-ko-plus`, keep both the agent and the Desktop target selected, then **Review repository** and **Install**. Choose **한국어** in the language switcher (or run the last command below) and restart Desktop.
 
 ### Command line
 
 ```bash
-hermes plugins install KimDaeHwan99/hermes-lang-ko-plus
+hermes plugins install hermes-lang-ko-plus
 hermes config set display.language ko
 ```
 

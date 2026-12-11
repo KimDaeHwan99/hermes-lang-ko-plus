@@ -12,6 +12,7 @@ English: [README.en.md](README.en.md)
 - **무료인가요?** 네. MIT 라이선스의 오픈 소스입니다.
 - **안전한가요?** 글자만 바꿉니다. 인터넷에 접속하지 않고, 아무것도 저장하지 않으며, 대화 내용이나 파일을 읽지 않습니다. ([자세히](#안전한가요))
 - **전부 한국어가 되나요?** 아니요. Hermes 구조상 어떤 언어 팩으로도 바꿀 수 없는 문구가 약 850개 있어, 설정 일부 등은 영어로 남습니다. ([자세히](#영어가-남아-있는-화면이-있어요))
+- **공식 목록에 등재**: Hermes 관리자의 검토를 거쳐 2026-12-11에 Hermes 공식 플러그인 목록(카탈로그)에 올랐습니다. ([NousResearch/hermes-agent#167827](https://github.com/NousResearch/hermes-agent/pull/167827))
 - **필요한 버전**: Hermes Agent 0.21.6 이상. 번역은 Hermes 1.0 기준입니다.
 
 ## 설치
@@ -23,29 +24,36 @@ English: [README.en.md](README.en.md)
 ### 방법 1: Hermes Desktop 화면에서 설치
 
 1. 왼쪽 메뉴에서 **Hermes Market**을 엽니다.
-2. 플러그인 목록 오른쪽 위의 **Install from Git**(한국어 화면에서는 **Git에서 설치**)을 누릅니다.
-3. 저장소 주소 칸에 아래 주소를 붙여 넣습니다.
+2. 플러그인 검색 칸에 `hermes-lang-ko-plus`를 입력하고, 목록에 나온 항목을 골라 설치합니다. 이름이 비슷한 `hermes-lang-ko`는 다른 팩이니 끝에 `-plus`가 붙은 것을 고르세요.
+3. [한국어로 바꾸기](#한국어로-바꾸기)로 넘어갑니다.
+
+목록에 보이지 않으면(목록이 아직 새로 고쳐지지 않았을 수 있습니다) 저장소 주소로 직접 설치할 수 있습니다.
+
+1. Hermes Market의 플러그인 목록 오른쪽 위에서 **Install from Git**(한국어 화면에서는 **Git에서 설치**)을 누릅니다.
+2. 저장소 주소 칸에 아래 주소를 붙여 넣습니다.
 
    ```text
    https://github.com/KimDaeHwan99/hermes-lang-ko-plus
    ```
 
-4. **Review repository**(저장소 검토)를 누르고, 포함 항목에 **Agent plugin**과 **Desktop UI**가 모두 있는지 확인한 뒤 **Install**(설치)을 누릅니다.
-5. [한국어로 바꾸기](#한국어로-바꾸기)로 넘어갑니다.
+3. **Review repository**(저장소 검토)를 누르고, 포함 항목에 **Agent plugin**과 **Desktop UI**가 모두 있는지 확인한 뒤 **Install**(설치)을 누릅니다.
+4. [한국어로 바꾸기](#한국어로-바꾸기)로 넘어갑니다.
 
 ### 방법 2: 명령어로 설치
 
 터미널(Windows는 PowerShell)을 열고 아래 두 줄을 차례로 실행합니다.
 
 ```bash
-hermes plugins install KimDaeHwan99/hermes-lang-ko-plus --enable
+hermes plugins install hermes-lang-ko-plus --enable
 ```
 
 ```bash
 hermes config set display.language ko
 ```
 
-첫 줄은 이 저장소에서 플러그인을 내려받아 켭니다. 둘째 줄은 Hermes의 표시 언어를 한국어(`ko`)로 정합니다.
+첫 줄은 Hermes 공식 목록에 등록된(검토를 마친) 버전을 내려받아 켭니다. 둘째 줄은 Hermes의 표시 언어를 한국어(`ko`)로 정합니다.
+
+공식 목록의 버전 대신 이 저장소의 최신 내용을 받으려면 첫 줄의 `hermes-lang-ko-plus` 자리에 `KimDaeHwan99/hermes-lang-ko-plus`를 쓰세요.
 
 Windows에서 `hermes` 명령을 찾을 수 없다고 나오면 `hermes` 대신 `& "$env:LOCALAPPDATA\hermes\bin\hermes.exe"`를 쓰세요(기본 설치 위치 기준).
 
