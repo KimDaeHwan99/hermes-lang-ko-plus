@@ -45,6 +45,22 @@ hermes plugins list                  # hermes-lang-ko-plus, enabled
 hermes config get display.language   # ko
 ```
 
+### Screenshots
+
+Taken on Hermes Desktop 1.0.0 (Windows, new interface) with this pack installed.
+
+Settings → Display. The English that remains here is the [known limitation](#known-limitation) below.
+
+![Settings, Display page in Korean](docs/screenshots/settings-display.jpg)
+
+The composer placeholder comes from the Desktop half:
+
+![Composer placeholder in Korean](docs/screenshots/composer-placeholder.jpg)
+
+The Desktop half's switch (Agents → your agent → Plugins):
+
+![Korean language pack (plus) switch under Runs in the app](docs/screenshots/desktop-half-switch.jpg)
+
 ## Coverage
 
 Measured against `apps/desktop/src/i18n/en.ts` at hermes-agent `7847a8e6cc` (6,146 text entries):

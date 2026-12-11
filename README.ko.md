@@ -45,6 +45,22 @@ hermes plugins list                  # hermes-lang-ko-plus, enabled
 hermes config get display.language   # ko
 ```
 
+### 스크린샷
+
+이 팩을 설치한 Hermes Desktop 1.0.0(Windows, 새 인터페이스)에서 찍었습니다.
+
+설정 → 화면. 여기에 남은 영어는 아래 [알려진 한계](#알려진-한계)에 해당합니다.
+
+![한국어로 표시된 설정의 화면 페이지](docs/screenshots/settings-display.jpg)
+
+입력창 안내 문구는 Desktop 쪽 절반에서 나옵니다.
+
+![한국어로 표시된 입력창 안내 문구](docs/screenshots/composer-placeholder.jpg)
+
+Desktop 쪽 절반의 스위치(에이전트 → 사용하는 에이전트 → Plugins).
+
+![Runs in the app 아래의 Korean language pack (plus) 스위치](docs/screenshots/desktop-half-switch.jpg)
+
 ## 번역 범위
 
 hermes-agent `7847a8e6cc`의 `apps/desktop/src/i18n/en.ts`(문자열 항목 6,146개) 기준입니다.
