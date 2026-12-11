@@ -1,0 +1,13 @@
+hermes-lang-ko-plus
+
+The Korean strings in locales/ko.desktop.yaml and desktop/plugin.js are derived
+from hermes-lang-ko 0.2.4 by Dante Labs
+(https://github.com/dandacompany/hermes-lang-ko, MIT License), then revised and
+extended in this repository with AI assistance against the English Desktop
+catalog of NousResearch/hermes-agent (MIT License).
+
+The key names and the English source text the strings translate belong to
+hermes-agent (https://github.com/NousResearch/hermes-agent).
+
+The LICENSE file keeps the copyright notice of hermes-lang-ko as that license
+requires.

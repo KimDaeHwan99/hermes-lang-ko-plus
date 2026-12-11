@@ -1,0 +1,3 @@
+# Core (CLI and gateway) strings come from the ko.yaml bundled with Hermes.
+# This pack only adds Desktop strings (ko.desktop.yaml); this file stays empty.
+{}
