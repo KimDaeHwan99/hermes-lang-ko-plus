@@ -1,6 +1,6 @@
 name: hermes-lang-ko-plus
-version: 0.1.0
-description: Korean (한국어) language pack for Hermes Desktop — fully reviewed catalog for Hermes 1.0 wording plus a small Desktop half for strings YAML cannot express; no network
+version: 0.2.0
+description: Korean (한국어) language pack for Hermes Desktop — fully reviewed catalog for Hermes 1.0 wording, the redesigned interface's own screens (redesign.* keys, Hermes after 1.0.2), plus a small Desktop half for strings YAML cannot express; no network
 requires_hermes: ">=0.21.6"
 provides_locales:
   - id: ko

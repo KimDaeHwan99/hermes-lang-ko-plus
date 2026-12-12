@@ -1,13 +1,13 @@
 # hermes-lang-ko-plus
 
-Korean (한국어) language pack for [Hermes Desktop](https://github.com/NousResearch/hermes-agent), reviewed end to end against the Hermes 1.0 English text.
+Korean (한국어) language pack for [Hermes Desktop](https://github.com/NousResearch/hermes-agent), reviewed end to end against the Hermes English text (1.0.x and the development branch after 1.0.2).
 
 한국어 안내: [README.md](README.md)
 
 It has two halves that install as one plugin:
 
-- `locales/ko.desktop.yaml`: 6,017 plain-text strings.
-- `desktop/plugin.js`: 59 entries that a YAML pack cannot express (sentences with optional parts, on/off wording, rotating placeholders, correct Korean particles after names) and the chat intro lines for all 15 personalities.
+- `locales/ko.desktop.yaml`: 7,327 plain-text strings, 1,203 of them `redesign.*` keys for the redesigned interface's own screens.
+- `desktop/plugin.js`: 61 entries that a YAML pack cannot express (sentences with optional parts, on/off wording, rotating placeholders, correct Korean particles after names) and the chat intro lines for all 15 personalities.
 
 ## Relation to hermes-lang-ko
 
@@ -65,13 +65,13 @@ The Desktop half's switch (Agents → your agent → Plugins):
 
 ## Coverage
 
-Measured against `apps/desktop/src/i18n/en.ts` at hermes-agent `7847a8e6cc` (6,146 text entries):
+Measured against the Desktop key export at hermes-agent `778d3a03ad`, the development branch after 1.0.2 (7,465 text entries; about 1,300 of them do not exist in Hermes 1.0.2 and earlier, where they are ignored):
 
 | | Entries |
 | --- | --- |
-| Translated in `ko.desktop.yaml` | 6,017 |
-| Translated in `desktop/plugin.js` | 59, plus the intro lines (15 personalities × 5, and 5 for custom personalities) |
-| Left identical to English on purpose | 75 (brand names, URLs, units and format-only patterns such as `${a} · ${b}`) |
+| Translated in `ko.desktop.yaml` | 7,327 |
+| Translated in `desktop/plugin.js` | 61, plus the intro lines (15 personalities × 5, and 5 for custom personalities) |
+| Left identical to English on purpose | 77 (brand names, URLs, units and format-only patterns such as `${a} · ${b}`) |
 
 Core, CLI and TUI messages are not part of this pack. They use the Korean catalogs bundled with Hermes.
 
@@ -81,7 +81,9 @@ Hermes 1.0 ships two wordings for about 590 keys: the classic one, and the one t
 
 ### Known limitation
 
-Some screens of the redesigned interface keep their text in per-module tables that only the nine built-in languages can fill (about 850 strings, for example parts of Settings). No language pack can translate them until Hermes changes this. It is tracked in [NousResearch/hermes-agent#167803](https://github.com/NousResearch/hermes-agent/issues/167803). Those strings stay in English.
+In Hermes 1.0.2 and earlier, some screens of the redesigned interface keep their text in per-module tables that only the nine built-in languages can fill (about 1,200 strings, for example parts of Settings), so they stay in English whatever pack is installed. This was reported as [NousResearch/hermes-agent#167803](https://github.com/NousResearch/hermes-agent/issues/167803) and fixed upstream in [#168631](https://github.com/NousResearch/hermes-agent/pull/168631): later versions read `redesign.<area>.*` keys from language packs. Version 0.2.0 of this pack translates all 1,203 of them, checked by loading the pack through the language registry of that Hermes revision; on screen they appear once a Hermes release with that change is installed.
+
+The debug-share strings describe both behaviours (a public paste of a summary in 1.0.2 and earlier, a private bundle with full logs sent to Nous afterwards), because the same pack serves both versions.
 
 ## What this plugin does and does not do
 
@@ -104,7 +106,7 @@ node --test
 hermes plugins validate .
 ```
 
-`check.mjs` verifies the file format and reports keys the given Hermes version no longer has and keys the pack leaves to English (`missing.txt`, which always contains the 75 intentional ones). `locales/ko.desktop.yaml` is edited directly: one JSON-quoted `"key": "value"` pair per line, sorted by key. An entry that needs a branch or an array goes into `desktop/plugin.js` instead and must not stay in the YAML. A key can keep its name while its English meaning changes, so also compare the English values with the revision named in the YAML header.
+`check.mjs` verifies the file format and reports keys the given Hermes version no longer has and keys the pack leaves to English (`missing.txt`, which always contains the 77 intentional ones and one key whose English is an empty string). `locales/ko.desktop.yaml` is edited directly: one JSON-quoted `"key": "value"` pair per line, sorted by key. An entry that needs a branch or an array goes into `desktop/plugin.js` instead and must not stay in the YAML. A key can keep its name while its English meaning changes, so also compare the English values with the revision named in the YAML header.
 
 ## Translation and attribution
 

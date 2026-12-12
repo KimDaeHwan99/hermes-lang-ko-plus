@@ -14,7 +14,8 @@ const at = path => path.split('.').reduce((node, key) => node[key], translations
 test('catalog: every line is one JSON-quoted pair, sorted, LF only', () => {
   assert.deepEqual(bad, []);
   assert.ok(!text.includes('\r'));
-  assert.ok(entries.length > 6000);
+  assert.ok(entries.length > 7300);
+  assert.ok(entries.filter(([key]) => key.startsWith('redesign.')).length > 1200);
   entries.forEach(([key], i) => {
     if (i > 0) assert.ok(entries[i - 1][0] < key, `order at ${key}`);
   });
@@ -85,6 +86,10 @@ test('Desktop half: every function returns clean text for present and absent arg
 
 test('Desktop half: branches follow the English conditions', () => {
   assert.equal(at('assistant.thread.errorSwitchToModel')('m', ''), 'm 모델로 전환');
+  assert.equal(at('composer.voiceAccessNextSubscription')('ChatGPT', false), '다음 통화: ChatGPT 요금제 사용');
+  assert.ok(at('composer.voiceAccessNextSubscription')('ChatGPT', true).endsWith('소진되면 API 키로 전환'));
+  assert.ok(at('notifications.voice.subscriptionRefused')('GPT-Live', 'ChatGPT', 'OpenAI', true).endsWith('OpenAI API 키로 바꾸세요.'));
+  assert.ok(at('notifications.voice.subscriptionRefused')('GPT-Live', 'ChatGPT', 'OpenAI', false).endsWith('OpenAI API 키를 추가하세요.'));
   assert.equal(at('assistant.thread.errorSwitchToModel')('m', '무료'), 'm 모델로 전환 (무료)');
   assert.equal(at('settings.localModels.downloadEtaHours')(3, 0), '3시간');
   assert.equal(at('settings.localModels.downloadEtaHours')(3, 20), '3시간 20분');

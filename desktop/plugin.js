@@ -209,6 +209,10 @@ const translations = {
     }
   },
   composer: {
+    voiceAccessNextSubscription: (account, fallsBack) =>
+      fallsBack
+        ? `다음 통화: ${account} 요금제 사용, 소진되면 API 키로 전환`
+        : `다음 통화: ${account} 요금제 사용`,
     followUpPlaceholders: [
       '후속 메시지 보내기',
       '컨텍스트 더 추가하기',
@@ -281,6 +285,13 @@ const translations = {
         status === null
           ? '서버에서 오류를 반환했습니다. 다시 시도하세요.'
           : `서버에서 오류(${status})를 반환했습니다. 다시 시도하세요.`
+    },
+    voice: {
+      subscriptionRefused: (engine, account, vendor, hasKey) =>
+        `${account} 요금제로 ${engine} 통화를 시작하지 못했습니다. 음성 제공량을 모두 썼거나 음성이 포함되지 않은 요금제입니다. ` +
+        (hasKey
+          ? `계속 대화하려면 ${engine}의 실행 방식을 ${vendor} API 키로 바꾸세요.`
+          : `계속 대화하려면 ${vendor} API 키를 추가하세요.`)
     }
   },
   preview: {
