@@ -1,13 +1,13 @@
 # hermes-lang-ko-plus
 
-Korean (한국어) language pack for [Hermes Desktop](https://github.com/NousResearch/hermes-agent), reviewed end to end against the Hermes English text (1.0.x and the development branch after 1.0.2).
+Korean (한국어) language pack for [Hermes Desktop](https://github.com/NousResearch/hermes-agent), reviewed end to end against the Hermes English text (up to 1.0.4).
 
 한국어 안내: [README.md](README.md)
 
 It has two halves that install as one plugin:
 
-- `locales/ko.desktop.yaml`: 7,327 plain-text strings, 1,203 of them `redesign.*` keys for the redesigned interface's own screens.
-- `desktop/plugin.js`: 61 entries that a YAML pack cannot express (sentences with optional parts, on/off wording, rotating placeholders, correct Korean particles after names) and the chat intro lines for all 15 personalities.
+- `locales/ko.desktop.yaml`: 7,437 plain-text strings, 1,242 of them `redesign.*` keys for the redesigned interface's own screens.
+- `desktop/plugin.js`: 63 entries that a YAML pack cannot express (sentences with optional parts, on/off wording, rotating placeholders, correct Korean particles after names) and the chat intro lines for all 15 personalities.
 
 ## Relation to hermes-lang-ko
 
@@ -65,12 +65,12 @@ The Desktop half's switch (Agents → your agent → Plugins):
 
 ## Coverage
 
-Measured against the Desktop key export at hermes-agent `778d3a03ad`, the development branch after 1.0.2 (7,465 text entries; about 1,300 of them do not exist in Hermes 1.0.2 and earlier, where they are ignored):
+Measured against the Desktop key export of Hermes Agent 1.0.4 (7,563 text entries; about 1,400 of them do not exist in Hermes 1.0.2 and earlier, where they are ignored):
 
 | | Entries |
 | --- | --- |
-| Translated in `ko.desktop.yaml` | 7,327 |
-| Translated in `desktop/plugin.js` | 61, plus the intro lines (15 personalities × 5, and 5 for custom personalities) |
+| Translated in `ko.desktop.yaml` | 7,422 (15 more are kept for older Hermes versions) |
+| Translated in `desktop/plugin.js` | 63, plus the intro lines (15 personalities × 5, and 5 for custom personalities) |
 | Left identical to English on purpose | 77 (brand names, URLs, units and format-only patterns such as `${a} · ${b}`) |
 
 Core, CLI and TUI messages are not part of this pack. They use the Korean catalogs bundled with Hermes.
@@ -81,9 +81,11 @@ Hermes 1.0 ships two wordings for about 590 keys: the classic one, and the one t
 
 ### Known limitation
 
-In Hermes 1.0.2 and earlier, some screens of the redesigned interface keep their text in per-module tables that only the nine built-in languages can fill (about 1,200 strings, for example parts of Settings), so they stay in English whatever pack is installed. This was reported as [NousResearch/hermes-agent#167803](https://github.com/NousResearch/hermes-agent/issues/167803) and fixed upstream in [#168631](https://github.com/NousResearch/hermes-agent/pull/168631): later versions read `redesign.<area>.*` keys from language packs. Version 0.2.0 of this pack translates all 1,203 of them, checked by loading the pack through the language registry of that Hermes revision; on screen they appear once a Hermes release with that change is installed.
+In Hermes 1.0.2 and earlier, some screens of the redesigned interface keep their text in per-module tables that only the nine built-in languages can fill (about 1,200 strings, for example parts of Settings), so they stay in English whatever pack is installed. This was reported as [NousResearch/hermes-agent#167803](https://github.com/NousResearch/hermes-agent/issues/167803) and fixed upstream in [#168631](https://github.com/NousResearch/hermes-agent/pull/168631): Hermes 1.0.3 and later read `redesign.<area>.*` keys from language packs. This pack translates all 1,238 of them that carry text, checked by loading it through the language registry of Hermes 1.0.4. Updating Hermes is all it takes. Settings, About, Display, Chats, Agents, Connections, Library, Routines and Inbox were also opened in Hermes Desktop 1.0.4.
 
-The debug-share strings describe both behaviours (a public paste of a summary in 1.0.2 and earlier, a private bundle with full logs sent to Nous afterwards), because the same pack serves both versions.
+A few strings are still hardcoded in Hermes 1.0.4 and stay in English, for example "Your agents" and "AI accounts & keys" on the Agents page and the machine label "This device".
+
+The debug-share strings describe Hermes 1.0.3 and later (a private bundle with full logs sent to Nous). The confirmation keeps one line for 1.0.2 and earlier, which upload a summary to a public paste service instead.
 
 ## What this plugin does and does not do
 

@@ -209,10 +209,8 @@ const translations = {
     }
   },
   composer: {
-    voiceAccessNextSubscription: (account, fallsBack) =>
-      fallsBack
-        ? `다음 통화: ${account} 요금제 사용, 소진되면 API 키로 전환`
-        : `다음 통화: ${account} 요금제 사용`,
+    voiceAccessNous: held =>
+      held ? 'Nous 크레딧: 사용 가능(유료 Nous 계정)' : 'Nous 크레딧: 사용 불가(유료 Nous 계정 필요)',
     followUpPlaceholders: [
       '후속 메시지 보내기',
       '컨텍스트 더 추가하기',
@@ -287,6 +285,8 @@ const translations = {
           : `서버에서 오류(${status})를 반환했습니다. 다시 시도하세요.`
     },
     voice: {
+      authFallbackToNous: (engine, account, vendor, fromKey) =>
+        `${fromKey ? `${vendor} API 키` : `${account} 요금제`}로 ${engine} 통화를 할 수 없어, 이번 통화는 Nous 크레딧으로 진행합니다(초 단위 과금).`,
       subscriptionRefused: (engine, account, vendor, hasKey) =>
         `${account} 요금제로 ${engine} 통화를 시작하지 못했습니다. 음성 제공량을 모두 썼거나 음성이 포함되지 않은 요금제입니다. ` +
         (hasKey
