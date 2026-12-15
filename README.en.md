@@ -6,7 +6,7 @@ Korean (한국어) language pack for [Hermes Desktop](https://github.com/NousRes
 
 It has two halves that install as one plugin:
 
-- `locales/ko.desktop.yaml`: 7,437 plain-text strings, 1,242 of them `redesign.*` keys for the redesigned interface's own screens.
+- `locales/ko.desktop.yaml`: 7,509 plain-text strings, 1,256 of them `redesign.*` keys for the redesigned interface's own screens.
 - `desktop/plugin.js`: 63 entries that a YAML pack cannot express (sentences with optional parts, on/off wording, rotating placeholders, correct Korean particles after names) and the chat intro lines for all 15 personalities.
 
 ## Relation to hermes-lang-ko
@@ -77,9 +77,11 @@ Measured against the Desktop key export of Hermes Agent 1.0.4 (7,563 text entrie
 
 | | Entries |
 | --- | --- |
-| Translated in `ko.desktop.yaml` | 7,422 (15 more are kept for older Hermes versions) |
+| Translated in `ko.desktop.yaml` | 7,422 (15 more are kept for older Hermes versions, and 72 are there ahead of the next one) |
 | Translated in `desktop/plugin.js` | 63, plus the intro lines (15 personalities × 5, and 5 for custom personalities) |
 | Left identical to English on purpose | 77 (brand names, URLs, units and format-only patterns such as `${a} · ${b}`) |
+
+The 72 strings for the next version come from Hermes main at `1a90509` (2026-12-15). Hermes 1.0.4 ignores them; they appear once Hermes itself is updated, without a new version of this pack. Four strings whose English changes under the same key are worded to be true in both versions. Checked by loading the pack through the language registry of 1.0.4 and of that commit. If the English changes again before the release, the affected strings are corrected in a later update.
 
 Core, CLI and TUI messages are not part of this pack. They use the Korean catalogs bundled with Hermes.
 
