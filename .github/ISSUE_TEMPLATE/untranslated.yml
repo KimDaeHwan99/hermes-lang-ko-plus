@@ -8,14 +8,15 @@ body:
       value: |
         먼저 확인해 주세요.
         - 입력창 안내 문구나 인사말만 영어라면 화면용 스위치가 꺼져 있는 경우가 많습니다. README의 "방법 2: 명령어로 설치"에 있는 스위치 켜기를 따라 해 보세요.
-        - 설정 일부, 라이브러리의 표 머리글, 왼쪽 메뉴의 Connections·Notifications 등은 Hermes 구조상 어떤 언어 팩으로도 번역할 수 없습니다(README의 "영어가 남아 있는 화면이 있어요" 참고).
+        - Hermes 1.0.2 이하에서는 설정 일부, 라이브러리의 표 머리글, 왼쪽 메뉴의 Connections·Notifications 등이 영어로 나옵니다. Hermes를 1.0.3 이상으로 업데이트하면 한국어로 바뀝니다.
+        - 에이전트 목록의 "Your agents", "AI accounts & keys", 컴퓨터 이름 "This device" 등은 Hermes 코드에 직접 적혀 있어 언어 팩으로 바꿀 수 없습니다(README의 "영어가 남아 있는 화면이 있어요" 참고).
 
         위 두 경우가 아니라면 아래에 적어 주세요. 대화 내용이나 개인 정보가 스크린샷에 보이지 않는지 올리기 전에 확인해 주세요.
   - type: input
     id: where
     attributes:
       label: 어느 화면인가요?
-      placeholder: "예: 에이전트 → Plugins"
+      placeholder: "예: 에이전트 → 플러그인"
     validations:
       required: true
   - type: textarea

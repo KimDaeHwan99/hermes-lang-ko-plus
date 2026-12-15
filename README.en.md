@@ -38,7 +38,11 @@ hermes config set display.language ko
 
 Restart Desktop (and any running gateway) so it reloads the language list. Plugins are per profile: install the pack in the profile your Desktop backend runs, or pass `-p <profile>`.
 
-**Then turn on the Desktop half.** After a command-line install Desktop copies `desktop/plugin.js` into place but leaves it switched off, as it does for every package's Desktop half. Until you switch it on, the strings that live there (chat intro lines, the composer placeholder, sentences with optional parts) stay English. In Desktop open Agents → your agent → Plugins, find **Korean language pack (plus)** under *Runs in the app*, and turn its switch on. It takes effect at once and the choice is remembered. (Seen on Hermes Desktop 1.0.0, new interface.)
+**Then turn on the Desktop half.** After a command-line install Desktop copies `desktop/plugin.js` into place but leaves it switched off, as it does for every package's Desktop half. Until you switch it on, the strings that live there (chat intro lines, the composer placeholder, sentences with optional parts) stay English. In Desktop open Agents → your agent → Plugins, find **한국어 언어 팩 (hermes-lang-ko-plus)** under *Runs in the app* (앱에서 실행), and turn its switch on. Up to 0.3.0 it is called **Korean language pack (plus)**. It takes effect at once and the choice is remembered. (Seen on Hermes Desktop 1.0.0 and 1.0.4, new interface.)
+
+### Update and remove
+
+In Desktop open Agents → your agent → Plugins: **Update all** at the top updates, and the **⋯** menu of the plugin removes it. On the command line use `hermes plugins update hermes-lang-ko-plus` and `hermes plugins remove hermes-lang-ko-plus`.
 
 ### Verify
 
@@ -49,9 +53,13 @@ hermes config get display.language   # ko
 
 ### Screenshots
 
-Taken on Hermes Desktop 1.0.0 (Windows, new interface) with this pack installed.
+Taken on Hermes Desktop 1.0.4 (Windows, new interface) with this pack installed; the composer is from 1.0.0.
 
-Settings → Display. The English that remains here is the [known limitation](#known-limitation) below.
+Settings:
+
+![Settings in Korean](docs/screenshots/settings-home.jpg)
+
+Settings → Display:
 
 ![Settings, Display page in Korean](docs/screenshots/settings-display.jpg)
 
@@ -61,7 +69,7 @@ The composer placeholder comes from the Desktop half:
 
 The Desktop half's switch (Agents → your agent → Plugins):
 
-![Korean language pack (plus) switch under Runs in the app](docs/screenshots/desktop-half-switch.jpg)
+![The pack's switch under Runs in the app](docs/screenshots/desktop-half-switch.jpg)
 
 ## Coverage
 
@@ -83,7 +91,7 @@ Hermes 1.0 ships two wordings for about 590 keys: the classic one, and the one t
 
 In Hermes 1.0.2 and earlier, some screens of the redesigned interface keep their text in per-module tables that only the nine built-in languages can fill (about 1,200 strings, for example parts of Settings), so they stay in English whatever pack is installed. This was reported as [NousResearch/hermes-agent#167803](https://github.com/NousResearch/hermes-agent/issues/167803) and fixed upstream in [#168631](https://github.com/NousResearch/hermes-agent/pull/168631): Hermes 1.0.3 and later read `redesign.<area>.*` keys from language packs. This pack translates all 1,238 of them that carry text, checked by loading it through the language registry of Hermes 1.0.4. Updating Hermes is all it takes. Settings, About, Display, Chats, Agents, Connections, Library, Routines and Inbox were also opened in Hermes Desktop 1.0.4.
 
-A few strings are still hardcoded in Hermes 1.0.4 and stay in English, for example "Your agents" and "AI accounts & keys" on the Agents page and the machine label "This device".
+A few strings are still hardcoded in Hermes 1.0.4 and stay in English, for example "Your agents" and "AI accounts & keys" on the Agents page and the machine label "This device". The first screen while the app starts ("Loading the desktop app...") appears before any language pack is loaded, so it is English too.
 
 The debug-share strings describe Hermes 1.0.3 and later (a private bundle with full logs sent to Nous). The confirmation keeps one line for 1.0.2 and earlier, which upload a summary to a public paste service instead.
 
@@ -98,7 +106,7 @@ The debug-share strings describe Hermes 1.0.3 and later (a private bundle with f
 
 ## How it was reviewed
 
-Every entry was compared with its English source in two full passes (36 review batches, about 730 findings), and each finding was accepted, edited or rejected individually. A consistency pass then unified terms across the catalog. Both halves were also loaded through Hermes Desktop's own language registry (v1.0.0 sources): every entry has the type Hermes expects, and the result is the same whichever half loads first. The translation and review were done with AI assistance (Claude) under the direction of a native Korean speaker. Mistakes are still possible in 6,000 strings: please open an issue with the screen and the wording you expected.
+Every entry was compared with its English source in two full passes (36 review batches, about 730 findings), and each finding was accepted, edited or rejected individually. A consistency pass then unified terms across the catalog. Both halves were also loaded through Hermes Desktop's own language registry (v1.0.0 sources): every entry has the type Hermes expects, and the result is the same whichever half loads first. The translation and review were done with AI assistance (Claude) under the direction of a native Korean speaker. Mistakes are still possible in 7,400 strings: please open an issue with the screen and the wording you expected.
 
 ## Updating to a new Hermes version
 

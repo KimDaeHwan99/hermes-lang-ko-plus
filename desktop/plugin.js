@@ -431,7 +431,7 @@ const translations = {
 
 export default {
   id: 'hermes-lang-ko-plus',
-  name: 'Korean language pack (plus)',
+  name: '한국어 언어 팩 (hermes-lang-ko-plus)',
   register(ctx) {
     ctx.i18n.registerAppLocale('ko', {
       endonym: '한국어',
