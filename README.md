@@ -216,7 +216,7 @@ Hermes 1.0의 새 인터페이스(기본값)가 용어를 바꿨기 때문입니
 
 ## 개발자·기여자용
 
-파일 구성과 새 Hermes 버전에 맞추는 방법입니다. 사용만 한다면 읽지 않아도 됩니다.
+파일 구성과 검사 방법입니다. 사용만 한다면 읽지 않아도 됩니다. 새 Hermes 버전에 맞추는 전체 순서는 [docs/UPDATING.md](docs/UPDATING.md)에 있습니다.
 
 | 파일 | 내용 |
 | --- | --- |
@@ -225,6 +225,7 @@ Hermes 1.0의 새 인터페이스(기본값)가 용어를 바꿨기 때문입니
 | `locales/ko.yaml` | 빈 파일. Hermes가 요구해서 둡니다. |
 | `desktop/plugin.js` | 함수·배열 형태의 63개 항목과 인사말, 조사 처리 함수. |
 | `tools/check.mjs`, `tests/` | 형식 검사와 테스트. |
+| `tools/upstream.mjs` | 두 Hermes 버전의 영어 문구를 비교하고, 이 팩이 각 버전에서 제대로 나오는지 확인합니다. |
 
 ```bash
 node tools/check.mjs --keys <hermes-agent>/locales/_keys.desktop.json --missing missing.txt
@@ -234,7 +235,7 @@ hermes plugins validate .
 
 - `check.mjs`는 파일 형식을 검사하고, 해당 Hermes 버전에서 없어진 키와 이 팩이 영어로 남겨 둔 키(`missing.txt`, 의도적으로 남긴 77개와 영어 원문이 빈 문자열인 1개가 항상 포함됨)를 알려 줍니다.
 - 분기나 배열이 필요한 항목은 `desktop/plugin.js`에 넣고 YAML에는 남기지 않습니다. 두 파일이 같은 키를 정의하면 검사가 실패합니다.
-- 키 이름은 그대로인데 영어 뜻이 바뀌는 경우도 있으므로, YAML 머리말에 적힌 리비전과 영어 값을 비교해 보세요.
+- 키 이름은 그대로인데 영어 뜻이 바뀌는 경우도 있으므로, `tools/upstream.mjs`로 YAML 머리말에 적힌 버전과 새 버전을 비교해 보세요.
 - 새 인터페이스가 다르게 표기하는 키(약 590개)는 새 인터페이스의 영어(`apps/desktop/src/i18n/redesign/en.ts`)를 기준으로 번역합니다.
 - `redesign.<영역>.*` 키는 새 인터페이스 화면이 자체적으로 가진 문구입니다(Hermes 1.0.3부터, 영어 원문은 각 화면의 `*-copy.ts`). 여기서는 영어가 함수인 항목도 YAML의 `{0}`, `{1}` 문장으로만 바꿀 수 있고 `desktop/plugin.js`의 함수는 쓰이지 않으므로, 인수에 따라 갈리는 문장은 어느 경우에도 맞는 한 문장으로 적습니다.
 - 디버그 정보 공유 문구(`commandCenter.maintenance.debugShare*`)는 Hermes 1.0.3부터의 동작(Nous에 전체 로그를 비공개 전송)을 기준으로 적었습니다. 1.0.2 이하는 공개 붙여넣기 서비스에 요약을 올리므로, 보내기 전 확인 창에만 그 안내를 한 줄 남겨 두었습니다. 1.0.2 이하를 쓰는 사람이 드물어지면 그 줄도 지우세요.

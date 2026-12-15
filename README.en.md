@@ -118,6 +118,8 @@ node --test
 hermes plugins validate .
 ```
 
+`tools/upstream.mjs` compares the English of two Hermes versions and loads the pack through the language registry of both; the full update procedure is in [docs/UPDATING.md](docs/UPDATING.md) (Korean).
+
 `check.mjs` verifies the file format and reports keys the given Hermes version no longer has and keys the pack leaves to English (`missing.txt`, which always contains the 77 intentional ones and one key whose English is an empty string). `locales/ko.desktop.yaml` is edited directly: one JSON-quoted `"key": "value"` pair per line, sorted by key. An entry that needs a branch or an array goes into `desktop/plugin.js` instead and must not stay in the YAML. A key can keep its name while its English meaning changes, so also compare the English values with the revision named in the YAML header.
 
 ## Translation and attribution
