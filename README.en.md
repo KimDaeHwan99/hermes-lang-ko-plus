@@ -180,6 +180,7 @@ The full history is in [CHANGELOG.en.md](CHANGELOG.en.md).
 
 ```bash
 node tools/nbsp.mjs
+node tools/wordjoin.mjs
 node tools/check.mjs --keys <hermes-agent>/locales/_keys.desktop.json --missing missing.txt
 node --test
 hermes plugins validate .
@@ -189,6 +190,7 @@ hermes plugins validate .
 - `tools/upstream.mjs` compares the English of two Hermes versions and loads the pack through the language registry of both. A key can keep its name while its English meaning changes, so compare against the revision named in the YAML header.
 - `locales/ko.desktop.yaml` is edited directly: one JSON-quoted `"key": "value"` pair per line, sorted by key. Type normal spaces and run `node tools/nbsp.mjs` afterwards.
 - An entry that needs a branch or an array goes into `desktop/plugin.js` instead and must not stay in the YAML.
+- The Korean documents (README.md, CHANGELOG.md, docs/UPDATING.md) carry U+2060 WORD JOINER between the letters of each word, because GitHub breaks Korean lines anywhere and a repository cannot style its pages. Run `node tools/wordjoin.mjs` after editing them, or the tests fail. It never touches code or link targets, and `--strip` takes the characters out for editing by hand. Text copied from their prose carries the invisible characters.
 - The debug-share strings describe Hermes 1.0.3 and later (a private bundle with full logs sent to Nous). The confirmation keeps one line for 1.0.2 and earlier, which upload a summary to a public paste service instead.
 - The full update procedure and the translation rules are in [docs/UPDATING.md](docs/UPDATING.md) (Korean).
 
