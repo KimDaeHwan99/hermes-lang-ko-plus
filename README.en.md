@@ -162,6 +162,7 @@ Things to know:
 - **Checks**:
   - The first release was loaded through Hermes Desktop's own language registry (v1.0.0 sources): every entry has the type Hermes expects, and the result is the same whichever half loads first.
   - Each later release is loaded through the registry of the Hermes versions it targets, and changed strings are laid out at many widths to measure line breaks.
+  - 0.4.7 was installed with Install from Git on Hermes Desktop 1.0.7 (Windows 11), and its changed strings were checked on screen.
   - What each release checked, and what it could not, is in [CHANGELOG.en.md](CHANGELOG.en.md).
 - **AI assistance**: the translation and review were done with AI assistance (Claude) under the direction of a native Korean speaker.
 

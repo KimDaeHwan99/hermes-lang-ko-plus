@@ -29,6 +29,14 @@ Every string read again sentence by sentence: 54 sentences that read awkwardly a
 - The tests, `tools/check.mjs` and `hermes plugins validate .` (Hermes 1.0.7) pass, and the security scan reports `safe`.
 - Loaded through the language registry of Hermes 1.0.4, 1.0.7 and the development code (`e44de83`): 7,412, 7,516 and 7,522 catalog strings show in Korean, the same as 0.4.6, and none has the wrong form.
 - The 59 changed strings (52 in the catalog, 7 from scripts) were laid out at 211 widths from 160 to 1000 px: no break inside a word and nothing overflows. One line ends at "보여 / 줄 수는", where 줄 is the helper verb 주다 (show to), not the 줄 of "할 줄 안다", so the break is natural.
+- **Hermes Desktop 1.0.7 screens** (Windows 11, a separate test profile): installed with Install from Git, pinned to the 0.4.7 commit. The install that the caution verdict blocked for 0.4.6 went through, and after a reload the app showed Korean. 12 of the changed strings were seen on screen as fixed.
+  - New interface: the settings home's 모양 및 동작 and its System row, the Appearance page's background artwork and text direction notes, the empty Inbox, the intros of the Agents and Computers pages, the skill lock note, the plugin uninstall confirmation, the layout edit hint
+  - Classic interface: the note under reading replies aloud in the app, and the voice chat hint among the auxiliary models
+
+**Not checked**
+
+- The other 42 show only on an error, with a remote machine connected, or in a billing or credits state, so they were not brought up on screen; they were compared with where the Hermes 1.0.7 sources use them.
+- The composer's command list cuts the `/queue` description, so only its beginning was seen.
 
 ## 0.4.6 (2026-12-19)
 
