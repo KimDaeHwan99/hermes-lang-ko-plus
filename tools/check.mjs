@@ -3,11 +3,13 @@
 //   node tools/check.mjs
 //   node tools/check.mjs --keys <hermes-agent>/locales/_keys.desktop.json [--missing missing.txt]
 //
-// Without --keys it checks the file format, key order and that the YAML and the
-// Desktop half never define the same key. With --keys it also lists pack keys
-// the given Hermes version does not have (stale) and counts the keys the pack
-// leaves to English (missing); --missing writes those keys to a file.
+// Without --keys it checks the file format, key order, the non-breaking spaces
+// (tools/nbsp.mjs) and that the YAML and the Desktop half never define the same
+// key. With --keys it also lists pack keys the given Hermes version does not
+// have (stale) and counts the keys the pack leaves to English (missing);
+// --missing writes those keys to a file.
 import { readFileSync, writeFileSync } from 'node:fs';
+import { unbound } from './nbsp.mjs';
 import { leafKeys, overlaps, readCatalog, readCompanion } from './pack.mjs';
 
 const args = process.argv.slice(2);
@@ -21,6 +23,10 @@ const keys = entries.map(([key]) => key);
 keys.forEach((key, i) => {
   if (i > 0 && keys[i - 1] >= key) problems.push(`not sorted or duplicated: ${key}`);
 });
+
+for (const { name, lines } of unbound()) {
+  if (lines.length) problems.push(`run "node tools/nbsp.mjs": ${name} lines ${lines.slice(0, 10).join(', ')}${lines.length > 10 ? ', …' : ''}`);
+}
 
 const { plugin, calls } = await readCompanion();
 if (calls.length !== 1 || calls[0].id !== 'ko') problems.push('desktop/plugin.js must register exactly the ko locale');

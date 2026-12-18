@@ -23,12 +23,28 @@ export function readCatalog(path = join(root, 'locales', 'ko.desktop.yaml')) {
   return { entries, bad, text };
 }
 
-/** What desktop/plugin.js registers, captured with a stand-in for the Desktop plugin context. */
+/**
+ * What desktop/plugin.js registers (`calls`) and adds to the page (`styles`), captured with stand-ins for the
+ * Desktop plugin context and the document. `dispose` does what Hermes does when the plugin is turned off.
+ */
 export async function readCompanion(path = join(root, 'desktop', 'plugin.js')) {
   const plugin = (await import(pathToFileURL(path).href)).default;
   const calls = [];
-  plugin.register({ i18n: { registerAppLocale: (id, options) => calls.push({ id, options }) } });
-  return { plugin, calls };
+  const styles = [];
+  const disposers = [];
+  globalThis.document = {
+    createElement: tag => ({ tag, textContent: '', remove() { styles.splice(styles.indexOf(this), 1); } }),
+    head: { append: node => styles.push(node) }
+  };
+  try {
+    plugin.register({
+      i18n: { registerAppLocale: (id, options) => calls.push({ id, options }) },
+      onDispose: dispose => disposers.push(dispose)
+    });
+  } finally {
+    delete globalThis.document;
+  }
+  return { plugin, calls, styles, dispose: () => disposers.splice(0).forEach(dispose => dispose()) };
 }
 
 /** Dotted keys of every leaf (string, function or array) in a nested translations object. */

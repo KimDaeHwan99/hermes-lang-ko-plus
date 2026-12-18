@@ -11,7 +11,7 @@
 ## 준비물
 
 - git, GitHub CLI(`gh`, 로그인된 상태), Node.js
-- 설치된 Hermes Desktop. 비교 도구가 그 안의 `node_modules`를 빌려 씁니다(읽기만 합니다).
+- 비교 도구(`tools/upstream.mjs`)가 쓸 패키지 폴더. [1번 아래](#비교-도구용-패키지-폴더)에서 준비합니다.
 - 아래 명령은 Git Bash 기준입니다.
 
 ## 1. 소스 받기
@@ -21,19 +21,43 @@
 ```bash
 export MSYS_NO_PATHCONV=1
 git clone https://github.com/KimDaeHwan99/hermes-lang-ko-plus.git
-for v in v1.0.4 main; do
-  git clone --depth 1 --filter=blob:none --sparse --branch $v https://github.com/NousResearch/hermes-agent.git hermes-$v
+for v in v1.0.6 main; do
+  git clone -c core.longpaths=true --depth 1 --filter=blob:none --sparse --branch $v https://github.com/NousResearch/hermes-agent.git hermes-$v
   git -C hermes-$v sparse-checkout set --no-cone /apps/desktop/src/ /apps/desktop/electron/ /apps/desktop/package.json /apps/shared/ /packages/ /locales/ /scripts/validate_plugin_catalog.py
 done
 ```
 
 `main`까지 미리 번역해 두면, 사용자가 Hermes를 업데이트했을 때 팩을 새로 받지 않아도 한국어로 나옵니다. 설치된 Hermes에 없는 키는 무시되므로 미리 넣어도 문제가 없습니다.
 
+Windows에서 "Filename too long" 오류가 나지 않게 `core.longpaths`를 켜고 받습니다.
+
+### 비교 도구용 패키지 폴더
+
+비교 도구는 esbuild와, Hermes 화면 코드가 불러오는 패키지가 필요합니다. 읽기만 합니다.
+
+설치된 Hermes에 `node_modules`가 있으면(`%LOCALAPPDATA%\hermes\hermes-agent\apps\desktop\node_modules`) 그 `hermes-agent` 폴더를 그대로 씁니다.
+
+```bash
+MODS="$(cygpath -m "$LOCALAPPDATA")/hermes/hermes-agent"
+```
+
+없으면 필요한 패키지만 따로 받습니다. Windows용 묶음 설치판(`C:\Program Files\WindowsApps` 아래에 설치되는 Hermes)에는 없습니다.
+
+```bash
+mkdir -p mods/apps/desktop && cd mods/apps/desktop
+npm init -y
+npm install esbuild react react-dom nanostores @nanostores/react @assistant-ui/core @assistant-ui/react @assistant-ui/react-streamdown @tanstack/react-query react-router clsx tailwind-merge dompurify lucide-react @tabler/icons-react @icons-pack/react-simple-icons pixelarticons
+mkdir -p node_modules/@hermes && cp -r ../../../hermes-main/apps/shared node_modules/@hermes/shared
+cd ../../.. && MODS="$(cygpath -m "$PWD")/mods"
+```
+
+`@hermes/shared`는 npm에 없는 Hermes 내부 패키지라 소스에서 복사합니다. `npm install`을 다시 실행하면 지워지므로 그때는 다시 복사합니다. 도구가 "Could not resolve"라며 다른 패키지 이름을 대면 그 패키지를 `npm install`로 추가합니다.
+
 ## 2. 달라진 문구 찾기
 
 ```bash
 cd hermes-lang-ko-plus
-node tools/upstream.mjs --old ../hermes-v1.0.4 --new ../hermes-main --modules "$(cygpath -m "$LOCALAPPDATA")/hermes/hermes-agent" > ../report.txt
+node tools/upstream.mjs --old ../hermes-v1.0.6 --new ../hermes-main --modules "$MODS" > ../report.txt
 ```
 
 결과는 다음 순서로 나옵니다.
@@ -55,21 +79,25 @@ node tools/upstream.mjs --old ../hermes-v1.0.4 --new ../hermes-main --modules "$
 - **같은 키의 뜻이 버전마다 다르면 두 버전에서 모두 맞는 문장으로 씁니다.** 팩은 Hermes 버전을 구분할 수 없습니다. 개인정보, 삭제, 결제 안내는 어느 버전에서도 틀린 말이 되면 안 됩니다.
 - `{0}` 같은 자리 표시자는 빠뜨리지 않습니다. 앞말의 받침을 알 수 없으면 `을(를)`처럼 쓰거나 조사가 필요 없는 문장으로 바꿉니다.
 - "could not"은 "하지 못했습니다", "cannot"은 "할 수 없습니다"로 구분합니다.
+- 괄호는 앞말에 붙여 씁니다: `전환(무료)`.
+- 번역문에는 보통 공백만 입력합니다. 다 고친 뒤 `node tools/nbsp.mjs`를 실행하면 "할 수", "실행 중", "한 번"처럼 뒷말만 다음 줄로 넘어가면 어색한 자리의 공백이 줄이 바뀌지 않는 공백(U+00A0)으로 바뀝니다. 직접 입력하지 않습니다. 단축키 이름(`keybinds.*`)은 도구가 건너뜁니다. 단축키 목록의 검색이 입력한 문구를 통째로 찾기 때문입니다.
 - 분기, 배열, 받침 처리가 필요한 항목은 `desktop/plugin.js`에 넣고 YAML에는 넣지 않습니다. `redesign.*` 키는 문자열만 됩니다.
 - YAML은 키 순서로 정렬하고, 맨 위의 기준 버전·커밋과 항목 수를 고칩니다.
 
 ## 4. 검사
 
 ```bash
+node tools/nbsp.mjs
 node --test
 node tools/check.mjs --keys ../hermes-main/locales/_keys.desktop.json --missing ../missing.txt
-node tools/upstream.mjs --old ../hermes-v1.0.4 --new ../hermes-main --modules "$(cygpath -m "$LOCALAPPDATA")/hermes/hermes-agent" | tail -4
+node tools/upstream.mjs --old ../hermes-v1.0.6 --new ../hermes-main --modules "$MODS" | tail -4
 hermes plugins validate .
 ```
 
 - `missing.txt`에는 일부러 영어로 둔 78개만 남아야 합니다.
 - `hermes plugins validate`가 "key(s) not in the English desktop catalog"라고 경고하는 것은 이전·다음 버전용 문구 때문이며 정상입니다.
 - 가능하면 이 팩을 설치한 Hermes Desktop에서 바뀐 화면을 직접 엽니다. 파일을 손으로 바꿨다면 `hermes gateway restart`를 하고 앱을 다시 켜야 보입니다.
+- `desktop/plugin.js`가 화면에 더하는 것은 줄바꿈 스타일 규칙 하나(`LINE_BREAKS`)뿐이어야 합니다. 앱의 요소를 지목하는 선택자를 쓰거나 화면의 요소를 읽고 바꾸면 공식 목록의 규칙(8번, SDK 범위)에 어긋납니다. 테스트가 이 규칙 하나만 있는지 확인합니다.
 
 ## 5. 이 저장소에 올리기
 
@@ -87,7 +115,7 @@ Hermes Market은 `NousResearch/hermes-agent`의 `plugin-catalog/hermes-lang-ko-p
    gh pr list --repo NousResearch/hermes-agent --author KimDaeHwan99 --state open
    ```
    있으면 그 PR의 브랜치를 고치고, 없으면 최신 `main`에서 새 브랜치를 만듭니다.
-2. 항목 파일에서 `sha`, `version`, `image`와 `screenshots` 주소 속 커밋을 모두 새 커밋으로 바꿉니다. `description`에 적힌 Hermes 버전도 확인합니다.
+2. 항목 파일에서 `sha`, `version`, `image`와 `screenshots` 주소 속 커밋을 모두 새 커밋으로 바꿉니다. `description`에 적힌 Hermes 버전도 확인합니다. 플러그인이 하는 일이 달라졌으면 `description`과 PR 본문에 그대로 적습니다(0.4.0부터 화면에 스타일 규칙 하나를 더합니다).
 3. 검사합니다. 첫 번째 명령에는 `ruamel.yaml`이 설치된 Python이 필요합니다.
    ```bash
    python scripts/validate_plugin_catalog.py plugin-catalog/hermes-lang-ko-plus.yaml
