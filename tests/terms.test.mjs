@@ -48,6 +48,12 @@ const RETIRED = [
   { word: /원시/, use: '원본 (raw data, a raw response; 원시 reads as "primitive")' },
   { word: /대화형 세션/, use: '데스크톱 세션 (an interactive OS session; 대화 is a chat in this pack)' },
   { word: /Chained/, use: "'음성 대화(실시간 아님)' (the call type the picker shows for chained voice)" },
+  // Stiff wording replaced in 0.4.5: the meaning came through, but Korean screens do not say it this way.
+  { word: /점유/, use: '사용 중 (a process that holds Hermes files)' },
+  { word: /팝오버/, use: '제안 목록 (the list that opens when you type @ or /)' },
+  { word: /온보딩/, use: '첫 설정 (onboarding, the first-run setup chat)' },
+  { word: /존재하지 않/, use: '없습니다, 찾을 수 없습니다 (does not exist)' },
+  { word: /(?:^|\s)이 [가-힣]{2,}들(?:이|은|을|의)\s/, use: '이 작업이, 이 폴더의 (no English plural 들 after 이)' },
   {
     word: /(?<!Hermes |Nous )Cloud (?:컴퓨터|에이전트|연결)/,
     use: '클라우드 컴퓨터, 클라우드 에이전트 (only the names Hermes Cloud and Nous Cloud stay in English)'

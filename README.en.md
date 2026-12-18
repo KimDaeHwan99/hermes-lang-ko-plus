@@ -158,7 +158,7 @@ Things to know:
 
 - **Origin**: derived from [dandacompany/hermes-lang-ko](https://github.com/dandacompany/hermes-lang-ko) 0.2.4 by Dante Labs (MIT), which targets Hermes 0.22.5. Compared with it: 820 strings added, 752 revised, 176 removed (keys Hermes no longer has, or entries that moved into the Desktop half).
 - **Why a separate plugin**: updates for newer Hermes versions were offered there as pull requests [#1](https://github.com/dandacompany/hermes-lang-ko/pull/1) (2026-10-25) and [#2](https://github.com/dandacompany/hermes-lang-ko/pull/2) and have had no maintainer response. Everything here may be merged back into the original under the same license.
-- **Review**: every entry was compared with its English source in two full passes (36 review batches, about 730 findings), and each finding was accepted, edited or rejected individually. A consistency pass then unified terms across the catalog. For 0.4.0 and 0.4.1 the whole pack was compared with the English twice more from the start. For 0.4.4 the whole pack was searched again for one feature named with two different words, and for words that do not fit what their screen actually does.
+- **Review**: every entry was compared with its English source in two full passes (36 review batches, about 730 findings), and each finding was accepted, edited or rejected individually. A consistency pass then unified terms across the catalog. For 0.4.0 and 0.4.1 the whole pack was compared with the English twice more from the start. For 0.4.4 the whole pack was searched again for one feature named with two different words, and for words that do not fit what their screen actually does. For 0.4.5 it was searched for stiff, word-for-word Korean whose meaning came through but that Korean screens do not use.
 - **Checks**:
   - The first release was loaded through Hermes Desktop's own language registry (v1.0.0 sources): every entry has the type Hermes expects, and the result is the same whichever half loads first.
   - Each later release is loaded through the registry of the Hermes versions it targets, and changed strings are laid out at many widths to measure line breaks.
@@ -171,10 +171,10 @@ Mistakes are still possible in 7,500 strings: please [open an issue](https://git
 
 The full history is in [CHANGELOG.en.md](CHANGELOG.en.md).
 
+- **0.4.5** (2026-12-19): rewrites 29 strings whose meaning came through but whose Korean read as stiff translation (the update-wait screen's 점유 is now 사용 중, the composer's 팝오버 is now 제안 목록).
 - **0.4.4** (2026-12-18): one feature, one word. Places where the same feature was named with two Korean words now use one (원격 결제 → 원격 지출, 시크릿 → 비밀 값), and 25 words that did not fit what their screen does were corrected (the git base-branch list said 분기, the word for branching a chat). A new test keeps the terms from splitting again.
 - **0.4.3** (2026-12-18): translates ahead of time the 5 strings of a card that the next Hermes version adds, and renames the 거부 button 허용 안 함. The screens of Hermes 1.0.4 to 1.0.7 stay the same.
 - **0.4.2** (2026-12-18): no more dual particles such as "{0}을(를)". The particle after an agent's name follows how the name is read ("Hermes가 듣는 중…").
-- **0.4.1** (2026-12-18): completes the second full review, and unifies button names in quotes and terms such as 응답 and 답변.
 
 ## For contributors
 

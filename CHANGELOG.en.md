@@ -4,6 +4,32 @@ Changes to hermes-lang-ko-plus by version, newest first. Installation and usage 
 
 한국어: [CHANGELOG.md](CHANGELOG.md)
 
+## 0.4.5 (2026-12-19)
+
+29 strings whose meaning came through but whose Korean read as stiff, word-for-word translation now read the way Korean screens say it. On every Hermes out now (1.0.4 to 1.0.7).
+
+**Changed**
+
+- **The update-wait screen** (8): 점유 ("occupies"), used for a process that holds Hermes files, is now 사용 중 ("in use"), e.g. "이전 업데이트가 아직 Hermes 파일을 사용 중입니다". "절반만 업데이트된 설치본" (an install updated by half) is now "업데이트가 덜 끝난 상태" (not fully updated); 절반 means exactly half, which was also off in meaning.
+- **Developer words general users do not know** (6): the composer hotkey help said 팝오버 (popover); it now says 제안 목록, the list that opens when you type @ or / (4). The setting "온보딩 다시 실행" is now "첫 설정 다시 하기" (2).
+- **Lighter translationese** (15):
+  - 존재하지 않습니다 ("does not exist") → 없습니다 or 찾을 수 없습니다 (4)
+  - the English plural copied as 들: 이 작업들이 → 이 작업이, 이 폴더들의 → 이 폴더의 and others (5)
+  - 4 sentences, e.g. the key "that lets your agents use outside tools" is now the key "needed when your agents use outside tools", and the context pill's tip now says the context window grows as the chat gets longer
+  - when an approval request times out, "접근 권한이 부여되지 않았습니다" is now "접근이 허용되지 않았습니다" (2)
+- **Term test**: fails when 점유, 팝오버, 온보딩, 존재하지 않 or a plural such as 이 작업들이 comes back. The README glossary adds Onboarding (첫 설정).
+
+**Checked**
+
+- **How they were found**: all translated strings were searched for about 40 patterns that mark translationese (성공적으로, ~에 의해, ~할 것입니다, 존재하지 않습니다 and others), about 50 English idioms, and loanwords general users do not know, and every hit was read. Each changed string was checked against the screen that shows it in the Hermes 1.0.7 source.
+- The tests, `tools/check.mjs` and `hermes plugins validate .` (Hermes 1.0.7) pass.
+- Through the language registry of 1.0.4, 1.0.7 and `e44de83`: 7,412, 7,516 and 7,522 YAML strings shown in Korean, as with 0.4.4, none with the wrong type.
+- The 29 changed strings were laid out at 211 widths from 160 to 1000 px: no break inside a word, and no break such as "할 / 수".
+
+**Not checked**
+
+- The changed strings were not each brought up on a Hermes screen. Stiff sentences that carry none of these patterns may have been missed.
+
 ## 0.4.4 (2026-12-18)
 
 One feature, one Korean word: places where the same feature was named with two different words now use one, and words that did not fit what their screen does were corrected. 81 strings changed, on every Hermes out now (1.0.4 to 1.0.7).
