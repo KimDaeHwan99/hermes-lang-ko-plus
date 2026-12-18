@@ -198,7 +198,8 @@ test('Desktop half: a name that arrives at run time needs no particle choice', (
   assert.ok(stopped('p', '').startsWith('모델이 응답을'));
   assert.ok(stopped('p', 'gpt-5').startsWith('gpt-5 모델이 응답을'));
   assert.ok(said('assistant.thread.errorCodes.provider_policy_blocked.title')('OpenRouter', 'gpt-5').endsWith('gpt-5 모델이 차단되었습니다'));
-  assert.ok(said('assistant.thread.errorCodes.upstream_rate_limit.body')('OpenRouter', '').startsWith('이 모델은 내 계정이 아니라'));
+  assert.ok(said('assistant.thread.errorCodes.upstream_rate_limit.body')('OpenRouter', '').startsWith('이 모델이 OpenRouter의 상위 제공업체에서'));
+  assert.ok(said('assistant.thread.errorCodes.upstream_rate_limit.body')('OpenRouter', 'gpt-5').includes('내 계정의 한도에 걸린 것은 아닙니다'));
   assert.ok(said('preview.noInlineBody')('').startsWith('이 파일 형식은'));
   assert.ok(said('preview.noInlineBody')('application/zip').startsWith('application/zip 형식은'));
   assert.ok(said('assistant.catalogInstall.serverNotConnected')('github', '').startsWith('github MCP 서버가'));

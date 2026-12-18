@@ -4,6 +4,32 @@ Changes to hermes-lang-ko-plus by version, newest first. Installation and usage 
 
 한국어: [CHANGELOG.md](CHANGELOG.md)
 
+## 0.4.7 (2026-12-19)
+
+Every string read again sentence by sentence: 54 sentences that read awkwardly are rewritten, and the invisible characters in the documents that Hermes's install scan flagged are taken out. On every Hermes out now (1.0.4 to 1.0.7).
+
+**Changed**
+
+- **Sentence flow** (54 strings): sentences whose meaning was right but that followed the English word order too closely.
+  - The settings home section "Look and feel" is now 모양 및 동작 (was 모양과 느낌, a word-for-word "shape and feeling"). The section holds appearance, notifications and keyboard shortcuts.
+  - The rate-limit error now says first what hit the limit: "이 모델이 OpenRouter의 상위 제공업체에서 요청 한도에 걸렸습니다. 내 계정의 한도에 걸린 것은 아닙니다." (this model hit a rate limit at OpenRouter's upstream provider; your account did not hit its limit).
+  - Sentences that chained several points are split, e.g. the notice after sending a message to a stored chat.
+  - Others: "a name is needed" is now "enter a name", "the user can still edit it" is now "you can still edit it", "paints an artwork behind the app" is now "on the app's background".
+  - One greeting on the first screen said 당신 ("you"), which Korean screens avoid; it now says 그 질문 ("that question"). It was the last 당신 in the pack.
+- **Term test**: 당신 and 모양과 느낌 fail if they come back, and the check for an English-style plural 들 now also catches one-syllable nouns (이 창들이).
+- **Translation guide** (`docs/UPDATING.md`): after a fix, read each sentence for flow, and split a long sentence that chains a reason and its result.
+- **Invisible characters removed from the documents**: the U+2060 WORD JOINER characters that 0.4.4 put between the letters of README, CHANGELOG and docs/UPDATING.md are gone.
+  - Hermes 1.0.7 scans a plugin before installing it and reported the 431 lines that had them as high "invisible unicode" findings (possible hidden instructions). The verdict became caution, so Hermes Desktop refused to install the pack from Git and the CLI asked for `--force`. Without them the scan reports safe again.
+  - The cost: GitHub may again end a line inside a Korean word, which is what the joiners prevented.
+  - `tools/wordjoin.mjs` became `tools/invisible.mjs`, which finds and removes such characters, and the tests fail if any file has one.
+
+**Checked**
+
+- **How**: all 7,612 strings (7,537 in the catalog and those in `desktop/plugin.js`) were read with their English in 8 batches. 55 findings came back; each was compared with the screen that shows it in the Hermes 1.0.7 sources, and 54 were fixed. 복구 in the credits notification is the settled term, so it stays.
+- The tests, `tools/check.mjs` and `hermes plugins validate .` (Hermes 1.0.7) pass, and the security scan reports `safe`.
+- Loaded through the language registry of Hermes 1.0.4, 1.0.7 and the development code (`e44de83`): 7,412, 7,516 and 7,522 catalog strings show in Korean, the same as 0.4.6, and none has the wrong form.
+- The 59 changed strings (52 in the catalog, 7 from scripts) were laid out at 211 widths from 160 to 1000 px: no break inside a word and nothing overflows. One line ends at "보여 / 줄 수는", where 줄 is the helper verb 주다 (show to), not the 줄 of "할 줄 안다", so the break is natural.
+
 ## 0.4.6 (2026-12-19)
 
 Corrects one sentence that 0.4.5 rewrote. On every Hermes out now (1.0.4 to 1.0.7).

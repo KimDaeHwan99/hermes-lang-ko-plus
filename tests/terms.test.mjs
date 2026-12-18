@@ -53,7 +53,10 @@ const RETIRED = [
   { word: /팝오버/, use: '제안 목록 (the list that opens when you type @ or /)' },
   { word: /온보딩/, use: '첫 설정 (onboarding, the first-run setup chat)' },
   { word: /존재하지 않/, use: '없습니다, 찾을 수 없습니다 (does not exist)' },
-  { word: /(?:^|\s)이 [가-힣]{2,}들(?:이|은|을|의)\s/, use: '이 작업이, 이 폴더의 (no English plural 들 after 이)' },
+  { word: /(?:^|\s)이 [가-힣]+들(?:이|은|을|의)\s/, use: '이 작업이, 이 폴더의, 이 창이 (no English plural 들 after 이)' },
+  // Found in 0.4.7 by reading every string: Korean screens do not call the user 당신, and "look and feel" is not 느낌.
+  { word: /당신/, use: '(leave it out: Korean screens do not call the user 당신)' },
+  { word: /모양과 느낌/, use: '모양 및 동작 (Look and feel, the settings section)' },
   {
     word: /(?<!Hermes |Nous )Cloud (?:컴퓨터|에이전트|연결)/,
     use: '클라우드 컴퓨터, 클라우드 에이전트 (only the names Hermes Cloud and Nous Cloud stay in English)'
