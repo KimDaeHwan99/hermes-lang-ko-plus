@@ -352,7 +352,7 @@ const translations = {
         },
         upstream_rate_limit: {
           body: (provider, model) =>
-            `${theModel(model, '은')} 내 계정이 아니라 ${provider}의 상위 제공업체에서 요청이 제한되고 있습니다. 잠시 후 다시 시도하세요.`,
+            `${theModel(model, '은')} 내 계정이 아니라 ${provider}의 상위 제공업체에서 요청 한도에 걸렸습니다. 잠시 후 다시 시도하세요.`,
           title: (_provider, model) => `지금 ${model || '이 모델'}에 요청이 몰리고 있습니다`
         }
       },
@@ -422,7 +422,7 @@ const translations = {
   },
   cron: {
     control: {
-      lastCancelled: reason => (reason ? `마지막 실행이 취소됨: ${reason}` : '마지막 실행이 취소됨')
+      lastCancelled: reason => (reason ? `마지막 실행이 중지됨: ${reason}` : '마지막 실행이 중지됨')
     }
   },
   desktop: {
@@ -561,7 +561,7 @@ const translations = {
   },
   sidebar: {
     projects: {
-      branchOff: () => ({ after: '에서 분기', before: '' }),
+      branchOff: () => ({ after: '에서 새 브랜치', before: '' }),
       toggle: (label, open) => `${label} 대화 ${open ? '표시' : '숨기기'}`
     }
   },

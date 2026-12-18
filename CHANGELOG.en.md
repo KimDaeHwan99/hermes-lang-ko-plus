@@ -4,6 +4,42 @@ Changes to hermes-lang-ko-plus by version, newest first. Installation and usage 
 
 한국어: [CHANGELOG.md](CHANGELOG.md)
 
+## 0.4.4 (2026-12-18)
+
+One feature, one Korean word: places where the same feature was named with two different words now use one, and words that did not fit what their screen does were corrected. 81 strings changed, on every Hermes out now (1.0.4 to 1.0.7).
+
+**Changed**
+
+- **Same feature, same word** (55 strings): where one English term named one feature but the Korean was split between two words, the pack now uses one. The grammar may change its form, never the word.
+  - Remote Spending: 원격 결제 → 원격 지출 (12), the word Hermes uses in the terminal.
+  - Windows and the preview: 다시 불러오기 → 새로고침 (6). MCP the other way: 새로고침 → 다시 불러오기 (3), as Hermes words `/reload-mcp`.
+  - Transcribing a recording and its errors: 텍스트 변환, 음성 인식 and others → 전사 (5). 음성 인식 now names only the speech-to-text feature.
+  - Custom: 직접 설정 → 사용자 지정 (5). Secret: 시크릿 → 비밀 값 (3). Cloud: Cloud → 클라우드 (4). Remove: 삭제 → 제거 (4).
+  - 13 more, among them Action 작업, the queued turn 대기 중인 다음 턴, the message box 입력창, resuming a chat 이어가기, history 기록, and "when it restarts" 다시 시작할 때.
+- **Words that did not fit their screen** (25):
+  - The base-branch list shown when a worktree is created read "main에서 분기"; it now reads "main에서 새 브랜치". In this pack 분기 is the name of branching a chat, so the git branch read as a chat branch.
+  - On the first-run screen that connects to another machine, "이 컴퓨터를 테스트하기 전에" (before testing this computer) now reads "연결을 테스트하기 전에" (before testing the connection) (3). In this pack 이 컴퓨터 is the PC in front of you, and what gets tested is the remote connection. For the same reason the Hermes Cloud list's button "이 컴퓨터 사용" now reads "이 창에서 사용" (use in this window), the pill it turns into.
+  - An agent's app switch: "에이전트에서 사용 가능" → "이 에이전트에서 사용 가능", and its description gets back "other agents keep it" (2). The switch affects only that agent but read as if it turned the app off for all of them.
+  - The user's own answer was worded as 응답, the pack's word for the AI's reply: the notification that waits for input now says 입력, the MCP setup card 답변 (2).
+  - The Call Type description named "Chained(연쇄 방식)", which the picker never shows; it now names the option the picker shows, '음성 대화(실시간 아님)'. The English description has the same mismatch.
+  - The tool view descriptions said 원시 for "raw" (3), which reads as "primitive"; they now say 원본, like the other description of the same setting and "원본 응답".
+  - After a routine run is stopped with the Stop button, its note read "마지막 실행이 취소됨" (cancelled); it now reads "중지됨", like the button and the toast.
+  - The subagent settings hint "변경 사항은 로컬에만 유지됩니다" read as "kept on this computer only"; it now says what it means, "'적용'을 누르기 전까지 변경 사항은 반영되지 않습니다".
+  - 10 more: the plugin install dialog's 호스트 기능 → 호스트 권한 (permissions), a goal's 결과 → 기대 결과 (expected outcome), the plugin state 대화형 세션 없음 → 데스크톱 세션 없음, the voice button's "Hermes와 대화하기" → "Hermes와 음성 대화하기", a queued turn's 다음 → 다음 차례로 보내기, the notification button 컴퓨터 열기 → 컴퓨터 설정 열기, an app that left the catalog: 이 도구를 → 이 앱의 도구를, shared metrics' 놓친 편집 → 실패한 편집 (failed edits), debug share's "공개 붙여넣기 아님" → "공개 붙여넣기 서비스에 올리지 않음" (not a paste site), and the update hold's 업데이트 표시 → a marker file.
+- **Rate limit upstream**: "요청이 제한되고 있습니다" → "요청 한도에 걸렸습니다", like the other rate-limit messages.
+- **Term test**: `tests/terms.test.mjs` fails when one of 14 replaced words (원격 결제, 시크릿, 재시작, 원시 and others) comes back, and checks that the strings of 12 features (git branch and chat branch, resuming a chat and resuming paused work, Undo, Custom, voices, speech to text, transcription, reloading MCP, reloading a window, Remote Spending) use their word.
+
+**Checked**
+
+- **Context review**: all 7,612 translated strings, in eight slices, were reviewed again with AI for whether each fits the screen and the function it is on. Literal translations whose meaning comes through were left alone. Each of the 24 places found was checked against the screen code that uses it in the Hermes 1.0.7 source; all 24 held up and were changed.
+- The tests (the new term test included), `tools/check.mjs` and `hermes plugins validate .` (Hermes 1.0.7) pass.
+- Through the language registry of 1.0.4, 1.0.7 and `e44de83`: 7,412, 7,516 and 7,522 YAML strings shown in Korean, as with 0.4.3, none with the wrong type.
+- The 81 changed strings were laid out at 211 widths from 160 to 1000 px: no break inside a word, and no break such as "할 / 수".
+
+**Not checked**
+
+- The changed strings were not opened one by one in Hermes; their line breaks were measured on a test page.
+
 ## 0.4.3 (2026-12-18)
 
 Translates ahead of time a card that the next Hermes version adds. Hermes 1.0.4 to 1.0.7 use none of the 6 strings 0.4.3 changed, so their screens stay the same.

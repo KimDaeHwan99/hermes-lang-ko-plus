@@ -168,7 +168,7 @@ test('Desktop half: branches follow the English conditions', () => {
   assert.equal(said('shell.modelMenu.signInExpired')(''), '로그인이 만료되었습니다');
   assert.equal(said('settings.model.moaReferenceToggle')(true, 2), '참조 2 끄기');
   assert.equal(said('settings.model.moaReferenceToggle')(false, 2), '참조 2 켜기');
-  assert.equal(said('cron.control.lastCancelled')(''), '마지막 실행이 취소됨');
+  assert.equal(said('cron.control.lastCancelled')(''), '마지막 실행이 중지됨');
   assert.equal(said('install.testSucceeded')('http://h', '1.0.6'), 'http://h에 연결했습니다(1.0.6).');
   assert.equal(said('install.testSucceeded')('http://h', ''), 'http://h에 연결했습니다.');
   assert.equal(said('skills.plugins.updateAllDone')(2, 0, 0), '2개 업데이트됨');
