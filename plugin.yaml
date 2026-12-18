@@ -1,5 +1,5 @@
 name: hermes-lang-ko-plus
-version: 0.4.5
+version: 0.4.6
 description: Hermes Desktop 화면을 한국어로 바꿔 주는 언어 팩입니다. 화면 문구를 바꾸고 한국어 줄바꿈을 단어 단위로 맞추며, 네트워크에 접속하지 않습니다. (Korean language pack for Hermes Desktop; text and Korean line breaking only, no network)
 requires_hermes: ">=0.21.6"
 provides_locales:

@@ -171,10 +171,10 @@ Mistakes are still possible in 7,500 strings: please [open an issue](https://git
 
 The full history is in [CHANGELOG.en.md](CHANGELOG.en.md).
 
+- **0.4.6** (2026-12-19): corrects a 0.4.5 rewrite on the update-wait dialog that had turned the English "can load" into a certainty.
 - **0.4.5** (2026-12-19): rewrites 29 strings whose meaning came through but whose Korean read as stiff translation (the update-wait screen's 점유 is now 사용 중, the composer's 팝오버 is now 제안 목록).
 - **0.4.4** (2026-12-18): one feature, one word. Places where the same feature was named with two Korean words now use one (원격 결제 → 원격 지출, 시크릿 → 비밀 값), and 25 words that did not fit what their screen does were corrected (the git base-branch list said 분기, the word for branching a chat). A new test keeps the terms from splitting again.
 - **0.4.3** (2026-12-18): translates ahead of time the 5 strings of a card that the next Hermes version adds, and renames the 거부 button 허용 안 함. The screens of Hermes 1.0.4 to 1.0.7 stay the same.
-- **0.4.2** (2026-12-18): no more dual particles such as "{0}을(를)". The particle after an agent's name follows how the name is read ("Hermes가 듣는 중…").
 
 ## For contributors
 

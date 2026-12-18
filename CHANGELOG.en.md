@@ -4,6 +4,25 @@ Changes to hermes-lang-ko-plus by version, newest first. Installation and usage 
 
 한국어: [CHANGELOG.md](CHANGELOG.md)
 
+## 0.4.6 (2026-12-19)
+
+Corrects one sentence that 0.4.5 rewrote. On every Hermes out now (1.0.4 to 1.0.7).
+
+**Changed**
+
+- **The dialog that asks whether to start during an update**: 0.4.5 rewrote it as "업데이트가 덜 끝난 상태로 Hermes를 불러와" (loads Hermes not fully updated), which states as certain what the English ("can load") gives as a possibility; "불러와" (loads) was also an odd word for an app starting. It now says "업데이트가 덜 끝난 상태로 실행될 수 있고" (may run not fully updated).
+  - The sentence now: "지금 시작하면 업데이트가 덜 끝난 상태로 실행될 수 있고, 업데이트를 다시 실행하기 전까지 제대로 동작하지 않을 수 있습니다."
+- **Translation guide** (`docs/UPDATING.md`): a rewrite for natural Korean keeps what the English says about possibility (can, may).
+
+**Checked**
+
+- The tests, `tools/check.mjs` and `hermes plugins validate .` (Hermes 1.0.7) pass.
+- The changed sentence was laid out at 211 widths from 160 to 1000 px: no break inside a word, and no break such as "할 / 수".
+
+**Not checked**
+
+- This dialog shows only while a process left by an update holds Hermes files, so it was not brought up on a Hermes screen.
+
 ## 0.4.5 (2026-12-19)
 
 29 strings whose meaning came through but whose Korean read as stiff, word-for-word translation now read the way Korean screens say it. On every Hermes out now (1.0.4 to 1.0.7).
