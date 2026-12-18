@@ -1,6 +1,6 @@
 # Korean (한국어) strings for Hermes Desktop: hermes-lang-ko-plus.
-# English source: NousResearch/hermes-agent apps/desktop/src/i18n/en.ts at v1.0.6
-# plus the strings added on main up to 6e1207a (2026-12-18) for the next version; Hermes ignores keys it does not have.
+# English source: NousResearch/hermes-agent apps/desktop/src/i18n/en.ts at v1.0.7
+# plus the strings added on main up to e44de83 (2026-12-18) for the next version; Hermes ignores keys it does not have.
 # where the redesigned interface words a key differently (i18n/redesign/en.ts), the Korean follows that wording.
 # One JSON-quoted "key": "value" pair per line, sorted by key. Function entries use positional {0}, {1}.
 # Entries that need code (branches, arrays, intro tables, a particle that follows how a name sounds) live in desktop/plugin.js and are absent here.
@@ -8,7 +8,7 @@
 # older Hermes versions ignore them. A string over an English function is a positional {0}/{1} template there.
 # Some spaces are U+00A0 (no-break space): it keeps a word that cannot start a line with the word before it
 # ("할 수", "실행 중", "한 번"). Type normal spaces and run `node tools/nbsp.mjs`; it puts them in.
-# 7532 entries.
+# 7537 entries.
 "agents.activeCount": "{0}개 활성"
 "agents.ageDays": "{0}일 전"
 "agents.ageHours": "{0}시간 전"
@@ -127,11 +127,15 @@
 "assistant.approval.deny": "거부"
 "assistant.approval.denyReason": "거부 사유"
 "assistant.approval.denyReasonPlaceholder": "Hermes에게 이유를 알려 주세요(선택 사항)"
+"assistant.approval.device.allow": "허용"
 "assistant.approval.device.allowOnce": "한 번 허용"
 "assistant.approval.device.allowSession": "이 대화에서 허용"
+"assistant.approval.device.askBody": "허용하면 이 에이전트가 이 컴퓨터에서 명령을 실행하고, 파일을 편집하며, 앱을 사용할 수 있습니다. 명령 승인은 평소와 똑같이 적용됩니다. '허용 안 함'을 누르면 이 에이전트의 원격 실행이 꺼지며, 에이전트 페이지에서 다시 켤 수 있습니다."
+"assistant.approval.device.askFailed": "답변을 저장하지 못했습니다"
+"assistant.approval.device.askTitle": "{1}의 {0}에게 이 컴퓨터 사용을 허용할까요?"
 "assistant.approval.device.badge": "내 컴퓨터"
 "assistant.approval.device.badgeHint": "에이전트가 실행되는 곳이 아니라 내 컴퓨터에서 실행되었습니다."
-"assistant.approval.device.deny": "거부"
+"assistant.approval.device.deny": "허용 안 함"
 "assistant.approval.device.sendFailed": "답변을 보내지 못했습니다"
 "assistant.approval.device.title": "내 컴퓨터에서 실행할까요?"
 "assistant.approval.gatewayDisconnected": "Hermes가 지금 오프라인입니다. 명령은 승인 시간이 초과될 때까지 계속 답변을 기다립니다. 다시 연결한 뒤 답변을 다시 보내세요."
@@ -5302,6 +5306,7 @@
 "settings.gateway.userDevice.modes.ask": "매번 묻기"
 "settings.gateway.userDevice.modes.off": "끄기"
 "settings.gateway.userDevice.noGitBash": "여기서 명령을 실행하려면 Git for Windows가 필요합니다. git-scm.com에서 설치한 뒤 Hermes를 다시 시작하세요."
+"settings.gateway.userDevice.notAsked": "아직 묻지 않았습니다. 이 에이전트가 처음 이 컴퓨터를 사용하려 할 때 Hermes가 묻습니다."
 "settings.gateway.userDevice.overviewDescription": "이 컴퓨터에서 명령 실행, 파일 편집, 앱 사용"
 "settings.gateway.userDevice.section": "이 컴퓨터"
 "settings.gateway.userDevice.title": "원격 실행"

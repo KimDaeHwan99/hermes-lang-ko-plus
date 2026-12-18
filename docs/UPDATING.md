@@ -6,7 +6,7 @@
 
 - **일주일에 한 번** 새 문구가 있는지 확인합니다. Hermes 정식 버전은 며칠에 한 번꼴로 나옵니다.
 - 새 문구나 뜻이 바뀐 문구가 **있을 때만** 새 버전을 올립니다. 없으면 아무것도 하지 않습니다.
-- 공식 목록의 이전 PR이 아직 열려 있으면 **새 PR을 만들지 않고 그 PR을 고칩니다.**
+- 공식 목록 PR이 열려 있는 동안에는 **그 PR을 고치지 않습니다.** 고칠 때마다 Hermes 관리자가 자동 검사를 다시 승인하고, 늘어난 변경을 다시 읽어야 하기 때문입니다. 관리자가 수정을 요청했거나 PR에 올린 버전에 문제가 있을 때만 고칩니다. 그 사이의 새 버전은 이 저장소에만 올리고, PR이 병합된 뒤 쌓인 변경을 **새 PR 하나**로 올립니다(Hermes 목록 규칙 4: 버전 갱신은 새 PR로 합니다).
 - 같은 때에, Hermes가 **내장 플러그인(Bot Mode, 칸반)의 문구**를 언어 팩에 열었는지도 봅니다. `locales/_keys.desktop.json`에 `plugins.`로 시작하는 키가 생겼거나 `apps/desktop/src/i18n/plugin-i18n.ts`가 언어 팩의 문구를 읽기 시작했다면 열린 것이고, 그때 그 문구(수백 개)를 번역합니다. 1.0.6과 2026-12-17의 개발 코드에는 아직 길이 없어서 **에이전트 만들기** 창 등이 영어로 남습니다(배경: NousResearch/hermes-agent 이슈 139461, 병합되지 않고 닫힌 PR 135571).
 
 ## 준비물
@@ -120,7 +120,7 @@ Hermes Market은 `NousResearch/hermes-agent`의 `plugin-catalog/hermes-lang-ko-p
    ```bash
    gh pr list --repo NousResearch/hermes-agent --author KimDaeHwan99 --state open
    ```
-   있으면 그 PR의 브랜치를 고치고, 없으면 최신 `main`에서 새 브랜치를 만듭니다.
+   있으면 [주기](#주기)의 규칙대로 그 PR은 두고 병합을 기다립니다. 관리자가 수정을 요청했거나 PR에 올린 버전에 문제가 있을 때만 그 PR의 브랜치를 고칩니다. 없으면 최신 `main`에서 새 브랜치를 만들어 새 PR을 엽니다.
 2. 항목 파일에서 `sha`, `version`, `image`와 `screenshots` 주소 속 커밋을 모두 새 커밋으로 바꿉니다. `description`에 적힌 Hermes 버전도 확인합니다. 플러그인이 하는 일이 달라졌으면 `description`과 PR 본문에 그대로 적습니다(0.4.0부터 화면에 스타일 규칙 하나를 더합니다).
 3. 검사합니다. 첫 번째 명령에는 `ruamel.yaml`이 설치된 Python이 필요합니다.
    ```bash
