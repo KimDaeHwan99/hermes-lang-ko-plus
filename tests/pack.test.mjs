@@ -114,6 +114,8 @@ test('Desktop half: every function returns clean text for present and absent arg
     assert.equal(typeof value, 'string', key);
     assert.ok(value.trim().length > 0, key);
     assert.ok(!/undefined|null|NaN|\[object/.test(value), `${key}: ${value}`);
+    // A name in Latin letters must not bring out two particles at once ("gpt-5을(를)").
+    assert.ok(!/[을이은와]\([를가는과]\)|\(으\)로|\(이\)/.test(value), `${key}: ${value}`);
   };
   for (const key of leaves) {
     const leaf = at(key);
@@ -172,18 +174,26 @@ test('Desktop half: branches follow the English conditions', () => {
   assert.ok(said('settings.plugins.installModal.serverNotConnected')('s', 'x').endsWith('않았습니다: x'));
 });
 
-test('Desktop half: particles fit the word', () => {
+test('Desktop half: a name that arrives at run time needs no particle choice', () => {
+  // Model, plan, agent and server names are usually written in Latin letters, where 을/를 cannot be
+  // chosen ("gpt-5을(를)"). Each sentence puts a noun after the name, and the noun takes the particle.
   const title = said('assistant.thread.errorCodes.model_not_found.title');
   assert.equal(title('p', ''), '이 모델을 사용할 수 없습니다');
-  assert.equal(title('p', '하이쿠'), '하이쿠를 사용할 수 없습니다');
-  assert.equal(title('p', 'gpt-5'), 'gpt-5을(를) 사용할 수 없습니다');
+  assert.equal(title('p', '하이쿠'), '하이쿠 모델을 사용할 수 없습니다');
+  assert.equal(title('p', 'gpt-5'), 'gpt-5 모델을 사용할 수 없습니다');
+  const stopped = said('assistant.thread.errorCodes.truncated.body');
+  assert.ok(stopped('p', '').startsWith('모델이 응답을'));
+  assert.ok(stopped('p', 'gpt-5').startsWith('gpt-5 모델이 응답을'));
+  assert.ok(said('assistant.thread.errorCodes.provider_policy_blocked.title')('OpenRouter', 'gpt-5').endsWith('gpt-5 모델이 차단되었습니다'));
+  assert.ok(said('assistant.thread.errorCodes.upstream_rate_limit.body')('OpenRouter', '').startsWith('이 모델은 내 계정이 아니라'));
+  assert.ok(said('preview.noInlineBody')('').startsWith('이 파일 형식은'));
+  assert.ok(said('preview.noInlineBody')('application/zip').startsWith('application/zip 형식은'));
+  assert.ok(said('assistant.catalogInstall.serverNotConnected')('github', '').startsWith('github MCP 서버가'));
   const plan = said('settings.billing.plan.effectScheduled');
-  assert.ok(plan('프로', '내일', '').startsWith('프로로 변경'));
-  assert.ok(plan('베이직', '내일', '').startsWith('베이직으로 변경'));
-  assert.ok(plan('스페셜', '내일', '').startsWith('스페셜로 변경'));
-  assert.ok(plan('Plus', '내일', '+10').startsWith('Plus(으)로 변경'));
-  assert.equal(at('composer.portalPlaceholders')[2]('헤르메스'), '헤르메스와 루틴 만들기');
-  assert.equal(at('composer.portalPlaceholders')[2]('에이전트'), '에이전트와 루틴 만들기');
+  assert.ok(plan('Plus', '내일', '+10').startsWith('Plus 요금제로 변경 — 내일에 적용됩니다.'));
+  for (const name of ['Hermes', '헤르메스', '도우미']) {
+    assert.equal(said('composer.portalPlaceholders.2')(name), `${name}에게 맡길 루틴 만들기`);
+  }
 });
 
 test('intro: fifteen personalities with five lines each', () => {

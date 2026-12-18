@@ -6,8 +6,8 @@ Korean (한국어) language pack for [Hermes Desktop](https://github.com/NousRes
 
 It has two halves that install as one plugin:
 
-- `locales/ko.desktop.yaml`: 7,540 plain-text strings, 1,256 of them `redesign.*` keys for the redesigned interface's own screens.
-- `desktop/plugin.js`: 64 entries that a YAML pack cannot express (sentences with optional parts, on/off wording, rotating placeholders, correct Korean particles after names), the chat intro lines for all 15 personalities, and one style rule for Korean line breaking.
+- `locales/ko.desktop.yaml`: 7,542 plain-text strings, 1,256 of them `redesign.*` keys for the redesigned interface's own screens.
+- `desktop/plugin.js`: 64 entries that a YAML pack cannot express (sentences with optional parts, on/off wording, wording that depends on a count, rotating placeholders), the chat intro lines for all 15 personalities, and one style rule for Korean line breaking.
 
 ## Relation to hermes-lang-ko
 
@@ -79,11 +79,11 @@ Measured against the Desktop key export of Hermes Agent 1.0.6 (7,663 text entrie
 
 | | Entries |
 | --- | --- |
-| Translated in `ko.desktop.yaml` | 7,522 (15 more are kept for older Hermes versions, and 3 are there ahead of the next one) |
+| Translated in `ko.desktop.yaml` | 7,522 (15 more are kept for older Hermes versions, and 5 are there ahead of the next one) |
 | Translated in `desktop/plugin.js` | 63, plus the intro lines (15 personalities × 5, and 5 for custom personalities); 1 more is there ahead of the next version |
 | Left identical to English on purpose | 77 (brand names, URLs, units and format-only patterns such as `${a} · ${b}`) |
 
-The 4 strings for the next version come from Hermes main at `35ee9b9` (2026-12-17). Hermes 1.0.6 ignores them; they appear once Hermes itself is updated, without a new version of this pack. Where the English of a key differs between Hermes versions, the Korean is worded to be true in each of them. Checked by loading the pack through the language registry of 1.0.4, of 1.0.6 and of that commit: no string has the wrong type in any of them. If the English changes again before the release, the affected strings are corrected in a later update.
+The 6 strings for the next version come from Hermes main at `6e1207a` (2026-12-18). Hermes 1.0.6 ignores them; they appear once Hermes itself is updated, without a new version of this pack. Where the English of a key differs between Hermes versions, the Korean is worded to be true in each of them. Checked by loading the pack through the language registry of 1.0.4, of 1.0.6 and of that commit: no string has the wrong type in any of them. If the English changes again before the release, the affected strings are corrected in a later update.
 
 Core, CLI and TUI messages are not part of this pack. They use the Korean catalogs bundled with Hermes.
 
@@ -129,6 +129,8 @@ Things to know:
 Every entry was compared with its English source in two full passes (36 review batches, about 730 findings), and each finding was accepted, edited or rejected individually. A consistency pass then unified terms across the catalog. Both halves were also loaded through Hermes Desktop's own language registry (v1.0.0 sources): every entry has the type Hermes expects, and the result is the same whichever half loads first. The translation and review were done with AI assistance (Claude) under the direction of a native Korean speaker. Mistakes are still possible in 7,500 strings: please open an issue with the screen and the wording you expected.
 
 For 0.4.0 the 7,509 strings of the previous release were compared with the English again from the start: all of them once, and about three quarters a second time. Of 490 findings, 6 were rejected and 8 were resolved with a different wording than proposed; 533 strings in the YAML and 27 lines in `desktop/plugin.js` changed. Where the meaning was in doubt, the behaviour was read in the Hermes source (spoken approval, for example, only recognises the English words "yes" and "no", and the notice now says so). The 32 strings that are new since 0.3.2 were translated at the same time. This release was checked in the web app of Hermes 1.0.6 (`hermes webapp`, the same interface code as Desktop) running from a temporary home; it was not opened in the installed Desktop window. The files of an installed Desktop 1.0.6 were read instead: its window carries the code that writes the language to `<html lang>` and sets no content security policy that would block the style.
+
+For 0.4.1 the second reading was completed. The 1,665 strings that had been read once were read again, so each of those 7,509 strings has now been compared with the English twice; the 63 entries of `desktop/plugin.js`, the 80 intro lines and the 31 strings added to the YAML in 0.4.0 were read again in a review separate from the translation. All 41 findings were applied, 3 of them with a different wording than proposed, and the same kinds of problem were then searched for across the pack: 63 strings in the YAML, 14 sentences and 7 intro lines in `desktop/plugin.js` changed. The name of a button or menu inside a sentence is now in single quotes, an AI reply is 응답 and a person's answer 답변, and Tips is 팁. Sentences in `desktop/plugin.js` used to attach a particle to a name supplied at run time, which showed both forms for a name in Latin letters ("gpt-5을(를)"); 11 of them now put a noun after the name ("gpt-5 모델을"). 154 YAML strings keep the dual form after a placeholder, because a plain string cannot choose. Two strings that are new on Hermes main at `6e1207a` were added, and two whose English changed there were reworded to be true in 1.0.6 and in the next version. `register()` now catches an error from adding the style: Hermes unloads everything a plugin registered when its `register()` throws, and the translations must not depend on the style. Checked through the language registry of 1.0.4, 1.0.6 and `6e1207a` (7,422, 7,522 and 7,526 YAML strings registered, none with the wrong type), by measuring every changed string at 211 widths from 160 to 1000 px (no break inside a word), and in the web app of Hermes 1.0.6 on 13 settings pages and 7 other screens (no line broken inside a word; the 4 changed strings that appear there show the new wording); not in the installed Desktop window.
 
 ## Updating to a new Hermes version
 

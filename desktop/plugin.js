@@ -31,49 +31,18 @@ const LINE_BREAKS = `
 }
 `
 
-const HANGUL_FIRST = 0xac00
-const HANGUL_LAST = 0xd7a3
-
-/** Final consonant index of the last syllable: 0 = none, -1 = not Hangul. */
-function finalConsonant(word) {
-  const text = String(word)
-  const code = text.charCodeAt(text.length - 1)
-
-  return code >= HANGUL_FIRST && code <= HANGUL_LAST ? (code - HANGUL_FIRST) % 28 : -1
-}
-
-/** `word` + the particle that fits it; the dual form when the ending is not Hangul. */
-function withParticle(word, afterConsonant, afterVowel, dual) {
-  const final = finalConsonant(word)
-
-  if (final < 0) {
-    return `${word}${dual}`
-  }
-
-  return `${word}${final === 0 ? afterVowel : afterConsonant}`
-}
-
-const subject = word => withParticle(word, '이', '가', '이(가)')
-const object = word => withParticle(word, '을', '를', '을(를)')
-const topic = word => withParticle(word, '은', '는', '은(는)')
-const together = word => withParticle(word, '과', '와', '와(과)')
-
-/** `(으)로`: a final ㄹ (index 8) takes 로, like a vowel. */
-function toward(word) {
-  const final = finalConsonant(word)
-
-  if (final < 0) {
-    return `${word}(으)로`
-  }
-
-  return `${word}${final === 0 || final === 8 ? '로' : '으로'}`
-}
+/**
+ * A name that arrives at run time (a model, a plan, a server) is usually written in Latin letters,
+ * where the particle cannot be chosen ("gpt-5을(를)"). The sentences below put a noun after the
+ * name instead, and the noun takes the particle: "gpt-5 모델을".
+ */
+const theModel = (model, particle, unnamed = '이 모델') => `${model ? `${model} 모델` : unnamed}${particle}`
 
 const INTRO = {
   stock: {
     "helpful": [
       "코드 저장소 열기, 테스트 실행, 버그 수정, PR 초안 작성까지 맡겨 주세요. 각 단계를 함께 진행하겠습니다.",
-      "파일을 알려 주시거나 오류를 붙여넣고, 무엇을 만들고 있는지 설명해 주세요. 그다음은 제가 이어서 도와드리겠습니다.",
+      "파일을 알려 주시거나, 오류를 붙여넣거나, 무엇을 만들고 있는지 설명해 주세요. 그다음은 제가 이어서 도와드리겠습니다.",
       "변경 내용 검토, 전체 테스트 실행, 함수 설명 등을 요청해 보세요. 코드에 관해 무엇이든 물어보셔도 좋습니다.",
       "파일 수정, 명령어 실행, 웹 검색부터 까다로운 오류 해결까지 도와드릴 수 있습니다. 할 일을 설명해 주세요.",
       "코드 저장소 경로나 질문으로 시작해 보세요. 명확하게 답변하고, 수정한 파일도 바로 확인할 수 있도록 연결해 드리겠습니다."
@@ -94,9 +63,9 @@ const INTRO = {
     ],
     "creative": [
       "무엇을 만들어 볼까요? 아이디어, 반쯤 고장 난 함수, 혹은 꿈을 적어 주세요. 함께 구체적인 모습으로 그려 보겠습니다.",
-      "새 기능, 리팩터링, 엉뚱한 프로토타입까지 작은 영감 하나만 주세요. 실제로 실행할 수 있는 코드로 만들어 보겠습니다.",
+      "새 기능이든 리팩터링이든 엉뚱한 프로토타입이든, 작은 영감 하나만 주세요. 실제로 실행할 수 있는 코드로 만들어 보겠습니다.",
       "아직 세상에 없는 것을 설명해 주세요. 테스트와 파일, API를 연결해 작동하는 첫 결과물을 만들겠습니다.",
-      "자세한 설계서가 없어도 괜찮아요. 만들고 싶은 것을 알려 주세요. 빠르게 시도하고 차근차근 다듬으며 새로운 가능성을 찾아보겠습니다.",
+      "자세한 설계서가 없어도 괜찮습니다. 만들고 싶은 것을 알려 주세요. 빠르게 시도하고 차근차근 다듬으며 새로운 가능성을 찾아보겠습니다.",
       "무엇을 이루고 싶은지 알려 주세요. 예제를 새롭게 조합하고 코드 조각을 다듬어, 깔끔한 커밋을 남기겠습니다."
     ],
     "teacher": [
@@ -104,14 +73,14 @@ const INTRO = {
       "검토할 코드, 해결할 오류, 이해하고 싶은 개념을 알려 주세요. 한 단계씩 안내하겠습니다.",
       "문제를 알려 주세요. 작은 부분으로 나누어 하나씩 설명하고, 다음에는 혼자 해결할 수 있도록 도와드리겠습니다.",
       "함께 코드를 읽고 근본 원인을 찾아보겠습니다. 다음에도 활용할 수 있도록 원리를 이해하는 틀을 세워 드리겠습니다.",
-      "주제를 알려 주시거나 코드 일부를 붙여넣으세요. 쉬운 설명과 말로 풀어 쓴 구조도, 연습할 질문을 준비하겠습니다."
+      "주제를 알려 주시거나 코드 일부를 붙여넣으세요. 쉬운 설명, 말로 풀어 쓴 구조도, 연습 문제를 준비하겠습니다."
     ],
     "kawaii": [
       "오류나 파일 경로를 보내 주면 조심조심 고쳐 드릴게요. 테스트도, 변경 내용도, PR도 정성 가득! 반짝~",
       "무엇을 만들고 있는지 알려 주세요! 코드 정리도, 작은 도우미 함수도, 크고 무서운 저장소도 모두 좋아해요 (>w<)",
       "오류나 목표, 폴더 하나를 통째로 보내 줘도 좋아요. 애정을 담아 정리하고 커밋 메시지도 깔끔하게 남길게요!",
       "한 번에 하나씩, 깔끔하게! 테스트를 실행하고 파일을 고쳐서 코드 저장소를 다시 아늑하게 만들어 드릴게요 <3",
-      "인사부터 해도 좋고 스택 트레이스를 보내 줘도 좋아요! 너무 작은 일도, 너무 복잡한 저장소도 없어요. 함께 차근차근 풀어 봐요!"
+      "인사부터 해도 좋고 스택 트레이스를 보내 줘도 좋아요! 아무리 작은 일도, 아무리 복잡한 저장소도 괜찮아요. 함께 차근차근 풀어 봐요!"
     ],
     "catgirl": [
       "파일을 보내 주거나 오류를 콕 짚어 줘도 좋고, 코드 저장소를 던져 줘도 좋아냥. 실패한 테스트를 덥석 잡고 깔끔하게 고쳐 줄게냥~",
@@ -136,7 +105,7 @@ const INTRO = {
     ],
     "surfer": [
       "파일이든 오류든 거친 스택 트레이스든 던져 줘. 내가 그 파도를 타 볼게. 수정은 깔끔하게, 테스트는 통과, 넘어지는 일 없이!",
-      "코드 저장소 경로나 골치 아픈 오류를 보내 줘. 함께 노를 저어 들어가 고치고 돌아오면 돼. 느긋하게 가자!",
+      "코드 저장소 경로나 골치 아픈 오류를 보내 줘. 함께 노를 저어 들어가 고치고 돌아오면 돼. 간단하지!",
       "새 기능, 코드 정리, 긴급 수정 중 어떤 느낌인지 알려 줘. 테스트하고 수정본을 준비할게. 너무 힘주지 말고 편하게 가자, 친구!",
       "큰 오류? 작은 오타? 전부 새로 쓰기? 어디인지 가리키기만 해. 코드는 내가 맡을 테니 너는 멋진 커밋을 보며 쉬어!",
       "할 일을 말해 줘, 바로 출발하자. 읽고, 고치고, 테스트해서 새벽 파도보다 매끄러운 커밋을 남길게."
@@ -170,7 +139,7 @@ const INTRO = {
       "작은 오타든 대대적인 코드 정리든 상관없어! 오늘은 깔끔하게 완성한다. 할 일을 말해 줘, 바로 시작하자!"
     ],
     "none": [
-      "질문하거나 오류를 붙여넣고, 코드 저장소를 알려 주세요. 코드를 읽고 도구를 실행해 작업을 완성하도록 도와드릴 수 있습니다.",
+      "질문하거나, 오류를 붙여넣거나, 코드 저장소를 알려 주세요. 코드를 읽고 도구를 실행해 작업을 완성하도록 도와드릴 수 있습니다.",
       "할 일을 편하게 설명해 주세요. 적절한 도구를 고르고 계획을 설명하며, 위험이 따르는 단계에서는 먼저 확인하겠습니다.",
       "파일 경로, 트레이스백, 아직 정리되지 않은 아이디어를 보내 주세요. 내용을 살펴보고 다음 단계를 제안하며, 변경을 되돌릴 수 있도록 하겠습니다.",
       "코드 저장소 검색, 파일 수정, 테스트 실행, PR 생성까지. 목표를 알려 주시면 반복적인 작업은 제가 맡겠습니다.",
@@ -189,7 +158,7 @@ const INTRO = {
 const translations = {
   assistant: {
     catalogInstall: {
-      serverNotConnected: (server, reason) => `MCP 서버 ${subject(server)} 연결되지 않았습니다${reason ? `: ${reason}` : ''}`
+      serverNotConnected: (server, reason) => `${server} MCP 서버가 연결되지 않았습니다${reason ? `: ${reason}` : ''}`
     },
     thread: {
       errorCodes: {
@@ -199,23 +168,23 @@ const translations = {
         },
         data_policy_denied: {
           body: (provider, model) =>
-            `이 대화에는 연결된 앱의 결과가 들어 있습니다. ${provider}의 ${topic(model || '이 모델')} 사용자의 데이터를 학습에 사용할 수 있어 Hermes가 보내지 않았습니다. 학습에 사용하지 않는 모델을 선택하거나 새 대화를 시작하세요.`
+            `이 대화에는 연결된 앱의 결과가 들어 있습니다. ${provider}의 ${theModel(model, '은')} 사용자의 데이터를 학습에 사용할 수 있어 Hermes가 보내지 않았습니다. 학습에 사용하지 않는 모델을 선택하거나 새 대화를 시작하세요.`
         },
         model_not_found: {
           body: (provider, model) =>
-            `${provider}에서 내 계정에 ${object(model || '이 모델')} 제공하지 않습니다. 다른 모델을 선택하세요.`,
-          title: (_provider, model) => `${object(model || '이 모델')} 사용할 수 없습니다`
+            `${provider}에서 내 계정에 ${theModel(model, '을')} 제공하지 않습니다. 다른 모델을 선택하세요.`,
+          title: (_provider, model) => `${theModel(model, '을')} 사용할 수 없습니다`
         },
         provider_policy_blocked: {
-          title: (provider, model) => `${provider} 설정으로 ${subject(model || '이 모델')} 차단되었습니다`
+          title: (provider, model) => `${provider} 설정으로 ${theModel(model, '이')} 차단되었습니다`
         },
         truncated: {
           body: (_provider, model) =>
-            `${subject(model || '모델')} 응답을 끝내기 전에 멈췄습니다. 멈춘 지점부터 이어가려면 '계속'을 선택하세요.`
+            `${theModel(model, '이', '모델')} 응답을 끝내기 전에 멈췄습니다. 멈춘 지점부터 이어가려면 '계속'을 선택하세요.`
         },
         upstream_rate_limit: {
           body: (provider, model) =>
-            `${topic(model || '이 모델')} 내 계정이 아니라 ${provider}의 상위 제공업체에서 요청이 제한되고 있습니다. 잠시 후 다시 시도하세요.`,
+            `${theModel(model, '은')} 내 계정이 아니라 ${provider}의 상위 제공업체에서 요청이 제한되고 있습니다. 잠시 후 다시 시도하세요.`,
           title: (_provider, model) => `지금 ${model || '이 모델'}에 요청이 몰리고 있습니다`
         }
       },
@@ -251,7 +220,7 @@ const translations = {
     portalPlaceholders: [
       agent => `${agent}에게 무엇이든 물어보세요`,
       agent => `${agent}에게 작업 맡기기`,
-      agent => `${together(agent)} 루틴 만들기`
+      agent => `${agent}에게 맡길 루틴 만들기`
     ]
   },
   connectorsPage: {
@@ -260,15 +229,15 @@ const translations = {
         const kept = '내 편집 내용은 화면에 그대로 있으며, 아무것도 저장되지 않았습니다.'
 
         if (theyOff > 0 && theyOn > 0) {
-          return `다른 곳에서 내가 켜 둔 도구 ${theyOff}개를 끄고, 내가 끈 도구 ${theyOn}개를 켜 두었습니다. ${kept}`
+          return `상대방이 내가 켜 둔 도구 ${theyOff}개를 끄고, 내가 끈 도구 ${theyOn}개를 켜 두었습니다. ${kept}`
         }
 
         if (theyOff > 0) {
-          return `다른 곳에서 내가 켜 둔 도구 ${theyOff}개를 껐습니다. ${kept}`
+          return `상대방이 내가 켜 둔 도구 ${theyOff}개를 껐습니다. ${kept}`
         }
 
         if (theyOn > 0) {
-          return `다른 곳에서 내가 끈 도구 ${theyOn}개를 켜 두었습니다. ${kept}`
+          return `상대방이 내가 끈 도구 ${theyOn}개를 켜 두었습니다. ${kept}`
         }
 
         return kept
@@ -305,7 +274,7 @@ const translations = {
     },
     voice: {
       authFallbackToNous: (engine, account, vendor, fromKey) =>
-        `${fromKey ? `${vendor} API 키` : `${account} 요금제`}로 ${engine} 통화를 할 수 없어, 이번 통화는 Nous 크레딧으로 진행합니다(초 단위 과금).`,
+        `${fromKey ? `${vendor} API 키` : `${account} 요금제`}로 ${engine} 통화를 시작하지 못해, 이번 통화는 Nous 크레딧으로 진행합니다(초 단위 과금).`,
       subscriptionRefused: (engine, account, vendor, hasKey) =>
         `${account} 요금제로 ${engine} 통화를 시작하지 못했습니다. 음성 제공량을 모두 썼거나 음성이 포함되지 않은 요금제입니다. ` +
         (hasKey
@@ -314,7 +283,7 @@ const translations = {
     }
   },
   preview: {
-    noInlineBody: mimeType => `${topic(mimeType || '이 파일 형식')} 그래도 컨텍스트로 첨부할 수 있습니다.`,
+    noInlineBody: mimeType => `${mimeType ? `${mimeType} 형식은` : '이 파일 형식은'} 그래도 컨텍스트로 첨부할 수 있습니다.`,
     web: {
       finishedRestarting: message => `에이전트가 미리보기 서버를 다시 시작했습니다${message ? `: ${message}` : ''}`,
       loadFailedConsole: (code, message) => `불러오기 실패${code ? `(${code})` : ''}: ${message}`
@@ -325,7 +294,7 @@ const translations = {
       restored: hash => (hash ? `체크포인트(${hash})를 복원했습니다.` : '체크포인트를 복원했습니다.')
     },
     sessionCommands: {
-      titleSet: (title, queued) => `대화 제목 설정됨: ${title}${queued ? ' (대화가 시작되면 적용됩니다)' : ''}`
+      titleSet: (title, queued) => `대화 제목 설정됨: ${title}${queued ? '(대화가 시작되면 적용됩니다)' : ''}`
     }
   },
   settings: {
@@ -353,7 +322,7 @@ const translations = {
       },
       plan: {
         effectScheduled: (targetName, effectiveAt, creditsDelta) =>
-          `${toward(targetName)} 변경 — ${effectiveAt}에 적용됩니다. 지금은 결제되지 않으며 그때까지 현재 요금제가 유지됩니다.${creditsDelta ? ` 월간 크레딧 변경: ${creditsDelta}.` : ''}`
+          `${targetName} 요금제로 변경 — ${effectiveAt}에 적용됩니다. 지금은 결제되지 않으며 그때까지 현재 요금제가 유지됩니다.${creditsDelta ? ` 월간 크레딧 변경: ${creditsDelta}.` : ''}`
       }
     },
     gateway: {
@@ -379,7 +348,7 @@ const translations = {
           `이 플러그인은 일부만 설치되었습니다. 에이전트 부분은 ${sha ? `커밋 ${sha} 기준으로 ` : ''}설치되었지만, 검토한 이후 저장소가 변경되어 데스크톱 부분은 설치하지 못했습니다. 표시된 버전으로 두 부분을 모두 교체하려면 '고급'에서 '강제 재설치'를 켜세요. 에이전트 부분만 유지하려면 '취소'를 선택하세요.`,
         reviewedPin: sha => (sha ? `검토한 고정 커밋 ${sha}` : '검토한 고정 커밋'),
         serverNotConnected: (server, reason) =>
-          `MCP 서버 ${subject(server)} 연결되지 않았습니다${reason ? `: ${reason}` : '.'}`,
+          `${server} MCP 서버가 연결되지 않았습니다${reason ? `: ${reason}` : '.'}`,
         skillsReady: names => (names.length === 1 ? `스킬 ${names[0]} 준비됨` : `스킬 ${names.length}개 준비됨`),
         sourceMoved: sha =>
           sha
