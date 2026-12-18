@@ -22,6 +22,7 @@ Every string read again sentence by sentence: 54 sentences that read awkwardly a
   - Hermes 1.0.7 scans a plugin before installing it and reported the 431 lines that had them as high "invisible unicode" findings (possible hidden instructions). The verdict became caution, so Hermes Desktop refused to install the pack from Git and the CLI asked for `--force`. Without them the scan reports safe again.
   - The cost: GitHub may again end a line inside a Korean word, which is what the joiners prevented.
   - `tools/wordjoin.mjs` became `tools/invisible.mjs`, which finds and removes such characters, and the tests fail if any file has one.
+- **Screenshot**: the settings home, the first picture in the READMEs and in the catalog, was retaken on Hermes Desktop 1.0.7 with 0.4.7. The old one (1.0.4) still showed 모양과 느낌 and the shortcut line from before 0.4.4.
 
 **Checked**
 

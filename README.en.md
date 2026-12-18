@@ -85,7 +85,7 @@ hermes plugins list                  # hermes-lang-ko-plus, enabled
 hermes config get display.language   # ko
 ```
 
-The screenshots were taken on Hermes Desktop 1.0.4 (Windows, new interface) with this pack installed; the composer is from 1.0.0.
+The settings home was taken on Hermes Desktop 1.0.7 with 0.4.7, the other screenshots on Hermes Desktop 1.0.4 (Windows, new interface) with this pack installed, and the composer on 1.0.0.
 
 ## Update and remove
 
