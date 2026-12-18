@@ -4,9 +4,10 @@
  * locales/ko.desktop.yaml carries every plain-text string. YAML cannot express
  * the entries that Hermes Desktop keeps as functions with branches (optional
  * arguments, on/off wording), as arrays (rotating placeholders) or as nested
- * tables (the chat intro lines per personality). This file registers exactly
- * those entries for `ko` and nothing else: no key here is also in the YAML, so
- * the two halves never compete.
+ * tables (the chat intro lines per personality). Nor can it choose a particle
+ * by the sound of a name that arrives at run time ("Hermes가", "코딩봇이"). This
+ * file registers exactly those entries for `ko` and nothing else: no key here
+ * is also in the YAML, so the two halves never compete.
  *
  * It also adds one style element with one rule, so that Korean lines break
  * between words (LINE_BREAKS below). Nothing else: no network, no storage, no
@@ -37,6 +38,173 @@ const LINE_BREAKS = `
  * name instead, and the noun takes the particle: "gpt-5 모델을".
  */
 const theModel = (model, particle, unnamed = '이 모델') => `${model ? `${model} 모델` : unnamed}${particle}`
+
+/**
+ * The agent's own name and a phrase to say aloud stand right before the particle: "Hermes가 듣는 중…",
+ * "코딩봇이 듣는 중…". Which form the particle takes depends on how the name ends when it is read aloud in
+ * Korean (Hermes → 헤르메스), and lastSound() says so: 'V' for a vowel, 'L' for ㄹ, 'C' for another consonant.
+ * Where a name can be read more than one way, its usual reading decides: Bob 밥, Greg 그렉, Joseph 조셉,
+ * New York 뉴욕. Digits are read in Korean: 1 일, 3 삼, 10 십. Only a name that ends in characters with nothing to
+ * go by (an emoji, Chinese characters, Cyrillic) gets null, and that sentence puts a noun after the name and
+ * gives the particle to the noun: "🤖 에이전트가 듣는 중…". Neither way prints both forms ("Bob이(가)").
+ */
+
+/** Words whose usual reading the endings in wordSound() would get wrong, by how they end in Korean. */
+const WORD_SOUNDS = new Map(
+  Object.entries({
+    // 조셉, 박 (the surname), 굿, 갓, 빅, 백, 렉, 스웩, 드럭, 긱, 잭, 그록, 그룹, 하둡, 스눕, 테크닉, 샬럿, 줄리엣,
+    // 프라이빗, 템플릿, 초콜릿, 얼티밋, 페이버릿, 파이럿, 큇
+    C:
+      'joseph park good god big bag lag swag drug gig zach groq group hadoop snoop technique charlotte juliette ' +
+      'private template chocolate ultimate favorite favourite pirate quit',
+    // 하이메, 유메, 히메, 아니메, 아카네, 셀레네, 페르세포네, 아테네, 헤르미온느, 안티고네, 므네모시네, 체크, 쇼크, 노크,
+    // 라그나로크, 지프, 비프, 키트, 와트, 메리어트, 제트, 세트, 비트, 히트, 키트, 피트, 위트, 다이어트, 콰이어트,
+    // 헬무트, 스테이씨, 엑시트, 마스코트, and French endings that are not read: 발레, 뷔페, 부케, 베레, 카바레, 샬레, 구르메,
+    // 모네, 마네, 쉐보레, 마고, 피노, 푸조, 고도, 메를로, 데포, 데뷔
+    V:
+      'jaime yume hime anime akane selene persephone athene hermione antigone mnemosyne check shock knock ' +
+      'ragnarok jeep beep kitt watt marriott jet set bit hit kit pit wit diet quiet helmut stayc exit mascot ' +
+      'ballet buffet bouquet beret cabaret chalet gourmet monet manet chevrolet margot pinot peugeot godot merlot ' +
+      'depot debut',
+    L: 'gilles dior' // 질, 디올
+  }).flatMap(([sound, words]) => words.split(' ').map(word => [word, sound]))
+)
+
+/** How a word in Latin letters (lower case, with a vowel letter) ends in its usual Korean reading. */
+function wordSound(word) {
+  const known = WORD_SOUNDS.get(word)
+  if (known) return known
+  const ends = pattern => pattern.test(word)
+  // king 킹, Sam 샘, John 존, thumb 섬, Singh 싱, and Vietnamese names: Minh 민, Thanh 타인
+  if (ends(/(ngh?|[mn]h?|mb)$/)) return 'C'
+  if (ends(/l$/)) return 'L' // Michael 마이클, model 모델
+  if (ends(/elles$/)) return 'L' // Bruxelles 브뤼셀, Seychelles 세이셸
+  if (ends(/(ennes|cannes)$/)) return 'C' // Rennes 렌, Cannes 칸
+  // Luna 루나, Hermes 헤르메스, Alex 알렉스, Josh 조시, Bach 바흐, coder 코더, Iraq 이라크
+  if (ends(/[aiouyhrsxzfvjwq]$/)) return 'V'
+  if (ends(/e$/)) {
+    if (word.length < 3) return 'V' // Le 레, Me 미
+    // Apple 애플, Google 구글, Michelle 미셸; but Marseille 마르세유, Camille 카미유
+    if (ends(/le$/)) return ends(/(eille|camille|bastille)$/) ? 'V' : 'L'
+    // home 홈, Jane 제인, iPhone 아이폰; but Daphne 다프네, Ariadne 아리아드네
+    if (ends(/[mn]e$/)) return ends(/(ph|d)ne$/) ? 'V' : 'C'
+    // Claude 클로드, Kate 케이트, unique 유니크; but type 타입, Brooke 브룩, tongue 텅
+    return ends(/(type|ooke|ngue)$/) ? 'C' : 'V'
+  }
+  if (ends(/d$/)) return ends(/pod$/) ? 'C' : 'V' // cloud 클라우드, David 데이비드; but iPod 아이팟
+  if (ends(/t$/)) {
+    // agent 에이전트, night 나이트, Robert 로버트; but Laurent 로랑, croissant 크루아상, DuPont 듀폰
+    if (ends(/[^aeiouyt]t$/)) return ends(/(aurent|lorent|aurant|ssant|pont)$/) ? 'C' : 'V'
+    // beat 비트, boat 보트, street 스트리트, suit 슈트, Kuwait 쿠웨이트; but tweet 트윗, foot 풋, biscuit 비스킷
+    if (ends(/(ea|ee|oa|ui|oo|ai|ei)t$/)) return ends(/(tweet|foot|shoot|cuit)$/) ? 'C' : 'V'
+    // out 아웃, about 어바웃, logout 로그아웃; but shout 샤우트, scout 스카우트
+    if (ends(/out$/)) return word === 'out' || /[aeiouy]/.test(word.slice(0, -3)) ? 'C' : 'V'
+    return 'C' // bot 봇, chat 챗, Matt 맷, Janet 재닛, robot 로봇, Amit 아밋
+  }
+  if (ends(/k$/)) {
+    if (ends(/[lnrsw]k$/)) return 'V' // milk 밀크, pink 핑크, Mark 마크, York 요크, desk 데스크, hawk 호크
+    // peak 피크, week 위크, DeepSeek 딥시크, oak 오크; but freak 프릭, geek 긱, Greek 그릭
+    if (ends(/(ea|ee|oa)k$/)) return ends(/(freak|geek|greek)$/) ? 'C' : 'V'
+    return 'C' // Jack 잭, book 북, Erik 에릭, Novak 노박, TikTok 틱톡, Shrek 슈렉
+  }
+  // help 헬프, camp 캠프, Philipp 필리프, loop 루프, soup 수프; but app 앱, stop 스톱, map 맵, deep 딥, Philip 필립
+  if (ends(/p$/)) return ends(/([lmrs]|ip|oo|ou)p$/) ? 'V' : 'C'
+  // sync 싱크, Marc 마르크, disc 디스크; but Eric 에릭, Mac 맥, Luc 뤽, Blanc 블랑
+  if (ends(/c$/)) return ends(/[lnrs]c$/) && !ends(/anc$/) ? 'V' : 'C'
+  // bug 버그, blog 블로그, tag 태그, Craig 크레이그, dog 도그; but Greg 그렉, JPEG 제이펙, Datadog 데이터독
+  if (ends(/g$/)) return ends(/eg$/) || (ends(/.dog$/) && !ends(/hotdog$/)) ? 'C' : 'V'
+  // b: herb 허브, bulb 벌브, hub 허브; but Bob 밥, web 웹, lab 랩, Jacob 제이컵, club 클럽, pub 펍
+  return ends(/([lr]|u)b$/) && !ends(/(club|pub)$/) ? 'V' : 'C'
+}
+
+/** A letter read by its name: 엘, 알, 엠 and 엔 end in a consonant, every other name in a vowel (에이, 비, 시 …). */
+const letterSound = letter => ({ l: 'L', r: 'L', m: 'C', n: 'C' })[letter] ?? 'V'
+
+/** Short words without a vowel letter that are read as words: 미스터, 미시즈, 미즈, 닥터, 주니어, 시니어, 세인트, 응. */
+const SHORT_WORDS = { mr: 'V', mrs: 'V', ms: 'V', dr: 'V', jr: 'V', sr: 'V', st: 'V', ng: 'C' }
+
+/**
+ * Two or three capitals are read as initials (AI 에이아이, IBM 아이비엠) unless they spell a short word (BOB 밥,
+ * ZIP 집). These spell one and are read as initials all the same (브이아이피, 엠아이티, 에스에이피), or spell none
+ * and are read as a word all the same (앱, 원, 에어).
+ */
+const INITIALS = new Set(['vip', 'mit', 'sap'])
+const CAPITAL_WORDS = new Set(['app', 'one', 'air'])
+
+/** Latin letters with marks, or of other languages, as the plain letters they are read like: José → Jose, Đức → Duc. */
+const PLAIN = { đ: 'd', ð: 'd', ł: 'l', ø: 'o', æ: 'ae', œ: 'oe', ß: 'ss', þ: 'th', ı: 'i', ŋ: 'ng', ħ: 'h', ŧ: 't' }
+const plainLetters = letters =>
+  letters
+    .normalize('NFD')
+    .replace(/\p{M}+/gu, '')
+    .replace(/[^A-Za-z]/g, letter => {
+      const plain = PLAIN[letter.toLowerCase()] ?? ''
+      return letter === letter.toLowerCase() ? plain : plain.toUpperCase()
+    })
+
+/** `value` as text. Hermes passes strings; anything else must still not break the sentence. */
+const asText = value => {
+  try {
+    return String(value ?? '')
+  } catch {
+    return ''
+  }
+}
+
+/** How `text` ends when it is read aloud in Korean: 'V', 'L' or 'C', or null where its end has nothing to go by. */
+function lastSound(text) {
+  // Only the end is read, so only the end is looked at, which also keeps a very long name quick. NFKC turns
+  // full-width and other look-alike forms into plain ones (Ａ → A, ３ → 3). Signs at the end are not read:
+  // "Hermes!", "Hermes (beta)", "Hermes 🤖".
+  const name = asText(text).slice(-80).normalize('NFKC').slice(-64).replace(/[^\p{L}\p{N}]+$/u, '')
+  const last = name.slice(-1)
+  if (last >= '가' && last <= '힣') {
+    const final = (last.charCodeAt(0) - 0xac00) % 28 // 0: no final consonant (도우미), 8: ㄹ (비서실)
+    return final === 0 ? 'V' : final === 8 ? 'L' : 'C'
+  }
+  // Digits are read in Korean: 영 (and 십, 백, 천, 만 for 10, 100 …), 일, 이, 삼, 사, 오, 육, 칠, 팔, 구.
+  if (/[0-9]/.test(last)) return 'CLVCVVCLLV'[last]
+  // Japanese kana end in a vowel except ん and っ (さくら 사쿠라, けん 켄); ー and the repeat marks keep the sound before them.
+  if (/[ぁ-ヿ]/.test(last)) return /[んンっッ]$/.test(name.replace(/[ーゝゞヽヾ]+$/, '')) ? 'C' : 'V'
+  // Chinese characters, emoji and other scripts: nothing to go by.
+  if (!/\p{Script=Latin}/u.test(last)) return null
+  if (/new[\s_-]*york$|kakao[\s_-]*talk$/i.test(name) || /TeX$/.test(name)) return 'C' // 뉴욕, 카카오톡, 레이텍
+  const letters = plainLetters(name.match(/\p{Script=Latin}+$/u)[0])
+  if (!letters) return null
+  // The last word, also of a name written without spaces: ChatGPT → GPT, MacBook → Book.
+  const word = letters.match(/[A-Z]+$|[A-Z]?[a-z]+$/)[0]
+  const lower = word.toLowerCase()
+  const spelled = letterSound(lower.slice(-1))
+  if (word.length === 1) return spelled // a letter on its own is read by its name: Plan B, SpaceX
+  const capitals = word === word.toUpperCase()
+  // No vowel letter: read letter by letter (GPT 지피티, gpt), except a few short words (Mr 미스터, Ng 응).
+  if (!/[aeiouy]/.test(lower)) return (!capitals && SHORT_WORDS[lower]) || spelled
+  if (capitals && word.length < 4) {
+    const isWord = (/^[^aeiou][aeiou][^aeiou]$/.test(lower) && !INITIALS.has(lower)) || CAPITAL_WORDS.has(lower)
+    return isWord ? wordSound(lower) : spelled
+  }
+  return wordSound(lower)
+}
+
+/** The two forms of a particle: after a consonant, after a vowel. 로 follows ㄹ as it follows a vowel ("비서실로"). */
+const PARTICLES = { 가: ['이', '가'], 로: ['으로', '로'], 라고: ['이라고', '라고'] }
+const particle = (sound, which) => PARTICLES[which][sound === 'V' || (sound === 'L' && which === '로') ? 1 : 0]
+
+/** `name` with its particle. Where its end has nothing to go by, or there is no name, `noun` follows and takes the particle. */
+const named = (name, which, noun) => {
+  const text = asText(name).trim()
+  const sound = text ? lastSound(text) : null
+  return sound ? `${text}${particle(sound, which)}` : `${text ? `${text} ` : ''}${noun}${particle(lastSound(noun), which)}`
+}
+const agentIs = agent => named(agent, '가', '에이전트') // "Hermes가", "코딩봇이", "Bob이", "🤖 에이전트가"
+const toAgent = agent => named(agent, '로', '에이전트') // "Hermes로", "코딩봇으로", "Bob으로", "🤖 에이전트로"
+
+/** A phrase to say aloud, in its quotes: "Hey Hermes"라고, "그만"이라고. Where its end has nothing to go by: 하고, which follows any phrase. */
+const quoted = (phrase, open, close) => {
+  const text = asText(phrase)
+  const sound = lastSound(text)
+  return `${open}${text}${close}${sound ? particle(sound, '라고') : ' 하고'}`
+}
 
 const INTRO = {
   stock: {
@@ -197,6 +365,14 @@ const translations = {
     }
   },
   composer: {
+    announceListening: agent => `${agentIs(agent)} 듣고 있습니다`,
+    announceTalking: agent => `${agentIs(agent)} 말하고 있습니다`,
+    hermesListening: agent => `${agentIs(agent)} 듣는 중…`,
+    hermesMuted: agent => `${agentIs(agent)} 음소거되었습니다`,
+    hermesTalking: agent => `${agentIs(agent)} 말하는 중…`,
+    switchProfileFailed: agent => `${toAgent(agent)} 전환하지 못했습니다`,
+    switchingProfile: agent => `${toAgent(agent)} 전환하는 중…`,
+    wakeWordHint: phrase => `${quoted(phrase, '"', '"')} 말하면 시작합니다`,
     voiceAccessNous: held =>
       held ? 'Nous 크레딧: 사용 가능(유료 Nous 계정)' : 'Nous 크레딧: 사용 불가(유료 Nous 계정 필요)',
     followUpPlaceholders: [
@@ -275,6 +451,7 @@ const translations = {
     voice: {
       authFallbackToNous: (engine, account, vendor, fromKey) =>
         `${fromKey ? `${vendor} API 키` : `${account} 요금제`}로 ${engine} 통화를 시작하지 못해, 이번 통화는 Nous 크레딧으로 진행합니다(초 단위 과금).`,
+      sayStopToEnd: phrase => `음성 대화를 끝내려면 ${quoted(phrase, '“', '”')} 말하세요.`,
       subscriptionRefused: (engine, account, vendor, hasKey) =>
         `${account} 요금제로 ${engine} 통화를 시작하지 못했습니다. 음성 제공량을 모두 썼거나 음성이 포함되지 않은 요금제입니다. ` +
         (hasKey
@@ -288,6 +465,9 @@ const translations = {
       finishedRestarting: message => `에이전트가 미리보기 서버를 다시 시작했습니다${message ? `: ${message}` : ''}`,
       loadFailedConsole: (code, message) => `불러오기 실패${code ? `(${code})` : ''}: ${message}`
     }
+  },
+  profiles: {
+    switchToProfile: agent => `${toAgent(agent)} 전환`
   },
   promptNotices: {
     desktopCommands: {

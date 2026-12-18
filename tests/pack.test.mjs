@@ -13,6 +13,8 @@ const leaves = leafKeys(translations);
 const at = path => path.split('.').reduce((node, key) => node[key], translations);
 /** Calls the function at `path`; its text comes back with normal spaces, so that expectations can be typed. */
 const said = path => (...args) => at(path)(...args).replaceAll('\u00a0', ' ');
+/** Both forms of a particle at once, as in "gpt-5을(를)": the reader is left to choose. */
+const DOUBLE_PARTICLE = /\((?:을|를|이|가|은|는|와|과|으|으로|로|이라|라)\)/;
 
 test('catalog: every line is one JSON-quoted pair, sorted, LF only', () => {
   assert.deepEqual(bad, []);
@@ -30,6 +32,17 @@ test('catalog: values are Korean text with sane placeholders', () => {
     assert.ok(!/\{[^}\d]*\d+[^}\d]+\}|\{\s+\d+\s*\}/.test(value), `malformed placeholder in ${key}`);
     assert.ok(!/ {2}/.test(value), `double space in ${key}`);
   }
+});
+
+test('catalog: no string offers both forms of a particle', () => {
+  // A string in the catalog puts a noun after the name ("{0} 모델을") or uses a particle that has one form
+  // ("{0}에서"). A sentence that needs the particle right after the name is a function in desktop/plugin.js.
+  for (const [key, value] of entries) assert.ok(!DOUBLE_PARTICLE.test(value), `${key}: ${value}`);
+  for (const both of ['{0}을(를)', '{0}이(가)', '{0}은(는)', '{0}와(과)', '{0}과(와)', '{0}(으)로', '“{0}”(이)라고']) {
+    assert.ok(DOUBLE_PARTICLE.test(both), both);
+  }
+  // Brackets around a word are not particles.
+  for (const fine of ['릴리스({0})를', '(로컬)', '(이전)', '(가져오기)', '새 대화(Ctrl+N)를']) assert.ok(!DOUBLE_PARTICLE.test(fine), fine);
 });
 
 test('manifest and Desktop half agree on the plugin id and the locale', () => {
@@ -115,7 +128,7 @@ test('Desktop half: every function returns clean text for present and absent arg
     assert.ok(value.trim().length > 0, key);
     assert.ok(!/undefined|null|NaN|\[object/.test(value), `${key}: ${value}`);
     // A name in Latin letters must not bring out two particles at once ("gpt-5을(를)").
-    assert.ok(!/[을이은와]\([를가는과]\)|\(으\)로|\(이\)/.test(value), `${key}: ${value}`);
+    assert.ok(!DOUBLE_PARTICLE.test(value), `${key}: ${value}`);
   };
   for (const key of leaves) {
     const leaf = at(key);
@@ -194,6 +207,74 @@ test('Desktop half: a name that arrives at run time needs no particle choice', (
   for (const name of ['Hermes', '헤르메스', '도우미']) {
     assert.equal(said('composer.portalPlaceholders.2')(name), `${name}에게 맡길 루틴 만들기`);
   }
+});
+
+test('Desktop half: the particle after an agent name follows how the name sounds in Korean', () => {
+  const listening = said('composer.hermesListening');
+  const switchTo = said('profiles.switchToProfile');
+  // A vowel at the end: 가, 로. Hermes is read 헤르메스, José 호세, gpt 지피티, Mr 미스터, さくら 사쿠라.
+  for (const name of ['Hermes', '헤르메스', '도우미', 'Jarvis', 'Claude', 'Athena', 'coder', 'default', 'ChatGPT', 'OpenAI', 'NASA', 'Hermes 2', 'Hermes (beta)', 'Agent X', 'Craig',
+    'Kate', 'Selene', 'check', 'talk', 'York', 'IT', 'gpt', 'Mr', 'José', 'Hermès', 'Müller', 'Philipp', 'Agent 15', 'PlanB', 'さくら']) {
+    assert.equal(listening(name), `${name}가 듣는 중…`);
+    assert.equal(switchTo(name), `${name}로 전환`);
+  }
+  // A consonant at the end: 이, 으로. Where a name can be read more than one way, its usual reading decides: Bob 밥,
+  // Greg 그렉, Joseph 조셉, New York 뉴욕, Park 박, LaTeX 레이텍. Digits are read in Korean: 3 삼, 0 영.
+  for (const name of ['코딩봇', '연구원', 'Sam', 'John', 'main', 'MacBook', 'LLM', 'coding', 'Singh', 'Minh', 'Outlook',
+    'Bob', 'Greg', 'Joseph', 'New York', 'Park', 'bot', 'home', 'Matt', 'STOP', 'LaTeX', 'JPEG', 'Brooke', 'Laurent', 'Blanc', 'Luc',
+    'Frédéric', 'Đức', 'Việt', 'Cannes', 'Tongue', 'Hermes 3', 'Bot 0', 'けん']) {
+    assert.equal(listening(name), `${name}이 듣는 중…`);
+    assert.equal(switchTo(name), `${name}으로 전환`);
+  }
+  // ㄹ at the end: 이, but 로. Apple is read 애플, and 1, 7 and 8 are 일, 칠 and 팔.
+  for (const name of ['비서실', 'Michael', 'personal', 'HR', 'MySQL', 'Apple', 'Google', 'Gilles', '비서1', 'Agent 007', 'BB-8']) {
+    assert.equal(listening(name), `${name}이 듣는 중…`);
+    assert.equal(switchTo(name), `${name}로 전환`);
+  }
+  // Only a name whose end has nothing to read by (an emoji, Chinese characters, Cyrillic) takes a noun, and the noun the particle.
+  for (const name of ['🤖', '田中', 'Иван', '★']) {
+    assert.equal(listening(name), `${name} 에이전트가 듣는 중…`);
+    assert.equal(switchTo(name), `${name} 에이전트로 전환`);
+  }
+  assert.equal(listening(''), '에이전트가 듣는 중…');
+  assert.equal(switchTo(''), '에이전트로 전환');
+  assert.equal(said('composer.hermesTalking')('Hermes'), 'Hermes가 말하는 중…');
+  assert.equal(said('composer.hermesMuted')('코딩봇'), '코딩봇이 음소거되었습니다');
+  assert.equal(said('composer.announceListening')('Hermes'), 'Hermes가 듣고 있습니다');
+  assert.equal(said('composer.announceTalking')('Bob'), 'Bob이 말하고 있습니다');
+  assert.equal(said('composer.switchingProfile')('work'), 'work로 전환하는 중…');
+  assert.equal(said('composer.switchProfileFailed')('main'), 'main으로 전환하지 못했습니다');
+});
+
+test('Desktop half: a phrase to say aloud takes 라고 or 이라고 by its sound', () => {
+  const wake = said('composer.wakeWordHint');
+  const stop = said('notifications.voice.sayStopToEnd');
+  assert.equal(wake('Hey Hermes'), '"Hey Hermes"라고 말하면 시작합니다');
+  assert.equal(wake('헤이 헤르메스'), '"헤이 헤르메스"라고 말하면 시작합니다');
+  assert.equal(wake('안녕'), '"안녕"이라고 말하면 시작합니다');
+  assert.equal(stop('stop'), '음성 대화를 끝내려면 “stop”이라고 말하세요.');
+  assert.equal(stop('그만'), '음성 대화를 끝내려면 “그만”이라고 말하세요.');
+  assert.equal(stop('종료'), '음성 대화를 끝내려면 “종료”라고 말하세요.');
+  assert.equal(stop('that is all'), '음성 대화를 끝내려면 “that is all”이라고 말하세요.');
+  assert.equal(wake('hey bob'), '"hey bob"이라고 말하면 시작합니다');
+  assert.equal(stop('end chat'), '음성 대화를 끝내려면 “end chat”이라고 말하세요.');
+  // Nothing to read by: 하고 follows any phrase.
+  assert.equal(wake('🤖'), '"🤖" 하고 말하면 시작합니다');
+  assert.equal(stop('田中'), '음성 대화를 끝내려면 “田中” 하고 말하세요.');
+});
+
+test('Desktop half: the particle helper never throws and stays quick on odd input', () => {
+  const listening = said('composer.hermesListening');
+  for (const odd of [null, undefined, 0, 42, {}, [], Object.create(null), Symbol('x'), '   ', '🤖', 'ㅋㅋ']) {
+    assert.equal(typeof listening(odd), 'string');
+  }
+  assert.equal(listening(' Hermes '), 'Hermes가 듣는 중…');
+  assert.equal(listening('Hermes가 아닌 봇'), 'Hermes가 아닌 봇이 듣는 중…');
+  const started = Date.now();
+  listening('!'.repeat(200000) + 'a');
+  listening('a'.repeat(200000) + '-b');
+  said('composer.wakeWordHint')('hey '.repeat(50000));
+  assert.ok(Date.now() - started < 1000);
 });
 
 test('intro: fifteen personalities with five lines each', () => {
