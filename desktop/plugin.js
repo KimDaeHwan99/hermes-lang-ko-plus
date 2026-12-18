@@ -460,11 +460,17 @@ export default {
       translations
     })
 
-    const style = document.createElement('style')
-    style.textContent = LINE_BREAKS
-    document.head.append(style)
-    // Runs when the plugin is turned off, updated or reloaded.
-    ctx.onDispose?.(() => style.remove())
+    // The style only changes where lines break. Hermes unloads everything a plugin registered when
+    // its register() throws, so a page that cannot take the style must not cost the translations above.
+    try {
+      const style = document.createElement('style')
+      style.textContent = LINE_BREAKS
+      document.head.append(style)
+      // Runs when the plugin is turned off, updated or reloaded.
+      ctx.onDispose?.(() => style.remove())
+    } catch (error) {
+      console.warn('[hermes-lang-ko-plus] The line-break style was not added.', error)
+    }
   }
 }
 

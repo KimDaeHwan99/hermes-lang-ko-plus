@@ -63,6 +63,23 @@ test('line breaks: the style keeps words whole in the Korean interface only and 
   assert.equal(styles.length, 0);
 });
 
+test('line breaks: a page that cannot take the style still gets the translations', () => {
+  // Hermes unloads a plugin whose register() throws, and that would take the translations with it.
+  // There is no `document` here (the stand-in exists only inside readCompanion), so adding the style fails.
+  assert.equal(typeof document, 'undefined');
+  const registered = [];
+  const warned = [];
+  const warn = console.warn;
+  console.warn = (...args) => warned.push(args);
+  try {
+    plugin.register({ i18n: { registerAppLocale: id => registered.push(id) } });
+  } finally {
+    console.warn = warn;
+  }
+  assert.deepEqual(registered, ['ko']);
+  assert.equal(warned.length, 1);
+});
+
 test('line breaks: words that cannot start a line are tied to the word before them', () => {
   for (const { name, lines } of unbound()) assert.deepEqual(lines, [], `run "node tools/nbsp.mjs" (${name})`);
   const tied = {
