@@ -1,0 +1,145 @@
+# Changelog
+
+Changes to hermes-lang-ko-plus by version, newest first. Installation and usage are in the [README](README.en.md).
+
+한국어: [CHANGELOG.md](CHANGELOG.md)
+
+## 0.4.3 (2026-12-18)
+
+Translates ahead of time a card that the next Hermes version adds. Hermes 1.0.4 to 1.0.7 use none of the 6 strings 0.4.3 changed, so their screens stay the same.
+
+**Changed**
+
+- **5 new strings** (Hermes main at `e44de83`, 2026-12-18): the card that a remote agent's first reach for this computer raises in its chat (title, text, the Allow button, the notice when the answer cannot be saved), and the line under the switch on the agent's page.
+- **Card title**: uses 에게, a particle with one form, so it fits any name ("Home server의 Hermes에게 이 컴퓨터 사용을 허용할까요?").
+- **거부 → 허용 안 함**: the new card reuses the entry of the Deny button on an older card (Hermes before 1.0.4), now worded Don't allow, and its text names that button. 허용 안 함 also reads well beside 한 번 허용 and 이 대화에서 허용 on the older card.
+
+**Checked**
+
+- Through the language registry of 1.0.4, 1.0.7 and `e44de83`: 7,412, 7,516 and 7,522 YAML strings shown in Korean, none with the wrong type.
+- On `e44de83` the card title comes out as a sentence with the names filled in.
+- The 6 changed strings were laid out at 211 widths from 160 to 1000 px: no break inside a word, and no break such as "할 / 수".
+
+**Not checked**
+
+- The card needs an agent on another computer and was not opened on screen.
+
+## 0.4.2 (2026-12-18)
+
+No more dual particles such as "{0}을(를)", and the particle after an agent's name follows how the name is read.
+
+**Changed**
+
+- **Dual particles removed**: 155 YAML strings showed both forms of a particle after a placeholder ("{0}을(를)", "{0}(으)로": the 154 counted for 0.4.1 and one "{0}과(와)" that count missed).
+  - 145 of them now put a noun after the name that says what it is ("{0} 모델로", "{0} 계정으로") or use a particle that has one form ("{0}에 연결된"), each checked against the value the Hermes source passes in.
+  - The other 10, the voice and agent-switch sentences, moved to `desktop/plugin.js`.
+- **Particles that follow the name**: those 10 sentences pick the particle by how the name ends when it is read aloud in Korean ("Hermes가 듣는 중…", "코딩봇이 듣는 중…", "Sam으로 전환", '"Hey Hermes"라고 말하면 시작합니다').
+  - Where a name can be read more than one way, its usual reading decides ("Bob이", read 밥; "Greg이", "Joseph이", "New York이").
+  - Digits are read in Korean ("비서1로", read 일).
+  - Only a name that ends in characters with no reading to go by, such as an emoji or Chinese characters, gets a noun ("🤖 에이전트가 듣는 중…").
+  - `redesign.*` strings cannot do this, because Hermes takes only plain strings for them.
+- **Review**: a review separate from the translation reread the 145 sentences, and its 3 findings were applied (a notice that only local servers get now says 서버, not 앱). The diagnostics upload-ID line, which is cut to one line, was shortened so that the ID stays visible.
+- **Particle rule tried on 1,401 names** (English, romanized Korean, Japanese, Chinese, Vietnamese and European names, mythology, products, initialisms, digits): each gets the particle of its usual reading, and the findings of a separate review were applied.
+  - Accents are read through (José 호세, Müller 뮐러).
+  - A rare name from another language that looks English is read the English way and can get the wrong particle (the French name Durand, 뒤랑, is taken as 듀랜드).
+
+**Checked**
+
+- Through the language registry of 1.0.4, 1.0.6 and `6e1207a`: 7,412, 7,512 and 7,516 YAML strings registered, none with the wrong type. The 10 moved sentences come out with the right particle in all three.
+- Every changed string was measured at 211 widths from 160 to 1000 px: no break inside a word.
+- In the web app of Hermes 1.0.6, the wake-word hint and the pet search message show the new wording.
+
+**Not checked**
+
+- The sentences shown during a voice conversation were not seen on screen.
+- This version was not opened in the installed Desktop window.
+
+## 0.4.1 (2026-12-18)
+
+Completes the second full review, and tidies button names and the particles after names.
+
+**Changed**
+
+- **Second reading completed**: the 1,665 strings that had been read once in 0.4.0 were read again, so each of the 7,509 strings of 0.3.2 has now been compared with the English twice.
+  - The 63 entries of `desktop/plugin.js`, the 80 intro lines and the 31 strings added to the YAML in 0.4.0 were read again in a review separate from the translation.
+  - All 41 findings were applied, 3 of them with a different wording than proposed, and the same kinds of problem were then searched for across the pack.
+  - 63 strings in the YAML, and 14 sentences and 7 intro lines in `desktop/plugin.js`, changed.
+- **Consistent wording**: the name of a button or menu inside a sentence is now in single quotes. An AI reply is 응답 and a person's answer 답변. Tips is 팁 (도움말 is Help).
+- **Particles after names**: sentences in `desktop/plugin.js` used to attach a particle to a name supplied at run time, which showed both forms for a name in Latin letters ("gpt-5을(를)"). 11 of them now put a noun after the name ("gpt-5 모델을"). The 154 YAML strings with the same dual form were fixed in 0.4.2.
+- **Next-version strings**: two strings that are new on Hermes main at `6e1207a` (2026-12-18) were added (composer autocomplete), and two whose English changed there (slash commands and the attachment notice) were reworded to be true in 1.0.6 and in the next version. That made 6 strings for the next version.
+- **Safety net for the style**: Hermes unloads everything a plugin registered when its `register()` throws. `register()` now catches an error from adding the style, so the translations do not depend on it.
+
+**Checked**
+
+- Through the language registry of 1.0.4, 1.0.6 and `6e1207a`: 7,422, 7,522 and 7,526 YAML strings registered, none with the wrong type.
+- Every changed string was measured at 211 widths from 160 to 1000 px: no break inside a word, and no break such as "실행할 / 수".
+- In the web app of Hermes 1.0.6, 13 settings pages and 7 other screens (Chats, Agents, Connections, Library, Routines, Inbox, Notifications) had no line broken inside a word, and the 4 changed strings that appear there show the new wording.
+
+**Not checked**
+
+- This version was not opened in the installed Desktop window.
+
+## 0.4.0 (2026-12-18)
+
+Translates the new strings of Hermes 1.0.5 and 1.0.6, re-reviews the whole pack from the start, and stops Korean lines from breaking inside a word.
+
+**Changed**
+
+- **32 new strings**: 28 that are new in Hermes 1.0.5 and 1.0.6, and 4 that exist only on Hermes main at `35ee9b9` (2026-12-17) for the next version (the crash notice, the connection error notice, the completion sound volume, showing the sidebar from the window edge, and more).
+- **Full re-review**: the 7,509 strings of the previous release were compared with the English again from the start: all of them once, and about three quarters a second time.
+  - Of 490 findings, 6 were rejected and 8 were resolved with a different wording than proposed. 533 strings in the YAML and 27 lines in `desktop/plugin.js` changed.
+  - Where the meaning was in doubt, the behaviour was read in the Hermes source. Spoken approval, for example, only recognises the English words "yes" and "no", and the notice now says so.
+  - Conventions such as attaching parentheses to the word before were unified.
+- **Line breaking**: the two fixes described under [Line breaking](README.en.md#line-breaking) in the README (the style rule and no-break spaces).
+  - Measured in Hermes 1.0.6 on 48 screens, before and after: lines broken inside a Korean word went from 55 to 0 at a window width of 1180 px and from 96 to 0 at 800 px, and no element overflowed more than before.
+  - The three reported strings (the backup notice, the context-window size description, the web access notice) were swept over 211 widths from 160 to 1000 px on a separate test page: no break inside a word and no "실행할 / 수" break at any width.
+  - `text-wrap: pretty` is left out on purpose: it moves lines that are already on screen while an answer is being written.
+- **Search**: the command palette and the settings search look for each typed word on its own, so they find strings with a no-break space either way. The shortcut list searches for the typed phrase as a whole, so shortcut names keep normal spaces.
+
+**Checked**
+
+- In the web app of Hermes 1.0.6 (`hermes webapp`, the same interface code as Desktop), running from a temporary home.
+- The files of an installed Desktop 1.0.6 were read: its window carries the code that writes the language to `<html lang>` and sets no content security policy that would block the style.
+- Through the language registry of 1.0.4, 1.0.6 and Hermes main: no string has the wrong type.
+
+**Not checked**
+
+- This version was not opened in the installed Desktop window.
+
+## 0.3.2 (2026-12-16)
+
+Translates ahead of time 72 new strings of the next, unreleased Hermes version.
+
+- The strings come from Hermes main at `1a90509` (2026-12-15): attaching a window in quick input, exporting a report, plan allowances, saving a routine as paused, disconnect notices, and more.
+- 4 strings whose English changes at the same keys were worded to be true in 1.0.4 and in the next version.
+- Loaded through the registry of both versions: 1.0.4 ignores the new strings, and the next version shows all of them in Korean.
+- If the English changes again before the release, some may no longer fit. Those are corrected in a later update.
+
+## 0.3.1 (2026-12-16)
+
+- The whole pack was compared with the English again automatically (placeholders, numbers, URLs, negation, terms), and 34 strings that were worded inconsistently or awkwardly were fixed.
+- The plugin's name and description in the app's plugin list are now in Korean.
+- The screenshots were replaced with Hermes Desktop 1.0.4 screens.
+
+## 0.3.0 (2026-12-15)
+
+- Translates the 111 strings that are new in Hermes 1.0.4, and fixes strings whose English changed.
+- The strings added in 0.2.0 were compared with the English once more and polished.
+- Notes that described both Hermes 1.0.2 and earlier and later versions were shortened to the newer versions.
+- All 1,238 strings of the redesigned interface come out in Korean through the language registry of Hermes 1.0.4.
+- Settings, About and updates, Display, Chats, Agents, Connections, Library, Routines and Inbox were opened in Hermes Desktop 1.0.4. Not every screen was opened.
+
+## 0.2.0 (2026-12-12)
+
+Translates the strings that the redesigned interface's screens keep for themselves (`redesign.*`). Hermes 1.0.3 and later read them from language packs.
+
+- 1,310 new strings: 1,203 for the redesigned interface's screens and 107 for new features, each compared with the English.
+- 8 existing strings whose English changed were fixed.
+- The redesigned-interface strings were loaded through the language registry of the matching Hermes commit (`778d3a03ad`): all 1,203 show in Korean.
+
+## 0.1.0 (2026-12-11)
+
+First release, based on hermes-lang-ko 0.2.4 by Dante Labs and brought up to Hermes Desktop 1.0.
+
+- Every string was compared with its English source in two full passes (36 review batches, about 730 findings), and each finding was accepted, edited or rejected individually. A consistency pass then unified terms.
+- Both halves were loaded through Hermes Desktop's own language registry (v1.0.0 sources): every entry has the type Hermes expects, and the result is the same whichever half loads first.

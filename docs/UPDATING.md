@@ -2,15 +2,22 @@
 
 이 팩을 관리하는 사람(또는 AI 도우미)을 위한 문서입니다. 사용만 한다면 읽지 않아도 됩니다. 이 저장소와 공개된 Hermes 소스만 있으면 어느 컴퓨터에서든 처음부터 할 수 있습니다.
 
+**순서**: [주기](#주기) · [준비물](#준비물) · [1. 소스 받기](#1-소스-받기) · [2. 달라진 문구 찾기](#2-달라진-문구-찾기) · [3. 번역 규칙](#3-번역-규칙) · [4. 검사](#4-검사) · [5. 이 저장소에 올리기](#5-이-저장소에-올리기) · [6. 공식 목록에 반영하기](#6-공식-목록에-반영하기)
+
 ## 주기
 
 - **일주일에 한 번** 새 문구가 있는지 확인합니다. Hermes 정식 버전은 며칠에 한 번꼴로 나옵니다.
 - 새 문구나 뜻이 바뀐 문구가 **있을 때만** 새 버전을 올립니다. 없으면 아무것도 하지 않습니다.
-- 공식 목록 PR이 열려 있는 동안에는 **그 PR을 고치지 않습니다.** 고칠 때마다 Hermes 관리자가 자동 검사를 다시 승인하고, 늘어난 변경을 다시 읽어야 하기 때문입니다. 관리자가 수정을 요청했거나 PR에 올린 버전에 문제가 있을 때만 고칩니다. 그 사이의 새 버전은 이 저장소에만 올립니다.
-- **새 PR은 병합 직후에 올리지 않고, Hermes 정식 버전이 새로 나왔을 때 필요하면 올립니다.** 새 정식 버전에서 공식 목록에 올라간 버전으로는 영어로 남거나 뜻이 맞지 않는 문구가 생기면, 그때까지 쌓인 변경을 모아 **새 PR 하나**로 올립니다(Hermes 목록 규칙 4: 버전 갱신은 새 PR로 합니다). 확인 방법은 [6번](#6-공식-목록에-반영하기)의 2단계에 있습니다.
+- 공식 목록 PR이 열려 있는 동안에는 **그 PR을 고치지 않습니다.** 그 사이의 새 버전은 이 저장소에만 올립니다.
+  - 고칠 때마다 Hermes 관리자가 자동 검사를 다시 승인하고, 늘어난 변경을 다시 읽어야 하기 때문입니다.
+  - 관리자가 수정을 요청했거나 PR에 올린 버전에 문제가 있을 때만 고칩니다.
+- **새 PR은 병합 직후에 올리지 않고, Hermes 정식 버전이 새로 나왔을 때 필요하면 올립니다.**
+  - 새 정식 버전에서 공식 목록에 올라간 버전으로는 영어로 남거나 뜻이 맞지 않는 문구가 생기면, 그때까지 쌓인 변경을 모아 **새 PR 하나**로 올립니다(Hermes 목록 규칙 4: 버전 갱신은 새 PR로 합니다). 확인 방법은 [6번](#6-공식-목록에-반영하기)의 2단계에 있습니다.
   - 다음 버전용 문구만 더한 버전(예: 0.4.3)은 지금 나와 있는 Hermes의 화면을 바꾸지 않습니다. 그래서 기다려도 사용자에게 손해가 없고, PR을 올리는 횟수와 기다리는 시간이 줄어듭니다.
   - 공식 목록의 버전에 사용자 눈에 띄는 문제(틀린 번역, 깨진 화면 등)가 있으면 기다리지 않고 올립니다.
-- 같은 때에, Hermes가 **내장 플러그인(Bot Mode, 칸반)의 문구**를 언어 팩에 열었는지도 봅니다. `locales/_keys.desktop.json`에 `plugins.`로 시작하는 키가 생겼거나 `apps/desktop/src/i18n/plugin-i18n.ts`가 언어 팩의 문구를 읽기 시작했다면 열린 것이고, 그때 그 문구(수백 개)를 번역합니다. 1.0.7과 2026-12-18의 개발 코드(`e44de83`)에도 아직 길이 없어서 **에이전트 만들기** 창 등이 영어로 남습니다(배경: NousResearch/hermes-agent 이슈 139461, 병합되지 않고 닫힌 PR 135571).
+- 같은 때에, Hermes가 **내장 플러그인(Bot Mode, 칸반)의 문구**를 언어 팩에 열었는지도 봅니다.
+  - `locales/_keys.desktop.json`에 `plugins.`로 시작하는 키가 생겼거나 `apps/desktop/src/i18n/plugin-i18n.ts`가 언어 팩의 문구를 읽기 시작했다면 열린 것입니다. 그때 그 문구(수백 개)를 번역합니다.
+  - 1.0.7과 2026-12-18의 개발 코드(`e44de83`)에도 아직 길이 없어서 **에이전트 만들기** 창 등이 영어로 남습니다(배경: NousResearch/hermes-agent 이슈 139461, 병합되지 않고 닫힌 PR 135571).
 
 ## 준비물
 
@@ -25,7 +32,7 @@
 ```bash
 export MSYS_NO_PATHCONV=1
 git clone https://github.com/KimDaeHwan99/hermes-lang-ko-plus.git
-for v in v1.0.6 main; do
+for v in v1.0.7 main; do
   git clone -c core.longpaths=true --depth 1 --filter=blob:none --sparse --branch $v https://github.com/NousResearch/hermes-agent.git hermes-$v
   git -C hermes-$v sparse-checkout set --no-cone /apps/desktop/src/ /apps/desktop/electron/ /apps/desktop/package.json /apps/shared/ /packages/ /locales/ /scripts/validate_plugin_catalog.py
 done
@@ -33,7 +40,7 @@ done
 
 `main`까지 미리 번역해 두면, 사용자가 Hermes를 업데이트했을 때 팩을 새로 받지 않아도 한국어로 나옵니다. 설치된 Hermes에 없는 키는 무시되므로 미리 넣어도 문제가 없습니다.
 
-Windows에서 "Filename too long" 오류가 나지 않게 `core.longpaths`를 켜고 받습니다.
+Windows에서 "Filename too long" 오류가 나지 않게 `core.longpaths`를 켜고 받습니다. 정식 버전 태그를 받을 때 `is not a commit!` 경고가 나올 수 있지만, 소스는 그대로 받아집니다.
 
 ### 비교 도구용 패키지 폴더
 
@@ -61,7 +68,7 @@ cd ../../.. && MODS="$(cygpath -m "$PWD")/mods"
 
 ```bash
 cd hermes-lang-ko-plus
-node tools/upstream.mjs --old ../hermes-v1.0.6 --new ../hermes-main --modules "$MODS" > ../report.txt
+node tools/upstream.mjs --old ../hermes-v1.0.7 --new ../hermes-main --modules "$MODS" > ../report.txt
 ```
 
 결과는 다음 순서로 나옵니다.
@@ -90,7 +97,10 @@ node tools/upstream.mjs --old ../hermes-v1.0.6 --new ../hermes-main --modules "$
 - "could not"은 "하지 못했습니다", "cannot"은 "할 수 없습니다"로 구분합니다.
 - 괄호는 앞말에 붙여 씁니다: `전환(무료)`.
 - 번역문에는 보통 공백만 입력합니다. 다 고친 뒤 `node tools/nbsp.mjs`를 실행하면 "할 수", "실행 중", "한 번"처럼 뒷말만 다음 줄로 넘어가면 어색한 자리의 공백이 줄이 바뀌지 않는 공백(U+00A0)으로 바뀝니다. 직접 입력하지 않습니다. 단축키 이름(`keybinds.*`)은 도구가 건너뜁니다. 단축키 목록의 검색이 입력한 문구를 통째로 찾기 때문입니다.
-- 분기나 배열이 필요한 항목은 `desktop/plugin.js`에 넣고 YAML에는 넣지 않습니다. `redesign.*` 키는 문자열만 됩니다. 스크립트의 문장도 위의 조사 규칙을 따릅니다(`${model} 모델을`).
+- 분기나 배열이 필요한 항목은 `desktop/plugin.js`에 넣고 YAML에는 넣지 않습니다. 스크립트의 문장도 위의 조사 규칙을 따릅니다(`${model} 모델을`).
+- `redesign.<영역>.*` 키는 새 인터페이스 화면이 자체적으로 가진 문구입니다(Hermes 1.0.3부터, 영어 원문은 각 화면의 `*-copy.ts`). 문자열만 받으므로 영어가 함수인 항목도 YAML의 `{0}`, `{1}` 문장으로만 바꿀 수 있고 `desktop/plugin.js`의 함수는 쓰이지 않습니다. 인수에 따라 갈리는 문장은 어느 경우에도 맞는 한 문장으로 적습니다.
+- 새 인터페이스가 다르게 표기하는 키(약 590개)는 새 인터페이스의 영어(`apps/desktop/src/i18n/redesign/en.ts`)를 기준으로 번역합니다.
+- 디버그 정보 공유 문구(`commandCenter.maintenance.debugShare*`)는 Hermes 1.0.3부터의 동작(Nous에 전체 로그를 비공개 전송)을 기준으로 적었습니다. 1.0.2 이하는 공개 붙여넣기 서비스에 요약을 올리므로, 보내기 전 확인 창에만 그 안내를 한 줄 남겨 두었습니다. 1.0.2 이하를 쓰는 사람이 드물어지면 그 줄도 지우세요.
 - YAML은 키 순서로 정렬하고, 맨 위의 기준 버전·커밋과 항목 수를 고칩니다.
 
 ## 4. 검사
@@ -99,7 +109,7 @@ node tools/upstream.mjs --old ../hermes-v1.0.6 --new ../hermes-main --modules "$
 node tools/nbsp.mjs
 node --test
 node tools/check.mjs --keys ../hermes-main/locales/_keys.desktop.json --missing ../missing.txt
-node tools/upstream.mjs --old ../hermes-v1.0.6 --new ../hermes-main --modules "$MODS" | tail -4
+node tools/upstream.mjs --old ../hermes-v1.0.7 --new ../hermes-main --modules "$MODS" | tail -4
 hermes plugins validate .
 ```
 
@@ -111,9 +121,10 @@ hermes plugins validate .
 ## 5. 이 저장소에 올리기
 
 1. `plugin.yaml`의 `version`을 올립니다.
-2. `README.md`와 `README.en.md`의 개수, 기준 버전, "바뀐 점"을 고칩니다. 확인하지 않은 것은 확인했다고 쓰지 않습니다.
-3. 화면이 달라졌으면 `docs/`의 이미지를 새로 찍습니다. 대화 내용이나 계정 정보가 보이지 않게 합니다. 대표 이미지는 1200x600입니다.
-4. `main`에 올립니다.
+2. `CHANGELOG.md`와 `CHANGELOG.en.md` 맨 위에 새 버전을 적습니다. 한 줄 요약 다음에 **바뀐 것**, **확인한 것**, **확인하지 못한 것**으로 나눕니다. 확인하지 않은 것은 확인했다고 쓰지 않습니다.
+3. `README.md`와 `README.en.md`의 개수와 기준 버전을 고치고, "바뀐 점"(최근 네 버전의 한 줄 요약)에 새 버전을 더합니다.
+4. 화면이 달라졌으면 `docs/`의 이미지를 새로 찍습니다. 대화 내용이나 계정 정보가 보이지 않게 합니다. 대표 이미지는 1200x600입니다.
+5. `main`에 올립니다.
 
 ## 6. 공식 목록에 반영하기
 
@@ -132,7 +143,7 @@ Hermes Market은 `NousResearch/hermes-agent`의 `plugin-catalog/hermes-lang-ko-p
    git worktree remove ../catalog-pin
    ```
    - 공식 목록 버전 쪽의 `left to English` 수가 더 많으면, 그 정식 버전의 문구 일부가 공식 목록 버전으로는 영어로 남는 것이므로 새 PR을 올릴 때입니다. 예를 들어 1.0.7에서는 0.2.0이 295개, 0.4.3이 78개를 영어로 남깁니다.
-   - 수가 같아도, 이 저장소의 "바뀐 점"에 다음 버전용으로 고쳐 둔 문구(영어가 바뀐 문구)가 그 정식 버전에 들어갔다면 새 PR을 올릴 때입니다.
+   - 수가 같아도, [CHANGELOG.md](../CHANGELOG.md)에 적힌 다음 버전용으로 고쳐 둔 문구(영어가 바뀐 문구)가 그 정식 버전에 들어갔다면 새 PR을 올릴 때입니다.
    - 둘 다 아니면 아직 올리지 않습니다. 사용자 눈에 띄는 문제를 고친 버전은 [주기](#주기)대로 기다리지 않고 올립니다.
 
    올릴 때가 되면 최신 `main`에서 새 브랜치를 만들어 새 PR을 엽니다.
