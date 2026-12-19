@@ -75,7 +75,7 @@ const RETIRED = [
   // Found in 0.4.7 by reading every string: Korean screens do not call the user 당신, and "look and feel" is not 느낌.
   { word: /당신/, use: '(leave it out: Korean screens do not call the user 당신)' },
   { word: /모양과 느낌/, use: '모양 및 동작 (Look and feel, the settings section)' },
-  // Replaced in 0.4.8, when the maintainer, a native speaker, went through the glossary term by term.
+  // Replaced in 0.4.8, after the review of the glossary.
   // Words that only people who build software use:
   { word: /전사/, use: '텍스트 변환 (transcription)' },
   { word: /유휴/, use: '대기 중 (idle)' },
@@ -162,7 +162,7 @@ const RETIRED = [
     use: '루틴 (Routine, which the classic interface called Cron job)',
     keep: { 'redesign.discovery.classicNames.cron': 'shows the classic name on purpose' }
   },
-  // Replaced in 0.4.9, when the maintainer went through every sentence of the pack.
+  // Replaced in 0.4.9, after the review of every sentence of the pack.
   { word: /활성화/, use: '켜기, 끄기, 켜짐, 꺼짐 (enable, disable; 활성 is Active)' },
   { word: /받은편지함/, use: '수신함 (Inbox)' },
   { word: /철회/, use: '권한 취소 (revoke)' },

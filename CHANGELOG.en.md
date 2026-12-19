@@ -17,6 +17,7 @@ Four notices now end the same way as the others on their screens (6 strings). On
 - **Desktop half**: the two on/off notices need a chosen particle, so they moved from the catalog to `desktop/plugin.js`. If the pack was installed from the command line and its Desktop half was never switched on, these two show in English as well.
 - **Tests**: a new test goes through the on/off notices with 20 platform names.
 - **Cover image**: the cover used in the official catalog (`docs/catalog-cover.jpg`) now shows Hermes Desktop 1.0.7 with 0.4.10 installed. The old one (1.0.4) still showed wording the pack no longer uses, such as 제공업체 키를 고릅니다.
+- **Correction about the reviews**: the notes for 0.4.8 and 0.4.9 said that a native Korean speaker had reviewed the strings line by line. That was not accurate and is corrected. Both reviews were done with an AI model (Gemini Neon); the maintainer, a native Korean speaker, set only the basic direction.
 
 **Checked**
 
@@ -32,11 +33,11 @@ Four notices now end the same way as the others on their screens (6 strings). On
 
 ## 0.4.9 (2026-12-19)
 
-The maintainer, a native Korean speaker, reviewed every string of the pack line by line. 406 strings are changed: the corrected sentences and everything the new wording rules cover. Times and words that the app writes in English now show in Korean too. On every Hermes out now (1.0.4 to 1.0.7), and 35 new strings for the next version are in place.
+Every string of the pack was reviewed with an AI model (Gemini Neon). 406 strings are changed: the corrected sentences and everything the new wording rules cover. Times and words that the app writes in English now show in Korean too. On every Hermes out now (1.0.4 to 1.0.7), and 35 new strings for the next version are in place.
 
 **Changed**
 
-- **The review**: 7,613 strings, with identical ones merged into 6,531 lines (2,853 sentences and 3,678 short labels such as buttons and states), were all read.
+- **The review**: 7,613 strings, with identical ones merged into 6,531 lines (2,853 sentences and 3,678 short labels such as buttons and states), were all reviewed.
   - 6,375 lines were confirmed and 156 corrected. For 14 points of tone and terms that run through many strings, a rule was set.
   - The 846 lines of the glossary were gone through again and 16 corrected, among them all 8 lines that were on hold in 0.4.8.
   - Each rule was applied to every string it covers, not only to the corrected lines.
@@ -82,7 +83,7 @@ The maintainer, a native Korean speaker, reviewed every string of the pack line 
 
 ## 0.4.8 (2026-12-19)
 
-The maintainer, a native Korean speaker, reviewed the glossary line by line (909 lines). The terms marked for correction were looked up in the whole pack, and the 269 strings that used them are changed. On every Hermes out now (1.0.4 to 1.0.7).
+The glossary (909 lines) was reviewed with an AI model (Gemini Neon). The terms marked for correction were looked up in the whole pack, and the 269 strings that used them are changed. On every Hermes out now (1.0.4 to 1.0.7).
 
 **Changed**
 
