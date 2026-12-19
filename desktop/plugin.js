@@ -175,7 +175,7 @@ function lastSound(text) {
   if (/[ぁ-ヿ]/.test(last)) return /[んンっッ]$/.test(name.replace(/[ーゝゞヽヾ]+$/, '')) ? 'C' : 'V'
   // Chinese characters, emoji and other scripts: nothing to go by.
   if (!/\p{Script=Latin}/u.test(last)) return null
-  if (/new[\s_-]*york$|kakao[\s_-]*talk$/i.test(name) || /TeX$/.test(name)) return 'C' // 뉴욕, 카카오톡, 레이텍
+  if (/new[\s_-]*york$|(kakao|ding)[\s_-]*talk$/i.test(name) || /TeX$/.test(name)) return 'C' // 뉴욕, 카카오톡, 딩톡, 레이텍
   const letters = plainLetters(name.match(/\p{Script=Latin}+$/u)[0])
   if (!letters) return null
   // The last word, also of a name written without spaces: ChatGPT → GPT, MacBook → Book.
@@ -502,6 +502,8 @@ const translations = {
   },
   intro: INTRO,
   messaging: {
+    platformDisabled: platform => `${named(platform, '를', '플랫폼')} 껐습니다`,
+    platformEnabled: platform => `${named(platform, '를', '플랫폼')} 켰습니다`,
     telegramQr: {
       expiresIn: time => `${koreanTime(time)} 후 만료`
     },

@@ -16,8 +16,8 @@ Korean (한국어) language pack for [Hermes Desktop](https://github.com/NousRes
 ## At a glance
 
 - **Two halves, installed as one plugin**:
-  - `locales/ko.desktop.yaml`: 7,549 plain-text strings, 1,256 of them `redesign.*` keys for the redesigned interface's own screens.
-  - `desktop/plugin.js`: 96 entries that a YAML pack cannot express (sentences with optional parts, on/off wording, wording that depends on a count, rotating placeholders, the particle after a name, times and words that arrive in English), the chat intro lines for all 15 personalities, and one style rule for Korean line breaking.
+  - `locales/ko.desktop.yaml`: 7,547 plain-text strings, 1,256 of them `redesign.*` keys for the redesigned interface's own screens.
+  - `desktop/plugin.js`: 98 entries that a YAML pack cannot express (sentences with optional parts, on/off wording, wording that depends on a count, rotating placeholders, the particle after a name, times and words that arrive in English), the chat intro lines for all 15 personalities, and one style rule for Korean line breaking.
 - **Requirements**: Hermes Agent 0.21.6 or later (the first release with language packs); 1.0.3 or later is recommended. The strings follow Hermes 1.0; keys that the installed Hermes does not know are ignored.
 - **Catalog**: listed in the Hermes plugin catalog since 2026-12-11 ([NousResearch/hermes-agent#167827](https://github.com/NousResearch/hermes-agent/pull/167827)), so it installs by name or from Hermes Market.
 - **Origin**: derived from [dandacompany/hermes-lang-ko](https://github.com/dandacompany/hermes-lang-ko) 0.2.4. See [How it was made and reviewed](#how-it-was-made-and-reviewed).
@@ -103,8 +103,8 @@ Measured against the Desktop key export of Hermes Agent 1.0.7 (7,668 text entrie
 
 | | Entries |
 | --- | --- |
-| Translated in `ko.desktop.yaml` | 7,495 (1,252 of them `redesign.*`) |
-| Translated in `desktop/plugin.js` | 94, plus 80 intro lines |
+| Translated in `ko.desktop.yaml` | 7,493 (1,252 of them `redesign.*`) |
+| Translated in `desktop/plugin.js` | 96, plus 80 intro lines |
 | Left identical to English on purpose | 77 |
 
 - **Intro lines**: 5 for each of the 15 personalities, and 5 for custom personalities.
@@ -157,13 +157,13 @@ Things to know:
 
 ## How it was made and reviewed
 
-- **Origin**: derived from [dandacompany/hermes-lang-ko](https://github.com/dandacompany/hermes-lang-ko) 0.2.4 by Dante Labs (MIT), which targets Hermes 0.22.5. Compared with it, 0.4.9 has 2,369 strings added, 1,494 revised and 193 removed (keys Hermes no longer has, or entries that moved into the Desktop half), counted in the YAML.
+- **Origin**: derived from [dandacompany/hermes-lang-ko](https://github.com/dandacompany/hermes-lang-ko) 0.2.4 by Dante Labs (MIT), which targets Hermes 0.22.5. Compared with it, 0.4.10 has 2,369 strings added, 1,492 revised and 195 removed (keys Hermes no longer has, or entries that moved into the Desktop half), counted in the YAML.
 - **Why a separate plugin**: updates for newer Hermes versions were offered there as pull requests [#1](https://github.com/dandacompany/hermes-lang-ko/pull/1) (2026-10-25) and [#2](https://github.com/dandacompany/hermes-lang-ko/pull/2) and have had no maintainer response. Everything here may be merged back into the original under the same license.
 - **Review**: every entry was compared with its English source in two full passes (36 review batches, about 730 findings), and each finding was accepted, edited or rejected individually. A consistency pass then unified terms across the catalog. For 0.4.0 and 0.4.1 the whole pack was compared with the English twice more from the start. For 0.4.4 the whole pack was searched again for one feature named with two different words, and for words that do not fit what their screen actually does. For 0.4.5 it was searched for stiff, word-for-word Korean whose meaning came through but that Korean screens do not use. For 0.4.7 every string was read again sentence by sentence, and sentences that were right but read awkwardly were rewritten. For 0.4.8 the maintainer, a native Korean speaker, went through the 909 lines of the glossary one by one, and the 269 strings that used a term marked for correction were changed. For 0.4.9 the maintainer went through every string of the pack (6,531 lines once identical ones are merged), and 406 strings were changed: the corrected ones and those that the new wording rules cover.
 - **Checks**:
   - The first release was loaded through Hermes Desktop's own language registry (v1.0.0 sources): every entry has the type Hermes expects, and the result is the same whichever half loads first.
   - Each later release is loaded through the registry of the Hermes versions it targets, and changed strings are laid out at many widths to measure line breaks.
-  - 0.4.7 was installed with Install from Git on Hermes Desktop 1.0.7 (Windows 11), and its changed strings were checked on screen. For 0.4.8 over 60 of the changed strings, and for 0.4.9 nearly 50, were seen on the same version, in the new and the classic interface.
+  - 0.4.7 was installed with Install from Git on Hermes Desktop 1.0.7 (Windows 11), and its changed strings were checked on screen. For 0.4.8 over 60 of the changed strings, and for 0.4.9 nearly 50, were seen on the same version, in the new and the classic interface. The notices changed in 0.4.10 were seen there too.
   - What each release checked, and what it could not, is in [CHANGELOG.en.md](CHANGELOG.en.md).
 - **AI assistance**: the translation and review were done with AI assistance (Claude) under the direction of a native Korean speaker.
 
@@ -173,10 +173,10 @@ Mistakes are still possible in 7,500 strings: please [open an issue](https://git
 
 The full history is in [CHANGELOG.en.md](CHANGELOG.en.md).
 
+- **0.4.10** (2026-12-19): the notices for turning a messaging platform on or off, and for settings that could not be saved or changed, now end like the other notices ("Telegram 켜짐" → "Telegram을 켰습니다").
 - **0.4.9** (2026-12-19): the maintainer, a native Korean speaker, reviewed every string of the pack line by line, and 406 strings are changed ("routine deleted" 루틴 삭제됨 → 루틴을 삭제했습니다, Inbox 받은편지함 → 수신함, enable 활성화 → 켜기). Times and words that Hermes writes in English now show in Korean ("12s 동안 생각함" → "12초 동안 생각함").
 - **0.4.8** (2026-12-19): the maintainer, a native Korean speaker, reviewed the glossary line by line (909 lines), and the 269 strings that used a term marked for correction are changed (transcription 전사 → 텍스트 변환, idle 유휴 → 대기 중, read aloud 소리 내어 읽기 → 읽어 주기, choose 고르기 → 선택).
 - **0.4.7** (2026-12-19): every string read again sentence by sentence, and 54 sentences that read awkwardly rewritten (the settings section 모양과 느낌, "Look and feel", is now 모양 및 동작). Also takes out the invisible characters in the documents that made Hermes's install scan block installing the pack from Git.
-- **0.4.6** (2026-12-19): corrects a 0.4.5 rewrite on the update-wait dialog that had turned the English "can load" into a certainty.
 
 ## For contributors
 

@@ -277,6 +277,22 @@ test('Desktop half: 을 or 를 goes by the last word that is read, not by a note
   }
 });
 
+test('Desktop half: turning a messaging platform on or off reads well with the name of each one', () => {
+  const on = said('messaging.platformEnabled');
+  const off = said('messaging.platformDisabled');
+  // 텔레그램, 슬랙, 왓츠앱, 시그널, 이메일, 구글 챗, 라인, 딩톡, 위컴, 큐큐 봇.
+  for (const name of ['Telegram', 'Slack', 'WhatsApp', 'Signal', 'Email', 'Google Chat', 'LINE', 'DingTalk', 'WeCom', 'QQ Bot']) {
+    assert.equal(on(name), `${name}을 켰습니다`);
+    assert.equal(off(name), `${name}을 껐습니다`);
+  }
+  // 디스코드, 매터모스트, 매트릭스, 팀즈, 홈 어시스턴트, 아이알씨; a note in brackets is not read: 블루버블스, 에스엠에스.
+  for (const name of ['Discord', 'Mattermost', 'Matrix', 'Microsoft Teams', 'Home Assistant', 'IRC', 'BlueBubbles (iMessage)', 'SMS (Twilio)', 'Feishu / Lark']) {
+    assert.equal(on(name), `${name}를 켰습니다`);
+    assert.equal(off(name), `${name}를 껐습니다`);
+  }
+  assert.equal(on('微信'), '微信 플랫폼을 켰습니다');
+});
+
 test('Desktop half: a length of time that Hermes writes in English is shown in Korean', () => {
   const thought = said('assistant.thread.thoughtFor');
   for (const [time, text] of [['0s', '0초'], ['12s', '12초'], ['1:05', '1분 5초'], ['10:00', '10분'], ['75:12', '1시간 15분 12초'], ['120:00', '2시간']]) {

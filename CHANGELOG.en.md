@@ -4,6 +4,31 @@ Changes to hermes-lang-ko-plus by version, newest first. Installation and usage 
 
 한국어: [CHANGELOG.md](CHANGELOG.md)
 
+## 0.4.10 (2026-12-19)
+
+Four notices now end the same way as the others on their screens (6 strings). On every Hermes out now (1.0.4 to 1.0.7).
+
+**Changed**
+
+- **Turning a messaging platform on or off**: "Telegram 켜짐" (enabled) → "Telegram을 켰습니다" and "Telegram 꺼짐" (disabled) → "Telegram을 껐습니다". The name takes the one particle that fits how it is read ("Discord를 켰습니다").
+- **Settings that could not be saved**: "Telegram 설정 저장 실패" → "Telegram 설정을 저장하지 못했습니다" (failed to save). Shown on the messaging screen and when an API key is saved in the settings.
+- **A switch that could not be changed**: "Telegram 설정 변경 실패" → "Telegram 설정을 변경하지 못했습니다" (failed to update). Shown on the messaging screen and for the switches of skills and toolsets.
+- **How a name is read**: DingTalk is read 딩톡, so it takes 을.
+- **Desktop half**: the two on/off notices need a chosen particle, so they moved from the catalog to `desktop/plugin.js`. If the pack was installed from the command line and its Desktop half was never switched on, these two show in English as well.
+- **Tests**: a new test goes through the on/off notices with 20 platform names.
+
+**Checked**
+
+- The tests, `tools/check.mjs` and `hermes plugins validate .` (Hermes 1.0.7) pass, and the security scan reports `safe`.
+- Loaded through the language registry of Hermes 1.0.4, 1.0.7 and the development code (`f3effc8`): 7,390, 7,493 and 7,523 catalog strings show in Korean, and none has the wrong form.
+- 을 or 를 was checked for the 169 platform names that Hermes bundles or Hermes Market lists.
+- **Hermes Desktop 1.0.7 screens** (Windows 11, a separate test profile): all four notices were seen as corrected. The on/off ones were seen in the new and the classic interface; the two failures were brought up in the classic one by making the settings files read-only for a moment.
+- 37 lines, the changed notices with names filled in, were laid out at 211 widths from 160 to 1000 px: no break inside a word, and nothing overflows.
+
+**Not checked**
+
+- The notice for an API key that could not be saved was not brought up on screen. Its sentence is the one seen on the messaging screen.
+
 ## 0.4.9 (2026-12-19)
 
 The maintainer, a native Korean speaker, reviewed every string of the pack line by line. 406 strings are changed: the corrected sentences and everything the new wording rules cover. Times and words that the app writes in English now show in Korean too. On every Hermes out now (1.0.4 to 1.0.7), and 35 new strings for the next version are in place.

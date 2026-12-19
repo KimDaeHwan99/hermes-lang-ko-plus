@@ -8,7 +8,7 @@
 # older Hermes versions ignore them. A string over an English function is a positional {0}/{1} template there.
 # Some spaces are U+00A0 (no-break space): it keeps a word that cannot start a line with the word before it
 # ("할 수", "실행 중", "한 번"). Type normal spaces and run `node tools/nbsp.mjs`; it puts them in.
-# 7549 entries.
+# 7547 entries.
 "agents.activeCount": "{0}개 활성"
 "agents.ageDays": "{0}일 전"
 "agents.ageHours": "{0}시간 전"
@@ -2220,8 +2220,8 @@
 "messaging.failedApprove": "{0} 사용자를 승인하지 못했습니다"
 "messaging.failedClear": "{0} 값을 지우지 못했습니다"
 "messaging.failedRevoke": "{0} 사용자의 권한을 취소하지 못했습니다"
-"messaging.failedSave": "{0} 설정 저장 실패"
-"messaging.failedUpdate": "{0} 설정 변경 실패"
+"messaging.failedSave": "{0} 설정을 저장하지 못했습니다"
+"messaging.failedUpdate": "{0} 설정을 변경하지 못했습니다"
 "messaging.fieldCopy.BLUEBUBBLES_ALLOW_ALL_USERS.help": "true로 설정하면 BlueBubbles 허용 목록을 확인하지 않습니다."
 "messaging.fieldCopy.BLUEBUBBLES_ALLOW_ALL_USERS.label": "모든 iMessage 사용자 허용"
 "messaging.fieldCopy.DISCORD_ALLOWED_USERS.help": "권장 사항입니다. Discord 사용자 ID를 한 칸에 하나씩 입력하세요."
@@ -2297,8 +2297,6 @@
 "messaging.pairingLockedOut": "승인 실패 횟수가 너무 많아 이 플랫폼이 잠겼습니다. 나중에 다시 시도하세요."
 "messaging.pendingAria": "대기 중인 페어링 요청 {0}개"
 "messaging.pendingRequests": "대기 중인 요청({0})"
-"messaging.platformDisabled": "{0} 꺼짐"
-"messaging.platformEnabled": "{0} 켜짐"
 "messaging.recommended": "권장"
 "messaging.relayLink.badge": "봇 토큰 필요 없음"
 "messaging.relayLink.copied": "복사했습니다"
@@ -6115,7 +6113,7 @@
 "settings.toolsets.failedLoad": "도구 설정을 불러오지 못했습니다"
 "settings.toolsets.failedRemove": "{0} 값을 제거하지 못했습니다"
 "settings.toolsets.failedReveal": "{0} 값을 표시하지 못했습니다"
-"settings.toolsets.failedSave": "{0} 설정 저장 실패"
+"settings.toolsets.failedSave": "{0} 설정을 저장하지 못했습니다"
 "settings.toolsets.failedSelect": "{0} 제공업체를 선택하지 못했습니다"
 "settings.toolsets.failedSelectCapability": "{0} 제공업체를 지정하지 못했습니다"
 "settings.toolsets.failedSelectModel": "{0} 모델을 선택하지 못했습니다"
@@ -6834,7 +6832,7 @@
 "skills.edit": "편집"
 "skills.emptyNothingMatches": "“{0}” 검색어와 일치하는 항목이 없습니다."
 "skills.enableAll": "모두 켜기"
-"skills.failedToUpdate": "{0} 설정 변경 실패"
+"skills.failedToUpdate": "{0} 설정을 변경하지 못했습니다"
 "skills.hub.actionFailed": "스킬 작업 실패"
 "skills.hub.actionLog": "작업 로그"
 "skills.hub.alreadyInstalled": "\"{0}\" 스킬은 이미 설치되어 있습니다"
