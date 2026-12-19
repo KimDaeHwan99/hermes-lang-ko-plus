@@ -154,7 +154,7 @@ test('Desktop half: every function returns clean text for present and absent arg
 test('Desktop half: branches follow the English conditions', () => {
   assert.equal(said('assistant.thread.errorSwitchToModel')('m', ''), 'm 모델로 전환');
   assert.equal(said('composer.voiceAccessNous')(true), 'Nous 크레딧: 사용 가능(유료 Nous 계정)');
-  assert.equal(said('composer.voiceAccessNous')(false), 'Nous 크레딧: 사용 불가(유료 Nous 계정 필요)');
+  assert.equal(said('composer.voiceAccessNous')(false), 'Nous 크레딧: 사용할 수 없음(유료 Nous 계정 필요)');
   assert.ok(said('notifications.voice.authFallbackToNous')('GPT-Live', 'ChatGPT', 'OpenAI', true).startsWith('OpenAI API 키로 GPT-Live'));
   assert.ok(said('notifications.voice.authFallbackToNous')('GPT-Live', 'ChatGPT', 'OpenAI', false).startsWith('ChatGPT 요금제로 GPT-Live'));
   assert.ok(said('notifications.voice.subscriptionRefused')('GPT-Live', 'ChatGPT', 'OpenAI', true).endsWith('OpenAI API 키로 바꾸세요.'));

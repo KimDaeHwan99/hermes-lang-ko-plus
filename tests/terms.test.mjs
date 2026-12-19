@@ -14,7 +14,20 @@ dispose();
 const translations = calls[0].options.translations;
 const at = path => path.split('.').reduce((node, key) => node[key], translations);
 
-/** Every string of the pack by key, with normal spaces. A function is called with a few sets of arguments. */
+/** Arguments for the functions of desktop/plugin.js. Present, empty, zero and on/off values reach every branch. */
+const SAMPLES = [
+  ['{0}', '{1}', '{2}', '{3}'],
+  ['모델', '', 0],
+  [2, 5, 1],
+  [['a', 'b']],
+  ['', '', '', ''],
+  [0, 0, 0, 0],
+  [null, null, null, null],
+  [true, false, true, false],
+  [false, true, false, true]
+];
+
+/** Every string of the pack by key, with normal spaces. A function is called with each set of arguments. */
 const strings = new Map(entries.map(([key, value]) => [key, value.replaceAll(' ', ' ')]));
 for (const key of leafKeys(translations)) {
   const texts = [];
@@ -22,7 +35,7 @@ for (const key of leafKeys(translations)) {
     if (typeof value === 'string') texts.push(value);
     else if (Array.isArray(value)) value.forEach(add);
     else if (typeof value === 'function') {
-      for (const args of [['{0}', '{1}', '{2}', '{3}'], ['모델', '', 0], [2, 5, 1], [['a', 'b']]]) {
+      for (const args of SAMPLES) {
         try {
           add(value(...args));
         } catch {
@@ -41,7 +54,6 @@ const RETIRED = [
   { word: /시크릿/, use: '비밀 값, 비밀 정보 (secret)' },
   { word: /원격 결제/, use: '원격 지출 (Remote Spending, as Hermes words it in the terminal)' },
   { word: /재시작/, use: '다시 시작 (Restart)' },
-  { word: /텍스트 변환/, use: '전사 (transcription)' },
   { word: /직접 설정/, use: '사용자 지정 (Custom)' },
   { word: /MCP 새로고침/, use: 'MCP 다시 불러오기 (reloading MCP, as Hermes words /reload-mcp)' },
   { word: /(?:창|미리보기|페이지)[을를] 다시 불러/, use: '새로고침 (reloading a window, page or preview)' },
@@ -55,8 +67,85 @@ const RETIRED = [
   { word: /존재하지 않/, use: '없습니다, 찾을 수 없습니다 (does not exist)' },
   { word: /(?:^|\s)이 [가-힣]+들(?:이|은|을|의)\s/, use: '이 작업이, 이 폴더의, 이 창이 (no English plural 들 after 이)' },
   // Found in 0.4.7 by reading every string: Korean screens do not call the user 당신, and "look and feel" is not 느낌.
-  { word: /당신/, use: '(leave it out: Korean screens do not call the user 당신)' },
+  {
+    word: /당신/,
+    use: '(leave it out: Korean screens do not call the user 당신)',
+    keep: { 'intro.stock.philosopher': 'the philosopher greeting, worded by the maintainer' }
+  },
   { word: /모양과 느낌/, use: '모양 및 동작 (Look and feel, the settings section)' },
+  // Replaced in 0.4.8, when the maintainer, a native speaker, went through the glossary term by term.
+  // Words that only people who build software use:
+  { word: /전사/, use: '텍스트 변환 (transcription)' },
+  { word: /유휴/, use: '대기 중 (idle)' },
+  { word: /언로드/, use: '해제 (unload)' },
+  { word: /(?<![가-힣])로드(?![맵가-힣]*맵)/, use: '불러오기; 적재 for a model in memory (load)' },
+  { word: /재정의/, use: '직접 지정 (override)' },
+  { word: /상태 스택/, use: '상태 패널 (the status panel above the composer)' },
+  { word: /에이전트 레일/, use: '에이전트 바 (the agent rail)' },
+  { word: /(?:데스크톱|에이전트) 부분/, use: '데스크톱 구성 요소, 에이전트 구성 요소 (the two halves of a plugin)' },
+  { word: /파괴적/, use: '되돌릴 수 없는 작업 (destructive)' },
+  { word: /소리 내어/, use: '읽어 주기 (read aloud)' },
+  { word: /턴 실패/, use: '응답 처리 실패 (Turn failed)' },
+  // One thing that had two names:
+  { word: /줄바꿈/, use: '줄 바꿈 (newline)' },
+  { word: /제한 시간/, use: '시간 제한 (timeout)' },
+  { word: /(?:사용|확인|제어|조작|업데이트) 불가/, use: '사용할 수 없음, 확인할 수 없음 (unavailable)' },
+  { word: /업데이트 가능/, use: '업데이트 있음 (Update available)' },
+  { word: /업데이트 준비됨/, use: '업데이트 준비 완료 (Update ready)' },
+  { word: /최신 상태(?:입니다|$)/m, use: '최신 버전 (up to date)' },
+  { word: /마치(?:기|면|려|지)|마쳤|마쳐|마친/, use: '완료, 마무리 (finish)' },
+  { word: /수 없었습니다/, use: '하지 못했습니다 (could not)' },
+  { word: /기다리는 중(?:…|\.{3}|$)/m, use: '대기 중 (a status label; a full sentence may say 기다리는 중입니다)' },
+  { word: /시작하는 중(?:…|\.{3}|입니다|일 수|$)/m, use: '시작 중, 다시 시작 중 (Starting, Restarting)' },
+  { word: /설정 안 됨/, use: '설정되지 않음 (Not set)' },
+  { word: /설정하기$/m, use: '설정 (the Set up button)' },
+  { word: /새롭게 시작/, use: '새로 시작 (Start fresh)' },
+  { word: /키 발급$/m, use: '키 발급받기 (Get a key)' },
+  { word: /살펴보기/, use: '둘러보기 (Browse)' },
+  { word: /범주/, use: '카테고리 (category)' },
+  { word: /언제든지/, use: '언제든 (anytime)' },
+  { word: /잠자기/, use: '절전 (sleep)' },
+  { word: /요구 사항/, use: '필수 조건 (requirements)' },
+  { word: /작성자/, use: '제작자 (the author of a skill, a plugin or a model)' },
+  { word: /전송 대상/, use: '전달 대상 (where a routine or a webhook delivers to)' },
+  { word: /민감 정보 제거/, use: '민감 정보 가리기 (redact)' },
+  { word: /밝은\/어두운|(?:밝은|어두운) (?:모드|색)/, use: '라이트, 다크 (the color modes)' },
+  { word: /텍스트 크기/, use: '글자 크기 (text size)' },
+  { word: /UI 크기/, use: '인터페이스 크기 (interface scale)' },
+  { word: /본문 미리보기/, use: '링크 미리보기 (link previews, inline embeds)' },
+  { word: /내장 브라우저/, use: '앱 내 브라우저 (the in-app browser)' },
+  { word: /기본 제공(?:됩니다| 도구)/, use: '내장 (built-in; 기본 제공 is what comes bundled or included in a plan)' },
+  { word: /자동 발견/, use: '자동 탐색 (discover repositories)' },
+  {
+    word: /변경 내용[은을] .*(?:적용|되돌)/,
+    use: '변경 사항 (changes you made; 변경 내용 is a diff)',
+    keep: { 'intro.stock.technical': 'diffs, shown before they are applied' }
+  },
+  { word: /맞는 [가-힣]+[이가] 없/, use: '“…” 검색어와 일치하는 …이 없습니다 (no match)' },
+  {
+    word: /고르[거게고기는면세지]|고른|고릅|골라|골랐/,
+    use: '선택 (choose, select, pick)',
+    keep: { 'intro.stock.none': 'a greeting in a talking voice' }
+  },
+  {
+    word: /거절/,
+    use: '거부 (deny, reject, decline)',
+    keep: { 'settings.billing.charge.declined': 'what a bank does with a card payment' }
+  },
+  {
+    word: /잘못된/,
+    use: '올바르지 않은 (invalid)',
+    keep: {
+      'preview.web.moduleMimeDescription': 'the wrong MIME type',
+      'sharedMetrics.collectedUsage': 'broken tool calls'
+    }
+  },
+  // Names and file formats that stay in English:
+  { word: /Hermes 데스크톱/, use: 'Hermes Desktop (the name of the app)' },
+  { word: /Hermes 에이전트/, use: 'Hermes Agent (the name of the program behind the app)' },
+  { word: /(?<!에이전트 혼합\()Mixture of Agents/, use: '에이전트 혼합(Mixture of Agents), 에이전트 혼합' },
+  { word: /마크다운/, use: 'Markdown' },
+  { word: /Cron/, use: 'cron, in lower case (a cron expression)' },
   {
     word: /(?<!Hermes |Nous )Cloud (?:컴퓨터|에이전트|연결)/,
     use: '클라우드 컴퓨터, 클라우드 에이전트 (only the names Hermes Cloud and Nous Cloud stay in English)'
@@ -143,10 +232,42 @@ const FEATURES = [
     must: /음성 인식/
   },
   {
-    name: 'the transcription that speech to text makes is 전사',
+    name: 'the transcription that speech to text makes is 텍스트 변환',
     keys: /^(composer\.transcribing\w*|notifications\.voice\.transcription\w+|settings\.fieldLabels\.stt\.(local\.(language|model)|openai\.streamingModel|streaming|gemini\.mode|echoTranscripts)|settings\.fieldDescriptions\.stt\.(enabled|language|echoTranscripts)|redesign\.agentSettingsLayout\.rows\.stt\.provider\.1|redesign\.agentSettingsEditor\.voiceAdvancedDescription)$/,
-    must: /전사/,
+    must: /텍스트 변환|텍스트로 변환|변환된 텍스트/,
     never: /음성 인식/
+  },
+  {
+    name: 'reading a reply aloud is 읽어 주기',
+    keys: /^(assistant\.thread\.readAloud(Failed|FullResponseHint)?|composer\.(readingAloud|speakReplies|speakingResponse|stopSpeakingReplies)|settings\.config\.desktopReadAloud(Title|Desc)|settings\.field(Labels|Descriptions)\.voice\.autoTts|redesign\.agentSettingsLayout\.rows\.voice\.auto_tts\.\d)$/,
+    must: /읽어 [주줍]/
+  },
+  {
+    name: 'Create is 만들기 (Generate is 생성)',
+    keys: /(^|\.)(create|createAction|creating|createFailed|created|createdTitle|failedCreate|createProject|createPr|lowDiskCreating)$/,
+    must: /만[드들든]/,
+    never: /생성(?!일)/,
+    aside: {
+      'redesign.library.meta.created': 'a date, 생성일',
+      'sidebar.filter.created': 'a date, 생성일'
+    }
+  },
+  {
+    name: 'Recommended is 권장 (Featured and Suggested are 추천)',
+    keys: /(^|\.)(recommended|sectionRecommended|noRecommendationTitle)$/,
+    must: /권장/,
+    never: /추천/
+  },
+  {
+    name: 'the last run of a routine is 마지막 실행',
+    keys: /^(cron\.(last|lastRunFailed|states\.error|control\.lastCancelled)|redesign\.routines\.(lastRan|banner\.(failed|notDelivered)\.last)|redesign\.agentOverview\.attentionRoutine)$/,
+    must: /마지막 실행/
+  },
+  {
+    name: 'where a routine or a webhook delivers to is 전달, not 전송',
+    keys: /^(cron\.(deliverLabel|editDesc)|webhooks\.(deliverOnly|disabledBody|fieldDeliver|fieldDeliverOnly))$/,
+    must: /전달/,
+    never: /전송/
   },
   {
     name: 'reloading MCP is 다시 불러오기, as Hermes words /reload-mcp',

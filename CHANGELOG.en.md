@@ -4,6 +4,44 @@ Changes to hermes-lang-ko-plus by version, newest first. Installation and usage 
 
 한국어: [CHANGELOG.md](CHANGELOG.md)
 
+## 0.4.8 (2026-12-19)
+
+The maintainer, a native Korean speaker, reviewed the glossary line by line (909 lines). The terms marked for correction were looked up in the whole pack, and the 269 strings that used them are changed. On every Hermes out now (1.0.4 to 1.0.7).
+
+**Changed**
+
+- **The review**: of the 909 lines, 816 were confirmed, 85 corrected and 8 put on hold. A corrected term was applied to every string that uses it in the same sense, not only to the line's example.
+- **Developers' words replaced with plain ones**
+  - transcription 전사 → 텍스트 변환 (16 strings), read aloud 소리 내어 읽기 → 읽어 주기 (11)
+  - idle 유휴 → 대기 중, load and unload 로드·언로드 → 불러오기·해제, override 재정의 → 직접 지정, destructive 파괴적 → 되돌릴 수 없는 작업, Turn failed 턴 실패 → 응답 처리 실패
+  - the two halves of a plugin 데스크톱 부분·에이전트 부분 → 데스크톱 구성 요소·에이전트 구성 요소, the status stack 상태 스택 → 상태 패널, the agent rail 에이전트 레일 → 에이전트 바
+- **One word where there were two**
+  - choose, select, pick 고르기 → 선택 (26), finish 마치기 → 완료·마무리 (19), create 생성 → 만들기 (14; generate stays 생성), Recommended 추천 → 권장
+  - no search results: "“…”에 맞는 대화가 없습니다" → "“…” 검색어와 일치하는 대화가 없습니다" (11)
+  - a diff is 변경 내용, and changes you made are 변경 사항
+  - deny, reject 거절 → 거부 (a declined card stays 거절), deliver to 전송 대상 → 전달 대상, author 작성자 → 제작자, category 범주 → 카테고리, browse 살펴보기 → 둘러보기, sleep 잠자기 → 절전, text size 텍스트 크기 → 글자 크기, interface scale UI 크기 → 인터페이스 크기, the in-app browser 내장 브라우저 → 앱 내 브라우저, link previews 본문 미리보기 → 링크 미리보기, and others
+- **Status labels**: unavailable 사용 불가 → 사용할 수 없음, Not set 설정 안 됨 → 설정되지 않음, Update available 업데이트 가능 → 업데이트 있음, Update ready 업데이트 준비됨 → 업데이트 준비 완료, up to date 최신 상태 → 최신 버전, waiting 기다리는 중 → 대기 중, Starting 시작하는 중 → 시작 중. The approval mode Off is now 승인 안 함 ("no approval", was 꺼짐, "off").
+- **Names keep their own spelling**: Hermes Desktop, Hermes Agent (the program), Markdown, cron. Mixture of Agents, which stayed in English in a command and a description, is now 에이전트 혼합 as in the settings title.
+- **The philosopher's greeting on the first screen**: 0.4.7 changed it to 그 질문 ("that question"); it now says 당신의 질문 ("your question"). It is the first thing on the screen, so there is no question yet for "that" to point to. It is the only string in the pack that says 당신.
+- **The 8 lines on hold are unchanged**: to-do (작업), Inbox (받은편지함), Actions (작업), inference (추론), route (경로), enable and disable (활성화·비활성화), Set up (설정), Show (보기).
+- **Term test**: 50 replaced words fail if they come back. Sentences built in `desktop/plugin.js` are now checked for every set of arguments that changes their wording. Before, only one branch was read, so the test missed "Nous 크레딧: 사용 불가" in the voice settings; it was found on screen.
+- **README**: the note for Windows users whose `hermes` command is not found (Korean README) now gives the path for the app install and the one for the script install, and the term table has the terms decided in this review.
+- **Translation guide** (`docs/UPDATING.md`): the wording rules decided in this review are added.
+- **Screenshots**: the settings home and the Display page were retaken on Hermes Desktop 1.0.7 with these strings.
+
+**Checked**
+
+- The English and Korean words were paired again across the whole pack, to find strings that kept a replaced word and new words that clashed with another English term. Those are corrected.
+- The tests, `tools/check.mjs` and `hermes plugins validate .` (Hermes 1.0.7) pass, and the security scan reports `safe`.
+- Loaded through the language registry of Hermes 1.0.4, 1.0.7 and the development code (`e44de83`): 7,412, 7,516 and 7,522 catalog strings show in Korean, the same as 0.4.7, and none has the wrong form.
+- The 278 changed lines (265 in the catalog, 13 from scripts) were laid out at 211 widths from 160 to 1000 px: no break inside a word and nothing overflows.
+- **Hermes Desktop 1.0.7 screens** (Windows 11, a separate test profile): with this catalog and script in place, the new and the classic interface were opened in turn. Over 60 of the changed strings were seen as corrected, on every settings page, the agent settings, the routine editor, webhooks, messaging, the command list and the pages with no search results. None of them is cut off (the command list shortens long descriptions by design).
+
+**Not checked**
+
+- The other 200 or so show only on an error, or need a sign-in, a payment, a remote machine or a model download, so they were not brought up on screen; only their line breaks were measured.
+- The files were copied into the test profile. Installing works as in 0.4.7, so Install from Git was not repeated on screen.
+
 ## 0.4.7 (2026-12-19)
 
 Every string read again sentence by sentence: 54 sentences that read awkwardly are rewritten, and the invisible characters in the documents that Hermes's install scan flagged are taken out. On every Hermes out now (1.0.4 to 1.0.7).
