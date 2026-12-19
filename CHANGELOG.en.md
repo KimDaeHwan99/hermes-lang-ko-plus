@@ -4,6 +4,36 @@ Changes to hermes-lang-ko-plus by version, newest first. Installation and usage 
 
 한국어: [CHANGELOG.md](CHANGELOG.md)
 
+## 0.4.11 (2026-12-19)
+
+The 267 lines that 0.4.9 had changed or added were reviewed as well, and 9 of them (11 strings) are corrected. On every Hermes out now (1.0.4 to 1.0.7); 3 of the 11 strings are for the next version.
+
+**Changed**
+
+- **The question before an agent is deleted**: "다음을 삭제합니다: coding-bot. 다음 디렉터리도 삭제합니다: ~/.hermes/profiles/coding-bot. 이 작업은 되돌릴 수 없습니다." → "coding-bot 에이전트와 ~/.hermes/profiles/coding-bot 디렉터리를 삭제합니다. 이 작업은 되돌릴 수 없습니다." (one sentence instead of two lists)
+- **Two places that called one answer a 턴 (turn)**
+  - After a goal is resumed: "현재 턴이 끝나면 계속 진행합니다" → "현재 응답이 끝나면 계속 진행합니다"
+  - The context hint of a subagent route: "턴마다 요금제 사용량을 더 많이 씁니다." → "응답마다 요금제 사용량을 더 많이 씁니다."
+- **A memory provider that is chosen but not saved yet**: "아직 활성 상태가 아닙니다." (not active yet) → "아직 적용되지 않았습니다." (not applied yet)
+- **The tooltip of the to-do count in the chat list**: "완료한 할 일" → "완료된 할 일"
+- **The note about messaging bots when copying to Hermes Cloud**: "…에 옮겨지므로" (moved) → "…에 복사되므로" (copied), and "로그인은 그쪽에서 다시 해야 할 수 있습니다." → "로그인은 해당 환경에서 다시 해야 할 수 있습니다."
+- **Three Hermes Cloud strings for the next version**
+  - "이 Hermes가 Hermes Cloud 컴퓨터를 열 수 있도록 한 번만 허용하면" → "Hermes가 Hermes Cloud 컴퓨터에 접근할 수 있도록 한 번만 허용하면"
+  - "절전 상태이거나 꺼져 있어도 에이전트가 계속 작업하고, 응답하고, 루틴을 실행합니다." → "절전 모드이거나 꺼져 있어도 에이전트가 계속 작업하고 응답하며 루틴을 실행합니다."
+  - "휴대폰에서 같은 에이전트와 지난 대화까지 이어서 대화할 수 있습니다." → "휴대폰에서도 같은 에이전트와 지난 기록을 이어서 대화할 수 있습니다."
+- **Kept**: the other 258 lines and the 845 lines of the glossary are unchanged. "보관함 표시" (show archived) in the settings turns into "보관함 숨기기" (hide archived), so it keeps 표시, as the rule set in 0.4.9 says.
+
+**Checked**
+
+- The tests, `tools/check.mjs` and `hermes plugins validate .` (Hermes 1.0.7) pass, and the security scan reports `safe`.
+- Loaded through the language registry of Hermes 1.0.4, 1.0.7 and the development code (`f3effc8`): 7,390, 7,493 and 7,523 catalog strings show in Korean, and none has the wrong form.
+- **Hermes Desktop 1.0.7 screens** (Windows 11, a separate test profile): the question before an agent is deleted, the memory provider text and the to-do tooltip were seen as corrected, in the classic interface.
+- 24 lines, the changed sentences with names and folder paths filled in, were laid out at 211 widths from 160 to 1000 px: no break inside a word, and nothing overflows.
+
+**Not checked**
+
+- The other strings were not brought up on screen. The notice after a goal is resumed shows only in some cases and did not appear in the test window; the route hint needs the Advanced Delegation plugin, and the note about messaging bots needs a Hermes Cloud sign-in. The 3 strings for the next version are in no released app yet.
+
 ## 0.4.10 (2026-12-19)
 
 Four notices now end the same way as the others on their screens (6 strings). On every Hermes out now (1.0.4 to 1.0.7).
