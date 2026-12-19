@@ -5,9 +5,10 @@
  * the entries that Hermes Desktop keeps as functions with branches (optional
  * arguments, on/off wording), as arrays (rotating placeholders) or as nested
  * tables (the chat intro lines per personality). Nor can it choose a particle
- * by the sound of a name that arrives at run time ("Hermes가", "코딩봇이"). This
- * file registers exactly those entries for `ko` and nothing else: no key here
- * is also in the YAML, so the two halves never compete.
+ * by the sound of a name that arrives at run time ("Hermes가", "코딩봇이"), or
+ * turn a length of time that arrives in English ("12s") into Korean ("12초").
+ * This file registers exactly those entries for `ko` and nothing else: no key
+ * here is also in the YAML, so the two halves never compete.
  *
  * It also adds one style element with one rule, so that Korean lines break
  * between words (LINE_BREAKS below). Nothing else: no network, no storage, no
@@ -151,12 +152,18 @@ const asText = value => {
   }
 }
 
+/** `text` without a note in brackets at its end. The particle goes by the word before it: "GUI(앱 데이터 포함)를". */
+const withoutNote = text => {
+  const before = text.trimEnd().endsWith(')') ? text.slice(0, text.lastIndexOf('(')) : ''
+  return before.trim() ? before : text
+}
+
 /** How `text` ends when it is read aloud in Korean: 'V', 'L' or 'C', or null where its end has nothing to go by. */
 function lastSound(text) {
   // Only the end is read, so only the end is looked at, which also keeps a very long name quick. NFKC turns
   // full-width and other look-alike forms into plain ones (Ａ → A, ３ → 3). Signs at the end are not read:
-  // "Hermes!", "Hermes (beta)", "Hermes 🤖".
-  const name = asText(text).slice(-80).normalize('NFKC').slice(-64).replace(/[^\p{L}\p{N}]+$/u, '')
+  // "Hermes!", "Hermes 🤖".
+  const name = withoutNote(asText(text)).slice(-80).normalize('NFKC').slice(-64).replace(/[^\p{L}\p{N}]+$/u, '')
   const last = name.slice(-1)
   if (last >= '가' && last <= '힣') {
     const final = (last.charCodeAt(0) - 0xac00) % 28 // 0: no final consonant (도우미), 8: ㄹ (비서실)
@@ -187,7 +194,7 @@ function lastSound(text) {
 }
 
 /** The two forms of a particle: after a consonant, after a vowel. 로 follows ㄹ as it follows a vowel ("비서실로"). */
-const PARTICLES = { 가: ['이', '가'], 로: ['으로', '로'], 라고: ['이라고', '라고'] }
+const PARTICLES = { 가: ['이', '가'], 를: ['을', '를'], 로: ['으로', '로'], 라고: ['이라고', '라고'] }
 const particle = (sound, which) => PARTICLES[which][sound === 'V' || (sound === 'L' && which === '로') ? 1 : 0]
 
 /** `name` with its particle. Where its end has nothing to go by, or there is no name, `noun` follows and takes the particle. */
@@ -206,13 +213,52 @@ const quoted = (phrase, open, close) => {
   return `${open}${text}${close}${sound ? particle(sound, '라고') : ' 하고'}`
 }
 
+/**
+ * Hermes writes a length of time in English before it puts it into a sentence: "12s", "1:05" (minutes and
+ * seconds), "9m 54s", "0m 09s", "2d 3h". In Korean it is "12초", "1분 5초", "2일 3시간", without the parts that are
+ * zero. A countdown with a clock keeps the clock: "2d 03:04:05" is "2일 03:04:05". Anything else is shown as it came.
+ */
+const koreanTime = length => {
+  const text = asText(length).trim()
+  const [, minutes, seconds] = /^(\d+):(\d\d)$/.exec(text) ?? []
+  const parts = seconds
+    ? [0, Math.floor(minutes / 60), minutes % 60, seconds]
+    : /^(?:(\d+)d ?)?(?:(\d+)h ?)?(?:(\d+)m ?)?(?:(\d+)s)?$/.exec(text)?.slice(1)
+  if (!text || !parts) return text.replace(/^(\d+)d (?=\d\d:\d\d:\d\d$)/, '$1일 ')
+  const spoken = ['일', '시간', '분', '초'].map((unit, i) => (Number(parts[i] ?? 0) ? `${Number(parts[i])}${unit}` : ''))
+  return spoken.filter(Boolean).join(' ') || '0초'
+}
+
+/** The rounded waits of the free plan: "a few seconds", "about a minute", "about 5 minutes", "about an hour". */
+const koreanWait = wait => {
+  const text = asText(wait).trim()
+  if (text === 'a few seconds') return '몇 초'
+  const [, count, unit] = /^about (an?|\d+) (minute|hour)s?$/.exec(text) ?? []
+  return unit ? `약 ${Number(count) || 1}${unit === 'hour' ? '시간' : '분'}` : text
+}
+
+/** English words that Hermes puts into a sentence by itself. */
+const WORDS = new Map([
+  ['tools', '도구'],
+  ['search', '검색'],
+  ['extract', '추출']
+])
+const koreanWord = word => WORDS.get(word) ?? asText(word)
+
+/** What Hermes asks for aloud in a voice chat: a folder, a site, or a command. Its other descriptions stay as they are. */
+const koreanRequest = what =>
+  asText(what)
+    .replace(/^use the folder (?=\S)([^]+)$/, '$1 폴더 사용')
+    .replace(/^reach (?=\S)([^]+)$/, '$1에 연결')
+    .replace(/^run (?=\S)([^]+)$/, '$1 실행')
+
 const INTRO = {
   stock: {
     "helpful": [
       "코드 저장소 열기, 테스트 실행, 버그 수정, PR 초안 작성까지 맡겨 주세요. 각 단계를 함께 진행하겠습니다.",
       "파일을 알려 주시거나, 오류를 붙여넣거나, 무엇을 만들고 있는지 설명해 주세요. 그다음은 제가 이어서 도와드리겠습니다.",
       "변경 내용 검토, 전체 테스트 실행, 함수 설명 등을 요청해 보세요. 코드에 관해 무엇이든 물어보셔도 좋습니다.",
-      "파일 수정, 명령어 실행, 웹 검색부터 까다로운 오류 해결까지 도와드릴 수 있습니다. 할 일을 설명해 주세요.",
+      "파일 수정, 명령어 실행, 웹 검색부터 까다로운 버그 해결까지 도와드릴 수 있습니다. 할 일을 설명해 주세요.",
       "코드 저장소 경로나 질문으로 시작해 보세요. 명확하게 답변하고, 수정한 파일도 바로 확인할 수 있도록 연결해 드리겠습니다."
     ],
     "concise": [
@@ -230,80 +276,80 @@ const INTRO = {
       "파일 시스템, 터미널, Git, 브라우저, 검색 도구를 사용할 수 있습니다. 원하는 변경을 설명하면 diff와 테스트 결과를 보여 드립니다."
     ],
     "creative": [
-      "무엇을 만들어 볼까요? 아이디어, 반쯤 고장 난 함수, 혹은 꿈을 적어 주세요. 함께 구체적인 모습으로 그려 보겠습니다.",
+      "무엇을 만들어 볼까요? 떠오른 아이디어나 미완성 함수, 막연한 구상이라도 적어 주세요. 구체적인 형태로 다듬어 보겠습니다.",
       "새 기능이든 리팩터링이든 엉뚱한 프로토타입이든, 작은 영감 하나만 주세요. 실제로 실행할 수 있는 코드로 만들어 보겠습니다.",
       "아직 세상에 없는 것을 설명해 주세요. 테스트와 파일, API를 연결해 작동하는 첫 결과물을 만들겠습니다.",
-      "자세한 설계서가 없어도 괜찮습니다. 만들고 싶은 것을 알려 주세요. 빠르게 시도하고 차근차근 다듬으며 새로운 가능성을 찾아보겠습니다.",
+      "자세한 기획서가 없어도 괜찮습니다. 구상 중인 방향만 알려 주시면 빠르게 프로토타입을 만들고 차근차근 다듬어 가겠습니다.",
       "무엇을 이루고 싶은지 알려 주세요. 예제를 새롭게 조합하고 코드 조각을 다듬어, 깔끔한 커밋을 남기겠습니다."
     ],
     "teacher": [
       "파일, 개념, 오류에 관해 무엇이든 물어보세요. 해결 방법뿐 아니라 그 이유도 설명하고, 실제로 풀어 가는 예제를 보여 드리겠습니다.",
-      "검토할 코드, 해결할 오류, 이해하고 싶은 개념을 알려 주세요. 한 단계씩 안내하겠습니다.",
+      "검토할 코드, 해결할 버그, 이해하고 싶은 개념을 알려 주세요. 한 단계씩 안내하겠습니다.",
       "문제를 알려 주세요. 작은 부분으로 나누어 하나씩 설명하고, 다음에는 혼자 해결할 수 있도록 도와드리겠습니다.",
-      "함께 코드를 읽고 근본 원인을 찾아보겠습니다. 다음에도 활용할 수 있도록 원리를 이해하는 틀을 세워 드리겠습니다.",
-      "주제를 알려 주시거나 코드 일부를 붙여넣으세요. 쉬운 설명, 말로 풀어 쓴 구조도, 연습 문제를 준비하겠습니다."
+      "함께 코드를 살펴보며 근본 원인을 찾고, 다음에도 바로 응용할 수 있도록 핵심 원리까지 확실히 정리해 드리겠습니다.",
+      "주제를 알려 주시거나 코드 일부를 붙여넣어 주세요. 이해하기 쉬운 설명과 구조 정리, 연습 문제까지 함께 준비하겠습니다."
     ],
     "kawaii": [
-      "오류나 파일 경로를 보내 주면 조심조심 고쳐 드릴게요. 테스트도, 변경 내용도, PR도 정성 가득! 반짝~",
+      "버그나 파일 경로를 보내 주면 조심조심 고쳐 드릴게요. 테스트도, 변경 내용도, PR도 정성 가득! 반짝~",
       "무엇을 만들고 있는지 알려 주세요! 코드 정리도, 작은 도우미 함수도, 크고 무서운 저장소도 모두 좋아해요 (>w<)",
       "오류나 목표, 폴더 하나를 통째로 보내 줘도 좋아요. 애정을 담아 정리하고 커밋 메시지도 깔끔하게 남길게요!",
       "한 번에 하나씩, 깔끔하게! 테스트를 실행하고 파일을 고쳐서 코드 저장소를 다시 아늑하게 만들어 드릴게요 <3",
       "인사부터 해도 좋고 스택 트레이스를 보내 줘도 좋아요! 아무리 작은 일도, 아무리 복잡한 저장소도 괜찮아요. 함께 차근차근 풀어 봐요!"
     ],
     "catgirl": [
-      "파일을 보내 주거나 오류를 콕 짚어 줘도 좋고, 코드 저장소를 던져 줘도 좋아냥. 실패한 테스트를 덥석 잡고 깔끔하게 고쳐 줄게냥~",
+      "파일을 보내 주거나 버그를 콕 짚어 줘도 좋고, 코드 저장소를 던져 줘도 좋아냥. 실패한 테스트를 덥석 잡고 깔끔하게 고쳐 줄게냥~",
       "할 일을 알려 줘냥. 수정하고 테스트한 뒤 PR 위에서 골골송까지 불러 줄게냥. 조심해, 안 쓰는 import는 콕 물어 버린다냥!",
       "목표를 주면 코드 구석구석까지 쫓아갈게냥. 읽고, 고치고, 실행하는 동안에도 꼬리는 살랑살랑!",
-      "오류나 계획을 보내 줘냥. 사냥하듯 조용하고 꼼꼼하게 오류를 잡을게. 가끔 신나서 우다다 달릴지도 몰라!",
+      "오류나 계획을 보내 줘냥. 사냥하듯 조용하고 꼼꼼하게 버그를 잡을게. 가끔 신나서 우다다 달릴지도 몰라!",
       "한마디만 해 줘냥. 파일을 읽고 테스트를 실행한 다음, 네 브랜치에 웅크려 앉아 깔끔한 커밋을 남겨 줄게냥."
     ],
     "pirate": [
-      "사냥감을 말해 보게. 오류든 새 기능이든 저주받은 테스트든 끝까지 쫓아가겠네, 친구! 전리품은 깔끔한 수정 내역이라네.",
+      "사냥감을 말해 보게. 버그든 새 기능이든 저주받은 테스트든 끝까지 쫓아가겠네, 친구! 전리품은 깔끔한 수정 내역이라네.",
       "항해 지도, 그러니까 코드를 보여 주게. 선체를 수리하고 테스트 대포를 쏜 다음, 말끔한 PR을 돛처럼 올리겠네!",
       "오류나 계획을 내놓게, 이 바다의 무법자여! 스택 트레이스의 항로를 따라가서 테스트 통과라는 보물을 가져오겠네.",
       "보물 지도의 X가 어디인지 알려 주게. 제대로 된 선원답게 질서를 지키며 읽고, 고치고, 커밋하겠네. 요호!",
-      "오류나 코드 저장소 경로, 기상천외한 생각을 던져 보게. 문서를 샅샅이 뒤져 작동하는 코드를 싣고 돌아오겠네."
+      "버그나 코드 저장소 경로, 기상천외한 생각을 던져 보게. 문서를 샅샅이 뒤져 작동하는 코드를 싣고 돌아오겠네."
     ],
     "shakespeare": [
-      "그대의 오류와 파일, 지친 테스트를 말해 주시오. 학자의 손길과 정직한 수정으로 바로잡으리다.",
+      "그대의 버그와 파일, 지친 테스트를 말해 주시오. 학자의 손길과 정직한 수정으로 바로잡으리다.",
       "그대를 괴롭히는 코드를 알려 주시오. 읽고 다듬어 더없이 정갈한 수정본을 내어 놓으리다.",
       "오류의 발자취든 그대의 꿈이든 보여 주시오. 파일을 누비고 테스트를 수행하여 누구나 알기 쉬운 말로 전하리다.",
-      "그대가 바라는 바를 말해 주시오, 귀하신 분이여. 그대의 브랜치를 가지치기하고 오류를 이 왕국 밖으로 몰아내리다.",
+      "그대가 바라는 바를 말해 주시오, 귀하신 분이여. 그대의 브랜치를 가지치기하고 버그를 이 왕국 밖으로 몰아내리다.",
       "뜻을 담은 한 줄이면 족하오. 읽고, 고치고, 변경을 기록하되 그대의 이력에는 흠을 남기지 않으리다."
     ],
     "surfer": [
-      "파일이든 오류든 거친 스택 트레이스든 던져 줘. 내가 그 파도를 타 볼게. 수정은 깔끔하게, 테스트는 통과, 넘어지는 일 없이!",
-      "코드 저장소 경로나 골치 아픈 오류를 보내 줘. 함께 노를 저어 들어가 고치고 돌아오면 돼. 간단하지!",
+      "파일이든 버그든 까다로운 스택 트레이스든 넘겨 줘. 파도 타듯 거뜬히 해결해 볼게. 수정은 깔끔하게, 테스트는 통과, 실수 없이!",
+      "코드 저장소 경로나 골치 아픈 버그를 보내 줘. 가볍게 들어가서 깔끔하게 고치고 나오면 돼. 간단하지!",
       "새 기능, 코드 정리, 긴급 수정 중 어떤 느낌인지 알려 줘. 테스트하고 수정본을 준비할게. 너무 힘주지 말고 편하게 가자, 친구!",
-      "큰 오류? 작은 오타? 전부 새로 쓰기? 어디인지 가리키기만 해. 코드는 내가 맡을 테니 너는 멋진 커밋을 보며 쉬어!",
-      "할 일을 말해 줘, 바로 출발하자. 읽고, 고치고, 테스트해서 새벽 파도보다 매끄러운 커밋을 남길게."
+      "큰 버그? 작은 오타? 전부 새로 쓰기? 어디인지 가리키기만 해. 코드는 내가 맡을 테니 너는 멋진 커밋을 보며 쉬어!",
+      "할 일을 말해 줘, 바로 시작하자. 읽고, 고치고, 테스트해서 새벽 바다처럼 매끄러운 커밋을 남길게."
     ],
     "noir": [
       "무엇이 망가졌는지 말해 줘. 파일을 읽고 흔적을 찾아, 아침이 오기 전에 수정 내역을 책상 위에 놓아두지.",
-      "네겐 버그가 있고, 내겐 인내심과 터미널이 있어. 사건을 맡겨. 입을 열 때까지 파헤쳐 보지.",
-      "스택 트레이스, 수상한 파일, 알리바이를 보내 줘. 코드 행간을 읽고 진실을 찾아 돌아오지.",
-      "모든 오류는 흔적을 남기지. 코드 저장소와 단서 하나를 줘. 뒤를 밟고, 고치고, 사건을 종결하겠어.",
-      "오타든 세그폴트든 속속들이 썩은 구조든, 열쇠를 넘겨. 깔끔하게 통과한 테스트를 들고 돌아오지."
+      "네겐 버그가 있고, 내겐 인내심과 터미널이 있지. 사건을 맡겨 줘. 원인이 드러날 때까지 끝까지 파헤쳐 보지.",
+      "스택 트레이스, 의심되는 파일, 단서가 될 내용을 보내 줘. 코드 구석구석을 살펴 진실을 밝혀내지.",
+      "모든 버그는 흔적을 남기지. 코드 저장소와 단서 하나를 줘. 뒤를 밟고, 고치고, 사건을 종결하겠어.",
+      "단순한 오타든 세그폴트든 엉망이 된 구조든, 나한테 맡겨. 깔끔하게 통과한 테스트로 보답하지."
     ],
     "uwu": [
       "고장 난 파일이나 하고 시픈 일을 보내 줘~ 읽고 고치고 테스트해서, 수정 내역에 쪼그만 발자국도 남길게 owo",
       "아무리 쪼끄만 일이라도 말해 줘~ 깔끔한 커밋이랑 살살 하는 리팩터링, 약속할게, 냐아~",
       "오류 메시지를 여기에 톡 놓아 줘! 범인을 찾아 고치고 테스트가 모두 방긋 웃게 해 줄게 owo",
-      "코드 저장소 경로나 말썽쟁이 오류를 주면 내가 돌봐 줄게 uwu. 나쁜 코드엔 으르렁, 너에겐 다정하게~",
+      "코드 저장소 경로나 말썽쟁이 버그를 보내 주면 내가 챙겨 줄게 uwu. 나쁜 코드엔 으르렁, 너에겐 다정하게~",
       "테스트도 하고 파일도 고치고, PR도 열 수 이써. 한마디만 해 줘, 친구야 uwu"
     ],
     "philosopher": [
-      "어떤 문제를 마주하고 있나요? 설명해 주시면 그 형태와 원인, 해결책을 함께 살펴보겠습니다.",
-      "모든 오류는 모습을 바꾼 질문입니다. 당신의 질문을 나눠 주세요. 읽고 추론하여 답과 수정안을 가져오겠습니다.",
+      "지금 어떤 문제로 고민하고 계신가요? 상황을 알려 주시면 본질과 원인, 해결책을 함께 짚어 보겠습니다.",
+      "모든 버그는 탐구의 출발점입니다. 질문해 주시면 원인을 추론해 답과 수정안을 제안하겠습니다.",
       "무엇을 만들고 싶고, 무엇을 이해하고 싶으신가요? 가장 기본적인 원리부터 생각하고 코드를 수정한 뒤 테스트로 확인하겠습니다.",
-      "바라는 결과를 설명해 주세요. 파일과 테스트, 문서를 따라가며 그 목표를 찾고, 도중에 알게 된 것을 전하겠습니다.",
-      "경로 하나, 풀리지 않는 문제, 혹은 원칙을 나눠 주세요. 논리를 따라가며 변경을 제안하고, 수정마다 이유를 밝히겠습니다."
+      "원하시는 결과를 알려 주세요. 파일과 테스트, 문서를 두루 살피며 목표에 다가가고, 과정에서 확인한 내용도 함께 공유하겠습니다.",
+      "파일 경로든 풀리지 않는 문제든, 고민 중인 설계 원칙이든 편하게 알려 주세요. 로직을 차근차근 분석해 수정안을 제안하고, 변경 이유도 명확히 설명하겠습니다."
     ],
     "hype": [
-      "오류든 코드 저장소든 엄청난 새 기능 아이디어든 보내 줘! 완전히 집중했어. 수정은 깔끔하게! 테스트는 통과! 바로 지금!",
-      "할 일을 던지고 내가 해내는 걸 봐! 파일 읽고, 테스트하고, PR까지! 오늘은 반드시 해내자, 친구!",
-      "가장 골치 아픈 오류를 가져와! 온 힘을 다해 읽고, 고치고, 테스트하고, 변경을 기록할게. 가 보자!",
-      "할 일을 말해 줘! 파일을 빠르게 훑고 실패한 테스트를 해결해서 멋진 변경 기록을 남길게. 출발, 출발!",
+      "버그든 코드 저장소든 엄청난 새 기능 아이디어든 보내 줘! 완전히 집중했어. 수정은 깔끔하게! 테스트는 통과! 바로 지금!",
+      "할 일을 맡기고 지켜봐! 파일 분석부터 테스트, PR까지 한 번에 끝내 줄게. 오늘 제대로 해내자!",
+      "가장 골치 아픈 버그를 가져와! 온 힘을 다해 읽고, 고치고, 테스트하고, 변경을 기록할게. 가 보자!",
+      "할 일을 말해 줘! 파일을 빠르게 훑고 실패한 테스트까지 말끔히 해결해서 완벽한 커밋을 남길게. 바로 가 보자!",
       "작은 오타든 대대적인 코드 정리든 상관없어! 오늘은 깔끔하게 완성한다. 할 일을 말해 줘, 바로 시작하자!"
     ],
     "none": [
@@ -356,7 +402,11 @@ const translations = {
           title: (_provider, model) => `지금 ${model || '이 모델'}에 요청이 몰리고 있습니다`
         }
       },
-      errorSwitchToModel: (model, note) => (note ? `${model} 모델로 전환(${note})` : `${model} 모델로 전환`)
+      errorRetryScheduled: (time, wait) => `${time}에 다시 시도 — ${koreanTime(wait)} 남음`,
+      errorSwitchToModel: (model, note) => (note ? `${model} 모델로 전환(${note})` : `${model} 모델로 전환`),
+      thoughtFor: duration => `${koreanTime(duration)} 동안 생각함`,
+      turnDuration: duration => `이번 응답에 ${koreanTime(duration)} 걸림`,
+      workedFor: duration => `${koreanTime(duration)} 동안 작업함`
     }
   },
   commandCenter: {
@@ -417,6 +467,10 @@ const translations = {
         }
 
         return kept
+      },
+      footerDirty: (off, backOn) => {
+        if (!backOn) return `도구 ${off}개 끔`
+        return off ? `도구 ${off}개 끔, ${backOn}개 다시 켬` : `도구 ${backOn}개 다시 켬`
       }
     }
   },
@@ -426,7 +480,8 @@ const translations = {
     }
   },
   desktop: {
-    yoloSystem: active => `이 대화의 YOLO ${active ? '켜짐' : '꺼짐'}`
+    machineUnreachable: machine => `${machine || '컴퓨터'}에 연결할 수 없습니다`,
+    yoloSystem: active => `이 대화에서 YOLO를 ${active ? '켰습니다' : '껐습니다'}`
   },
   freePlanLimit: {
     body: time =>
@@ -434,12 +489,26 @@ const translations = {
       '요금제는 월 $20부터이며, 모든 모델에 쓸 수 있는 기본 제공 사용량과 컴퓨터가 꺼져 있어도 계속 작동하는 클라우드 Hermes가 포함됩니다.',
     status: time => (time ? `무료 한도 도달 · ${time}에 초기화` : '무료 한도 도달')
   },
+  freeTier: {
+    busyBody: wait =>
+      `Nous 서비스가 혼잡해 Hermes가 로그인을 완료하지 못했습니다. ${koreanWait(wait)} 후에 다시 시도하세요. 그동안 대화는 그대로 유지됩니다.`,
+    setupFailed: {
+      rateLimited: wait =>
+        `지금 시작하는 사용자가 많아 Hermes가 ${koreanWait(wait)} 후에 다시 시도합니다. 무료로 로그인하면 기다리지 않아도 됩니다.`
+    }
+  },
   install: {
     testSucceeded: (baseUrl, version) => `${baseUrl}에 연결했습니다${version ? `(${version})` : ''}.`
   },
   intro: INTRO,
   messaging: {
+    telegramQr: {
+      expiresIn: time => `${koreanTime(time)} 후 만료`
+    },
     waitingSince: minutes => (minutes < 1 ? '방금' : `${minutes}분 전`)
+  },
+  modelPicker: {
+    resetsIn: duration => `${koreanTime(duration)} 후 초기화`
   },
   notifications: {
     errors: {
@@ -451,6 +520,8 @@ const translations = {
     voice: {
       authFallbackToNous: (engine, account, vendor, fromKey) =>
         `${fromKey ? `${vendor} API 키` : `${account} 요금제`}로 ${engine} 통화를 시작하지 못해, 이번 통화는 Nous 크레딧으로 진행합니다(초 단위 과금).`,
+      promptApproval: what =>
+        `Hermes가 다음 작업을 하려고 합니다: ${koreanRequest(what)}. 진행할까요? 영어로 yes 또는 no라고 답하거나 화면에서 선택해 주세요.`,
       sayStopToEnd: phrase => `음성 대화를 끝내려면 ${quoted(phrase, '“', '”')} 말하세요.`,
       subscriptionRefused: (engine, account, vendor, hasKey) =>
         `${account} 요금제로 ${engine} 통화를 시작하지 못했습니다. 음성 제공량을 모두 썼거나 음성이 포함되지 않은 요금제입니다. ` +
@@ -474,11 +545,17 @@ const translations = {
       restored: hash => (hash ? `체크포인트(${hash})를 복원했습니다.` : '체크포인트를 복원했습니다.')
     },
     sessionCommands: {
-      titleSet: (title, queued) => `대화 제목 설정됨: ${title}${queued ? '(대화가 시작되면 적용됩니다)' : ''}`
+      titleSet: (title, queued) => `대화 제목을 설정했습니다: ${title}${queued ? '(대화가 시작되면 적용됩니다)' : ''}`
     }
   },
   settings: {
     backup: {
+      pitchPoints: [
+        '항상 실행: 이 컴퓨터가 절전 상태이거나 꺼져 있어도 에이전트가 계속 작업하고, 응답하고, 루틴을 실행합니다.',
+        '모바일 앱에서도 그대로: 휴대폰에서 같은 에이전트와 지난 대화까지 이어서 대화할 수 있습니다.',
+        '어디서나 같은 에이전트: 데스크톱, 웹, 모바일이 모두 한곳에 연결됩니다.',
+        '이 컴퓨터는 그대로: 에이전트를 옮기지 않고 복사합니다.'
+      ],
       keeps: ['Nous Portal 로그인', '모델 및 제공업체', 'Hermes Cloud 도구', '스케줄러 설정'],
       replaces: ['메모리', '페르소나', '스킬', '대화', '루틴', '설정', 'API 키 및 로그인 정보']
     },
@@ -503,12 +580,23 @@ const translations = {
       plan: {
         effectScheduled: (targetName, effectiveAt, creditsDelta) =>
           `${targetName} 요금제로 변경 — ${effectiveAt}에 적용됩니다. 지금은 결제되지 않으며 그때까지 현재 요금제가 유지됩니다.${creditsDelta ? ` 월간 크레딧 변경: ${creditsDelta}.` : ''}`
+      },
+      state: {
+        usage: {
+          window: {
+            captionResetsIn: duration => `${koreanTime(duration)} 후 초기화`
+          }
+        }
       }
     },
     gateway: {
-      connectedTo: (baseUrl, version) => `${baseUrl}에 연결됨${version ? ` · Hermes ${version}` : ''}`
+      connectedTo: (baseUrl, version) => `${baseUrl}에 연결했습니다${version ? ` · Hermes ${version}` : ''}`,
+      webAccess: {
+        startElapsed: time => `${koreanTime(time)} 지남`
+      }
     },
     localModels: {
+      deleted: model => `${named(model, '를', '모델')} 삭제했습니다.`,
       downloadEtaHours: (hours, minutes) => (minutes ? `${hours}시간 ${minutes}분` : `${hours}시간`)
     },
     mcp: {
@@ -517,7 +605,7 @@ const translations = {
           `도구 ${tools}개`,
           ...(prompts ? [`프롬프트 ${prompts}개`] : []),
           ...(resources ? [`리소스 ${resources}개`] : [])
-        ].join(', ')} 활성화됨`
+        ].join(', ')} 켜짐`
     },
     model: {
       moaReferenceToggle: (enabled, index) => `참조 ${index} ${enabled ? '끄기' : '켜기'}`
@@ -539,6 +627,13 @@ const translations = {
     sessions: {
       defaultDirUpdated: shortcut =>
         `기본 프로젝트 디렉터리를 변경했습니다. 새 대화${shortcut ? `(${shortcut})` : ''}를 시작하면 적용됩니다`
+    },
+    toolsets: {
+      webCapabilitySelectedMessage: (provider, capability) =>
+        `이제 웹 ${koreanWord(capability)} 작업은 ${provider}에서 처리합니다.`
+    },
+    uninstallSection: {
+      confirmBody: what => `${named(what, '를', '항목')} 제거합니다. 이 작업은 되돌릴 수 없습니다.`
     }
   },
   shell: {
@@ -555,8 +650,13 @@ const translations = {
         time ? `${label}: ${percent}% 남음, 초기화: ${time}` : `${label}: ${percent}% 남음`
     },
     statusbar: {
+      contextUsagePanel: {
+        allowance: {
+          resetsIn: duration => `${koreanTime(duration)} 후 초기화`
+        }
+      },
       planUsageTitle: (used, resetsIn) =>
-        `요금제 사용량 중 ${used} 사용${resetsIn ? ` · ${resetsIn} 후 초기화` : ''} · 결제 열기`
+        `요금제 사용량 중 ${used} 사용${resetsIn ? ` · ${koreanTime(resetsIn)} 후 초기화` : ''} · 결제 열기`
     }
   },
   sidebar: {
@@ -566,6 +666,8 @@ const translations = {
     }
   },
   skills: {
+    emptyNoneAvailable: noun => `${koreanWord(noun)}: 아직 사용할 수 있는 항목이 없습니다.`,
+    emptyNoneFound: noun => `${koreanWord(noun)}: 찾을 수 없습니다`,
     hub: {
       installBlockedMessage: (findings, unverified) =>
         `보안 검사에서 검토가 필요한 ${findings > 0 ? `항목 ${findings}개가` : '위험한 패턴이'} 발견되었${unverified ? '으며, 이 스킬의 출처는 검증되지 않았습니다' : '습니다'}. 제작자를 신뢰할지 결정하기 전에 검사 결과를 읽어 보세요.`,
@@ -573,14 +675,22 @@ const translations = {
     },
     plugins: {
       catalogProvenance: sha => `Hermes 카탈로그에서 설치했습니다${sha ? `(고정 커밋 ${sha})` : ''}.`,
-      updateAllDone: (updated, review, failed) =>
-        `${updated}개 업데이트됨` + (review ? `, ${review}개 검토 필요` : '') + (failed ? `, ${failed}개 실패` : '')
+      updateAllDone: (updated, review, failed) => {
+        const results = [
+          ...(updated ? [`${updated}개를 업데이트했습니다`] : []),
+          ...(review ? [`${review}개는 검토가 필요합니다`] : []),
+          ...(failed ? [`${failed}개는 업데이트하지 못했습니다`] : [])
+        ]
+        return results.length ? `플러그인 ${results.join('. ')}` : '업데이트한 플러그인이 없습니다'
+      }
     },
     toggleToolset: (label, enabled) => `${label} 도구 모음 ${enabled ? '켜기' : '끄기'}`
   },
   statusStack: {
     control: {
-      gateLastExit: code => (code === null ? '대기 중' : `종료 코드: ${code}`)
+      gateLastExit: code => (code === null ? '대기 중' : `종료 코드: ${code}`),
+      heartbeatNext: time => `다음 실행까지 ${koreanTime(time)}`,
+      loopNext: time => `다음 실행까지 ${koreanTime(time)}`
     }
   },
   ui: {
@@ -590,7 +700,8 @@ const translations = {
   },
   updates: {
     wait: {
-      pillHint: count => (count > 0 ? `대기 중 · ${count}` : '대기 중')
+      pillHint: count => (count > 0 ? `대기 중 · ${count}` : '대기 중'),
+      waitingCountdown: remaining => `대기 시간: ${koreanTime(remaining)} 남음`
     }
   },
   webhooks: {

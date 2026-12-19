@@ -4,6 +4,56 @@ Changes to hermes-lang-ko-plus by version, newest first. Installation and usage 
 
 한국어: [CHANGELOG.md](CHANGELOG.md)
 
+## 0.4.9 (2026-12-19)
+
+The maintainer, a native Korean speaker, reviewed every string of the pack line by line. 406 strings are changed: the corrected sentences and everything the new wording rules cover. Times and words that the app writes in English now show in Korean too. On every Hermes out now (1.0.4 to 1.0.7), and 35 new strings for the next version are in place.
+
+**Changed**
+
+- **The review**: 7,613 strings, with identical ones merged into 6,531 lines (2,853 sentences and 3,678 short labels such as buttons and states), were all read.
+  - 6,375 lines were confirmed and 156 corrected. For 14 points of tone and terms that run through many strings, a rule was set.
+  - The 846 lines of the glossary were gone through again and 16 corrected, among them all 8 lines that were on hold in 0.4.8.
+  - Each rule was applied to every string it covers, not only to the corrected lines.
+- **Times and words that the app writes in English are now Korean**: Hermes puts some lengths of time and a few words into a sentence in English. The pack now turns them into Korean.
+  - "12s 동안 생각함" → "12초 동안 생각함" (thought for 12 s), "2h 후 초기화" → "2시간 후 초기화" (resets in 2 h), "1:05 경과" → "1분 5초 지남" (elapsed), "about 5 minutes 후에" → "약 5분 후에"
+  - "tools: 찾을 수 없습니다" → "도구: 찾을 수 없습니다" (none found), "이제 웹 search 작업은 …" → "이제 웹 검색 작업은 …" (web search now runs on …)
+- **One ending for each kind of sentence**
+  - A notice that something could not be done ends in …하지 못했습니다: "루틴 삭제 실패" → "루틴을 삭제하지 못했습니다" (failed to delete routine). Only short titles such as 설치 실패 (Install failed) keep … 실패.
+  - A notice that something is done ends in …했습니다: "루틴 삭제됨" → "루틴을 삭제했습니다" (routine deleted), "링크 복사됨" → "링크를 복사했습니다" (link copied). Short state labels end in …됨.
+  - "This cannot be undone" is always 이 작업은 되돌릴 수 없습니다, "applies to new chats" 새 대화부터 적용됩니다, and "a prompt is required" 프롬프트를 입력하세요 (enter a prompt).
+- **Terms**
+  - enable and disable 활성화·비활성화 → 켜기·끄기 (the states are 켜짐·꺼짐; Active and Inactive stay 활성·비활성)
+  - Inbox 받은편지함 → 수신함, first-run setup 첫 설정 → 초기 설정, to-do 작업 → 할 일, Actions on the agent page 작업 → 액션
+  - inference 추론 → 모델 (in states and notices; technical descriptions keep 추론), the routes of subagents 경로 → 라우트
+  - Show, where the button pairs with Hide 숨기기, 보기 → 표시. A button that opens something stays 보기.
+  - revoke 철회 → 권한 취소, authorize 권한 부여 → 권한 허용, a revoked key 폐기된 → 제공업체에서 삭제된 (deleted at the provider), load into memory 적재 → 올리기
+  - The approval mode Off 승인 안 함 → 묻지 않음 ("don't ask"). The button under the composer, which read "승인 승인 안 함", is now "승인 묻지 않음".
+- **을 or 를 by the name**: a sentence that used to stop after a name ("gemma-3-12b 삭제 완료.") is now a full one ("gemma-3-12b를 삭제했습니다.", deleted), with the one particle that fits how the name is read. A name that ends in brackets goes by the word before them.
+- **30 greetings on the first screen**: word-for-word phrases are rewritten, and "bug" is 버그, no longer 오류 ("error" stays 오류).
+- **The next Hermes version** (main at `f3effc8`, 2026-12-19)
+  - 35 new strings: replying to a message, sharing a project with several agents, choosing agents to copy to Hermes Cloud, and others.
+  - 12 strings whose English changed its meaning. 11 are on "Backup and transfer", which no longer replaces a cloud agent but adds copies of your agents; the Korean is worded to be true in the current version and in the next one. The other is the name of a shortcut, now 오른쪽 사이드바 표시/숨기기 (show or hide the right sidebar) instead of the file explorer.
+- **Line breaks**: 수 in the sense of "number of" (메시지 수, 토큰 수) no longer starts a line on its own (7 places).
+- **Desktop half**: 21 strings that need a converted time, a converted word or a chosen particle moved from the catalog to `desktop/plugin.js`. If the pack was installed from the command line and its Desktop half was never switched on, these 21 show in English.
+- **Tests**: the words replaced this time fail if they come back, and new tests cover Korean times, 을 and 를, and the Show that pairs with Hide.
+- **Documents**: the term table of the Korean README and the translation guide (`docs/UPDATING.md`) have the terms and rules of this review. The settings home and the Display page were retaken on Hermes Desktop 1.0.7 with these strings.
+
+**Checked**
+
+- Every line corrected in the review was compared with the string in the pack.
+- The tests, `tools/check.mjs` and `hermes plugins validate .` (Hermes 1.0.7) pass, and the security scan reports `safe`.
+- Loaded through the language registry of Hermes 1.0.4, 1.0.7 and the development code (`f3effc8`): 7,392, 7,495 and 7,525 catalog strings show in Korean, and none has the wrong form. On 1.0.4 and 1.0.7 that is about 20 fewer than with 0.4.8, because of the strings that moved to the script.
+- The 768 changed lines (388 in the catalog, 380 from scripts) were laid out at 211 widths from 160 to 1000 px: no break inside a word, no "할 / 수" break, and nothing overflows.
+- **Hermes Desktop 1.0.7 screens** (Windows 11, a separate test profile): with this catalog and script in place, over 140 page addresses of the new and the classic interface were opened in turn, and chats were held with a stand-in model that runs on this computer only.
+  - Nearly 50 of the changed texts were seen as corrected: the time spent thinking, working and answering, the time left until a retry after a rate limit, the to-do list, the approval modes, the inbox, webhooks, model routes, running the first setup again, and others.
+  - No text is newly cut off. In the narrow settings menu of the classic interface three names are still shortened, as in 0.4.8: "에이전트 혼합(Mixture of Agents)", "개인정보 보호 및 네트워크" and "사용자 지정 엔드포인트".
+
+**Not checked**
+
+- The others show only on an error, or need a sign-in, a payment, a remote machine or a model download, so they were not brought up on screen; only their line breaks were measured.
+- The 35 strings for the next version were added after the review. They belong to screens that are not released yet, so they were compared with the development code only.
+- The files were copied into the test profile. Install from Git was not repeated on screen.
+
 ## 0.4.8 (2026-12-19)
 
 The maintainer, a native Korean speaker, reviewed the glossary line by line (909 lines). The terms marked for correction were looked up in the whole pack, and the 269 strings that used them are changed. On every Hermes out now (1.0.4 to 1.0.7).

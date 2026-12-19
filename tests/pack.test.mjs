@@ -101,11 +101,12 @@ test('line breaks: words that cannot start a line are tied to the word before th
     '"두 번 누를 때만"': '"두_번 누를_때만"',
     '지원하는 것은 {0} 사용 중일 때와 같습니다': '지원하는_것은 {0} 사용_중일_때와 같습니다',
     '로그인 시 시작 안 함': '로그인_시 시작 안_함',
-    '최대 512 KB': '최대 512_KB'
+    '최대 512 KB': '최대 512_KB',
+    '최근 메시지 수를 셉니다': '최근 메시지_수를 셉니다'
   };
   for (const [before, after] of Object.entries(tied)) assert.equal(bind(before).replaceAll('\u00a0', '_'), after);
   // Words that only begin like one of them.
-  for (const free of ['계산할 수식', '새 중단점', 'GPU에서 전부 실행', '다음 시도', '두 번호', '오류 등록', '사용자 수']) assert.equal(bind(free), free);
+  for (const free of ['계산할 수식', '새 중단점', 'GPU에서 전부 실행', '다음 시도', '두 번호', '오류 등록', '직접 수정', '모두 수락']) assert.equal(bind(free), free);
 });
 
 test('line breaks: shortcut names keep normal spaces, because their search box matches the typed phrase as a whole', () => {
@@ -162,8 +163,8 @@ test('Desktop half: branches follow the English conditions', () => {
   assert.equal(said('assistant.thread.errorSwitchToModel')('m', '무료'), 'm 모델로 전환(무료)');
   assert.equal(said('settings.localModels.downloadEtaHours')(3, 0), '3시간');
   assert.equal(said('settings.localModels.downloadEtaHours')(3, 20), '3시간 20분');
-  assert.equal(said('settings.mcp.capabilitySummary')(4, 0, 0), '도구 4개 활성화됨');
-  assert.equal(said('settings.mcp.capabilitySummary')(4, 2, 1), '도구 4개, 프롬프트 2개, 리소스 1개 활성화됨');
+  assert.equal(said('settings.mcp.capabilitySummary')(4, 0, 0), '도구 4개 켜짐');
+  assert.equal(said('settings.mcp.capabilitySummary')(4, 2, 1), '도구 4개, 프롬프트 2개, 리소스 1개 켜짐');
   assert.equal(said('shell.modelMenu.signInExpired')('Anthropic'), 'Anthropic 로그인이 만료되었습니다');
   assert.equal(said('shell.modelMenu.signInExpired')(''), '로그인이 만료되었습니다');
   assert.equal(said('settings.model.moaReferenceToggle')(true, 2), '참조 2 끄기');
@@ -171,8 +172,18 @@ test('Desktop half: branches follow the English conditions', () => {
   assert.equal(said('cron.control.lastCancelled')(''), '마지막 실행이 중지됨');
   assert.equal(said('install.testSucceeded')('http://h', '1.0.6'), 'http://h에 연결했습니다(1.0.6).');
   assert.equal(said('install.testSucceeded')('http://h', ''), 'http://h에 연결했습니다.');
-  assert.equal(said('skills.plugins.updateAllDone')(2, 0, 0), '2개 업데이트됨');
-  assert.equal(said('skills.plugins.updateAllDone')(2, 1, 3), '2개 업데이트됨, 1개 검토 필요, 3개 실패');
+  const updated = said('skills.plugins.updateAllDone');
+  assert.equal(updated(2, 0, 0), '플러그인 2개를 업데이트했습니다');
+  assert.equal(updated(2, 1, 3), '플러그인 2개를 업데이트했습니다. 1개는 검토가 필요합니다. 3개는 업데이트하지 못했습니다');
+  assert.equal(updated(0, 1, 0), '플러그인 1개는 검토가 필요합니다');
+  assert.equal(updated(0, 0, 0), '업데이트한 플러그인이 없습니다');
+  const tools = said('connectorsPage.tools.footerDirty');
+  assert.equal(tools(2, 5), '도구 2개 끔, 5개 다시 켬');
+  assert.equal(tools(2, 0), '도구 2개 끔');
+  assert.equal(tools(0, 5), '도구 5개 다시 켬');
+  assert.equal(said('desktop.machineUnreachable')('home-server'), 'home-server에 연결할 수 없습니다');
+  assert.equal(said('desktop.machineUnreachable')(''), '컴퓨터에 연결할 수 없습니다');
+  assert.equal(said('promptNotices.sessionCommands.titleSet')('보고서', false), '대화 제목을 설정했습니다: 보고서');
   assert.equal(said('messaging.waitingSince')(0), '방금');
   assert.equal(said('messaging.waitingSince')(7), '7분 전');
   assert.equal(said('statusStack.control.gateLastExit')(null), '대기 중');
@@ -247,6 +258,73 @@ test('Desktop half: the particle after an agent name follows how the name sounds
   assert.equal(said('composer.switchProfileFailed')('main'), 'main으로 전환하지 못했습니다');
 });
 
+test('Desktop half: 을 or 를 goes by the last word that is read, not by a note in brackets', () => {
+  const deleted = said('settings.localModels.deleted');
+  assert.equal(deleted('unsloth/Qwen3-4B-GGUF:Q4_K_M'), 'unsloth/Qwen3-4B-GGUF:Q4_K_M을 삭제했습니다.');
+  assert.equal(deleted('gemma-3-12b'), 'gemma-3-12b를 삭제했습니다.');
+  assert.equal(deleted('🤖'), '🤖 모델을 삭제했습니다.');
+  const removes = said('settings.uninstallSection.confirmBody');
+  // What each choice removes is a text of this pack too, so it must read well here.
+  const choices = entries.filter(([key]) => /^settings\.uninstallSection\.options\.\w+\.consequence$/.test(key));
+  assert.equal(choices.length, 3);
+  for (const [key, value] of choices) {
+    const what = value.replaceAll('\u00a0', ' ');
+    assert.equal(removes(what), `${what}를 제거합니다. 이 작업은 되돌릴 수 없습니다.`, key);
+  }
+  const listening = said('composer.hermesListening');
+  for (const [name, text] of [['코딩봇 (테스트)', '코딩봇 (테스트)이'], ['코딩봇 ()', '코딩봇 ()이'], ['(beta)', '(beta)가'], ['Bob (밥', 'Bob (밥이']]) {
+    assert.equal(listening(name), `${text} 듣는 중…`);
+  }
+});
+
+test('Desktop half: a length of time that Hermes writes in English is shown in Korean', () => {
+  const thought = said('assistant.thread.thoughtFor');
+  for (const [time, text] of [['0s', '0초'], ['12s', '12초'], ['1:05', '1분 5초'], ['10:00', '10분'], ['75:12', '1시간 15분 12초'], ['120:00', '2시간']]) {
+    assert.equal(thought(time), `${text} 동안 생각함`);
+  }
+  assert.equal(said('assistant.thread.workedFor')('9m 54s'), '9분 54초 동안 작업함');
+  assert.equal(said('assistant.thread.turnDuration')('1h 2m'), '이번 응답에 1시간 2분 걸림');
+  assert.equal(said('assistant.thread.errorRetryScheduled')('오후 3:20', '0m 09s'), '오후 3:20에 다시 시도 — 9초 남음');
+  assert.equal(said('assistant.thread.errorRetryScheduled')('오후 3:20', '1h 05m 03s'), '오후 3:20에 다시 시도 — 1시간 5분 3초 남음');
+  for (const key of ['modelPicker.resetsIn', 'shell.statusbar.contextUsagePanel.allowance.resetsIn', 'settings.billing.state.usage.window.captionResetsIn']) {
+    assert.equal(said(key)('12m'), '12분 후 초기화', key);
+    assert.equal(said(key)('2d 3h'), '2일 3시간 후 초기화', key);
+  }
+  assert.equal(said('shell.statusbar.planUsageTitle')('42%', '2h'), '요금제 사용량 중 42% 사용 · 2시간 후 초기화 · 결제 열기');
+  assert.equal(said('shell.statusbar.planUsageTitle')('42%', ''), '요금제 사용량 중 42% 사용 · 결제 열기');
+  assert.equal(said('settings.gateway.webAccess.startElapsed')('0:07'), '7초 지남');
+  assert.equal(said('updates.wait.waitingCountdown')('1h 15m'), '대기 시간: 1시간 15분 남음');
+  assert.equal(said('messaging.telegramQr.expiresIn')('9:59'), '9분 59초 후 만료');
+  // A countdown keeps its clock; only the days before it are a word.
+  for (const key of ['statusStack.control.heartbeatNext', 'statusStack.control.loopNext']) {
+    assert.equal(said(key)('00:04:59'), '다음 실행까지 00:04:59', key);
+    assert.equal(said(key)('2d 03:04:05'), '다음 실행까지 2일 03:04:05', key);
+  }
+  // Anything else is shown as it came.
+  for (const other of ['soon', '5 minutes', '3d ago', '오후 3:20']) assert.equal(thought(other), `${other} 동안 생각함`);
+});
+
+test('Desktop half: the English words that Hermes puts into a sentence are shown in Korean', () => {
+  const busy = said('freeTier.busyBody');
+  const waits = { 'a few seconds': '몇 초', 'about a minute': '약 1분', 'about 5 minutes': '약 5분', 'about an hour': '약 1시간', 'about 3 hours': '약 3시간', 'a while': 'a while' };
+  for (const [wait, text] of Object.entries(waits)) {
+    assert.ok(busy(wait).includes(` ${text} 후에 다시 시도하세요.`), wait);
+    assert.ok(said('freeTier.setupFailed.rateLimited')(wait).includes(` ${text} 후에 다시 시도합니다.`), wait);
+  }
+  assert.equal(said('skills.emptyNoneFound')('tools'), '도구: 찾을 수 없습니다');
+  assert.equal(said('skills.emptyNoneAvailable')('tools'), '도구: 아직 사용할 수 있는 항목이 없습니다.');
+  const web = said('settings.toolsets.webCapabilitySelectedMessage');
+  assert.equal(web('Tavily', 'search'), '이제 웹 검색 작업은 Tavily에서 처리합니다.');
+  assert.equal(web('Tavily', 'extract'), '이제 웹 추출 작업은 Tavily에서 처리합니다.');
+  const asks = said('notifications.voice.promptApproval');
+  assert.ok(asks('use the folder C:\\work\\my docs').includes(': C:\\work\\my docs 폴더 사용. 진행할까요?'));
+  assert.ok(asks('reach example.com').includes(': example.com에 연결. 진행할까요?'));
+  assert.ok(asks('run git push').includes(': git push 실행. 진행할까요?'));
+  // Other descriptions come from Hermes as they are, and a word of the language itself is not a word of the list.
+  assert.ok(asks('recursive delete').includes(': recursive delete. 진행할까요?'));
+  assert.equal(said('skills.emptyNoneFound')('constructor'), 'constructor: 찾을 수 없습니다');
+});
+
 test('Desktop half: a phrase to say aloud takes 라고 or 이라고 by its sound', () => {
   const wake = said('composer.wakeWordHint');
   const stop = said('notifications.voice.sayStopToEnd');
@@ -274,6 +352,10 @@ test('Desktop half: the particle helper never throws and stays quick on odd inpu
   const started = Date.now();
   listening('!'.repeat(200000) + 'a');
   listening('a'.repeat(200000) + '-b');
+  listening('('.repeat(200000) + ')');
+  listening(' '.repeat(200000) + ')');
+  said('assistant.thread.thoughtFor')('1'.repeat(200000));
+  said('notifications.voice.promptApproval')('run ' + ' '.repeat(200000));
   said('composer.wakeWordHint')('hey '.repeat(50000));
   assert.ok(Date.now() - started < 1000);
 });

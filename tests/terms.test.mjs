@@ -24,7 +24,13 @@ const SAMPLES = [
   [0, 0, 0, 0],
   [null, null, null, null],
   [true, false, true, false],
-  [false, true, false, true]
+  [false, true, false, true],
+  // Times and words that Hermes writes in English.
+  ['1:05', '2d 3h'],
+  ['about an hour', 'extract'],
+  ['use the folder {0}'],
+  ['reach {0}'],
+  ['run {0}']
 ];
 
 /** Every string of the pack by key, with normal spaces. A function is called with each set of arguments. */
@@ -63,22 +69,18 @@ const RETIRED = [
   // Stiff wording replaced in 0.4.5: the meaning came through, but Korean screens do not say it this way.
   { word: /점유/, use: '사용 중 (a process that holds Hermes files)' },
   { word: /팝오버/, use: '제안 목록 (the list that opens when you type @ or /)' },
-  { word: /온보딩/, use: '첫 설정 (onboarding, the first-run setup chat)' },
+  { word: /온보딩|첫 설정/, use: '초기 설정 (onboarding, the first-run setup chat)' },
   { word: /존재하지 않/, use: '없습니다, 찾을 수 없습니다 (does not exist)' },
   { word: /(?:^|\s)이 [가-힣]+들(?:이|은|을|의)\s/, use: '이 작업이, 이 폴더의, 이 창이 (no English plural 들 after 이)' },
   // Found in 0.4.7 by reading every string: Korean screens do not call the user 당신, and "look and feel" is not 느낌.
-  {
-    word: /당신/,
-    use: '(leave it out: Korean screens do not call the user 당신)',
-    keep: { 'intro.stock.philosopher': 'the philosopher greeting, worded by the maintainer' }
-  },
+  { word: /당신/, use: '(leave it out: Korean screens do not call the user 당신)' },
   { word: /모양과 느낌/, use: '모양 및 동작 (Look and feel, the settings section)' },
   // Replaced in 0.4.8, when the maintainer, a native speaker, went through the glossary term by term.
   // Words that only people who build software use:
   { word: /전사/, use: '텍스트 변환 (transcription)' },
   { word: /유휴/, use: '대기 중 (idle)' },
   { word: /언로드/, use: '해제 (unload)' },
-  { word: /(?<![가-힣])로드(?![맵가-힣]*맵)/, use: '불러오기; 적재 for a model in memory (load)' },
+  { word: /(?<![가-힣])로드(?![맵가-힣]*맵)/, use: '불러오기 (load)' },
   { word: /재정의/, use: '직접 지정 (override)' },
   { word: /상태 스택/, use: '상태 패널 (the status panel above the composer)' },
   { word: /에이전트 레일/, use: '에이전트 바 (the agent rail)' },
@@ -159,7 +161,25 @@ const RETIRED = [
     word: /크론/,
     use: '루틴 (Routine, which the classic interface called Cron job)',
     keep: { 'redesign.discovery.classicNames.cron': 'shows the classic name on purpose' }
-  }
+  },
+  // Replaced in 0.4.9, when the maintainer went through every sentence of the pack.
+  { word: /활성화/, use: '켜기, 끄기, 켜짐, 꺼짐 (enable, disable; 활성 is Active)' },
+  { word: /받은편지함/, use: '수신함 (Inbox)' },
+  { word: /철회/, use: '권한 취소 (revoke)' },
+  { word: /권한[을를]? 부여/, use: '권한 허용 (authorize)' },
+  {
+    word: /폐기/,
+    use: '삭제 (a key that was revoked)',
+    keep: { 'settings.vault.sources.unlockDescription': 'a password that is dropped after use' }
+  },
+  { word: /적재/, use: '메모리에 올리기 (loading a model into memory)' },
+  { word: /승인 안 함/, use: '묻지 않음 (approvals set to Off)' },
+  { word: /유효 기간/, use: '만료 (expired)' },
+  { word: /거의 완료/, use: '거의 다 됐습니다 (Almost there)' },
+  { word: /경과/, use: '지남 (elapsed)' },
+  { word: /새 대화에 적용/, use: '새 대화부터 적용됩니다 (applies to new chats)' },
+  { word: /(?:^|[.?!] )되돌릴 수 없습니다/m, use: '이 작업은 되돌릴 수 없습니다 (This cannot be undone)' },
+  { word: /^(?:이름|프롬프트|일정|프롬프트와 일정)[이가] 필요합니다/m, use: '이름을 입력하세요 (an empty field that is required)' }
 ];
 
 test('terms: a replaced word does not come back', () => {
@@ -285,6 +305,29 @@ const FEATURES = [
     name: 'Remote Spending is 원격 지출',
     keys: /^settings\.billing\.(errors\.(remoteSpendingRevoked|cliBillingDisabled|insufficientScope)\.\w+|stepUp\.(denied|success)Body|keepGoingOnCredits\.(approveInBrowser|approvedRetry)|state\.usage\.monthlyCap\.captionSpending)$/,
     must: /원격 지출/
+  },
+  {
+    name: 'a subagent route is 라우트',
+    keys: /^settings\.model\.subagents\.(directClear|routing\.((add|create|save)Route|saveFailed|deleteConfirm\w+|dialog\w+|modelRoutes\w+|modes\.(model_map|profile_routes)\.label|errors\.duplicate|nameHint|contextHint|daybreak(Hint|NeedsPlugin)|inactive(ModelMap|Profiles)\w*|pluginMissing))$/,
+    must: /라우트/,
+    never: /경로/
+  },
+  {
+    name: 'inference, where the app tells whether a model answers, is 모델',
+    keys: /^(freeTier\.(completedBody|settingUp|stripTitle)|shell\.(gatewayMenu\.(checkingInference|inference\w+)|statusbar\.gatewayUnavailable))$/,
+    must: /모델/,
+    never: /추론/
+  },
+  {
+    name: 'the to-do list of a chat is 할 일',
+    keys: /^(assistant\.tool\.titles\.todo\.(done|pending)|sidebar\.row\.todoProgress|statusStack\.(previousTodos|todos))$/,
+    must: /할 일/
+  },
+  {
+    name: 'the Disabled state is 꺼짐',
+    keys: /(^|\.)(disabled|platformDisabled|pluginDisabled|curatorDisabled|disabledTitle)$/,
+    must: /꺼짐|껐|꺼져/,
+    aside: { 'connectors.disabled': 'the app words it "Unavailable"' }
   }
 ];
 
@@ -298,4 +341,26 @@ test('terms: each feature keeps its own word', () => {
     }
     for (const key of Object.keys(aside)) assert.ok(strings.has(key), `${name}: ${key} is gone, drop it from the list`);
   }
+});
+
+/** The show button of each pair whose names do not say so ("show" and "hide" in the same place do). */
+const SHOW_OF = {
+  'assistant.thread.errorHideDetails': 'assistant.thread.errorDetails',
+  'boot.failure.hideRecentLogs': 'boot.failure.showRecentLogs',
+  'redesign.settingsPages.archiveChats.hide': 'redesign.settingsPages.archiveChats.view'
+};
+/** Pairs that keep 보기: the button opens something, and the other one only closes the notice about it. */
+const OPENS = new Set(['notifications.hide']);
+
+test('terms: the button that shows what 숨기기 hides says 표시', () => {
+  let pairs = 0;
+  for (const [hide, value] of strings) {
+    const show = SHOW_OF[hide] ?? hide.replace(/(^|\.)hide(?=[A-Z]|$)/, '$1show');
+    if (show === hide || !strings.has(show) || OPENS.has(hide)) continue;
+    pairs += 1;
+    assert.match(value, /숨기기/, hide);
+    assert.match(strings.get(show), /표시/, show);
+  }
+  assert.ok(pairs >= 20, `only ${pairs} pairs: the keys were renamed, update the pattern`);
+  for (const key of Object.keys(SHOW_OF)) assert.ok(strings.has(key), `${key} is gone, drop it from the list`);
 });

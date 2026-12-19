@@ -2,7 +2,8 @@
 
 Korean (한국어) language pack for [Hermes Desktop](https://github.com/NousResearch/hermes-agent).
 
-- Every string was translated against the Hermes English text (up to 1.0.7), and the whole pack has been through two full reviews. A native Korean speaker then checked the glossary line by line.
+- Every string was translated against the Hermes English text (up to 1.0.7), and a native Korean speaker has reviewed the whole pack line by line.
+- Lengths of time that Hermes writes in English show in Korean too: "12s" is "12초".
 - Korean lines break between words instead of in the middle of one.
 - Text plus one style rule: no network requests, nothing stored, no access to chats or files. MIT licensed.
 
@@ -15,8 +16,8 @@ Korean (한국어) language pack for [Hermes Desktop](https://github.com/NousRes
 ## At a glance
 
 - **Two halves, installed as one plugin**:
-  - `locales/ko.desktop.yaml`: 7,537 plain-text strings, 1,256 of them `redesign.*` keys for the redesigned interface's own screens.
-  - `desktop/plugin.js`: 74 entries that a YAML pack cannot express (sentences with optional parts, on/off wording, wording that depends on a count, rotating placeholders, the particle after an agent's name), the chat intro lines for all 15 personalities, and one style rule for Korean line breaking.
+  - `locales/ko.desktop.yaml`: 7,549 plain-text strings, 1,256 of them `redesign.*` keys for the redesigned interface's own screens.
+  - `desktop/plugin.js`: 96 entries that a YAML pack cannot express (sentences with optional parts, on/off wording, wording that depends on a count, rotating placeholders, the particle after a name, times and words that arrive in English), the chat intro lines for all 15 personalities, and one style rule for Korean line breaking.
 - **Requirements**: Hermes Agent 0.21.6 or later (the first release with language packs); 1.0.3 or later is recommended. The strings follow Hermes 1.0; keys that the installed Hermes does not know are ignored.
 - **Catalog**: listed in the Hermes plugin catalog since 2026-12-11 ([NousResearch/hermes-agent#167827](https://github.com/NousResearch/hermes-agent/pull/167827)), so it installs by name or from Hermes Market.
 - **Origin**: derived from [dandacompany/hermes-lang-ko](https://github.com/dandacompany/hermes-lang-ko) 0.2.4. See [How it was made and reviewed](#how-it-was-made-and-reviewed).
@@ -85,7 +86,7 @@ hermes plugins list                  # hermes-lang-ko-plus, enabled
 hermes config get display.language   # ko
 ```
 
-The two settings pages were taken on Hermes Desktop 1.0.7 with the 0.4.8 strings, the plugin switch on 1.0.4 and the composer on 1.0.0 (all on Windows, new interface, with this pack installed).
+The two settings pages were taken on Hermes Desktop 1.0.7 with the 0.4.9 strings, the plugin switch on 1.0.4 and the composer on 1.0.0 (all on Windows, new interface, with this pack installed).
 
 ## Update and remove
 
@@ -102,15 +103,15 @@ Measured against the Desktop key export of Hermes Agent 1.0.7 (7,668 text entrie
 
 | | Entries |
 | --- | --- |
-| Translated in `ko.desktop.yaml` | 7,516 (1,252 of them `redesign.*`) |
-| Translated in `desktop/plugin.js` | 74, plus 80 intro lines |
+| Translated in `ko.desktop.yaml` | 7,495 (1,252 of them `redesign.*`) |
+| Translated in `desktop/plugin.js` | 94, plus 80 intro lines |
 | Left identical to English on purpose | 77 |
 
 - **Intro lines**: 5 for each of the 15 personalities, and 5 for custom personalities.
 - **Identical on purpose**: brand names, URLs, units and format-only patterns such as `${a} · ${b}`.
-- **Other Hermes versions**: the YAML also keeps 16 strings for older Hermes versions (the next version uses one of them again) and 5 ahead of the next version. About 1,500 of the 7,668 entries do not exist in Hermes 1.0.2 and earlier, where they are ignored.
-- **Next version**: the 6 strings for the next version come from Hermes main at `e44de83` (2026-12-18). Hermes 1.0.7 ignores them; they appear once Hermes itself is updated, without a new version of this pack. If the English changes again before the release, the affected strings are corrected in a later update.
-- **One wording for every version**: where the English of a key differs between Hermes versions, the Korean is worded to be true in each of them. Checked by loading the pack through the language registry of 1.0.4, of 1.0.7 and of `e44de83`: no string has the wrong type in any of them.
+- **Other Hermes versions**: the pack also keeps 15 strings for older Hermes versions and 41 for the next version (39 in the YAML, 2 in the script). About 1,500 of the 7,668 entries do not exist in Hermes 1.0.2 and earlier, where they are ignored.
+- **Next version**: the 41 strings for the next version come from Hermes main at `f3effc8` (2026-12-19). Hermes 1.0.7 ignores them; they appear once Hermes itself is updated, without a new version of this pack. If the English changes again before the release, the affected strings are corrected in a later update.
+- **One wording for every version**: where the English of a key differs between Hermes versions, the Korean is worded to be true in each of them. Checked by loading the pack through the language registry of 1.0.4, of 1.0.7 and of `f3effc8`: no string has the wrong type in any of them.
 - **Not in this pack**: core, CLI and TUI messages. They use the Korean catalogs bundled with Hermes.
 
 ### What stays in English
@@ -119,7 +120,7 @@ Measured against the Desktop key export of Hermes Agent 1.0.7 (7,668 text entrie
   - Reported as [NousResearch/hermes-agent#167803](https://github.com/NousResearch/hermes-agent/issues/167803) and fixed upstream in [#168631](https://github.com/NousResearch/hermes-agent/pull/168631): Hermes 1.0.3 and later read `redesign.<area>.*` keys from language packs.
   - This pack translates all 1,252 of them that carry text, checked through the language registry of Hermes 1.0.6. Updating Hermes is all it takes.
 - **Strings hardcoded in Hermes**: "Your agents" and "AI accounts & keys" on the Agents page, "No background" on the Display page and the short reasoning-level label "Med" are still hardcoded in Hermes 1.0.7. [NousResearch/hermes-agent#139461](https://github.com/NousResearch/hermes-agent/issues/139461) collects them.
-- **Hermes's built-in plugins**: Bot Mode and Kanban register their own strings with `ctx.i18n.register`, and a language pack can only fill the app catalog. So the "New agent" dialog and the "This device" label under an agent's name stay in English with any pack (seen on screen in Hermes 1.0.6; the code is the same in 1.0.7 and on main at `e44de83`).
+- **Hermes's built-in plugins**: Bot Mode and Kanban register their own strings with `ctx.i18n.register`, and a language pack can only fill the app catalog. So the "New agent" dialog and the "This device" label under an agent's name stay in English with any pack (seen on screen in Hermes 1.0.6; the code is the same in 1.0.7 and on main at `f3effc8`).
 - **The first screen while the app starts** ("Loading the desktop app...") appears before any language pack is loaded.
 
 ### Wording follows the redesigned interface
@@ -131,7 +132,7 @@ Hermes 1.0 ships two wordings for about 590 keys: the classic one, and the one t
 Hermes has no line-breaking rule for Korean, so the browser ends a line at any syllable ("공개하지 마 / 세요"). Since 0.4.0 the pack corrects this in two ways:
 
 - **One style rule**, added by `desktop/plugin.js` and removed again when the plugin is turned off: `:root:lang(ko) { word-break: keep-all; overflow-wrap: break-word; }`. Hermes writes the interface language to `<html lang>`, so the rule applies to the Korean interface only. It sets two inherited properties on the root element and selects no element of the app. It needs the Desktop half to be switched on.
-- **No-break spaces (U+00A0)** in about 1,700 places where the second word should not start a line on its own ("실행할 수", "실행 중", "한 번"). `tools/nbsp.mjs` puts them in, and the check and the tests fail when it has not been run. This part works without the Desktop half.
+- **No-break spaces (U+00A0)** in almost 1,800 places where the second word should not start a line on its own ("실행할 수", "실행 중", "한 번"). `tools/nbsp.mjs` puts them in, and the check and the tests fail when it has not been run. This part works without the Desktop half.
 
 How it was measured:
 
@@ -156,13 +157,13 @@ Things to know:
 
 ## How it was made and reviewed
 
-- **Origin**: derived from [dandacompany/hermes-lang-ko](https://github.com/dandacompany/hermes-lang-ko) 0.2.4 by Dante Labs (MIT), which targets Hermes 0.22.5. Compared with it: 820 strings added, 752 revised, 176 removed (keys Hermes no longer has, or entries that moved into the Desktop half).
+- **Origin**: derived from [dandacompany/hermes-lang-ko](https://github.com/dandacompany/hermes-lang-ko) 0.2.4 by Dante Labs (MIT), which targets Hermes 0.22.5. Compared with it, 0.4.9 has 2,369 strings added, 1,494 revised and 193 removed (keys Hermes no longer has, or entries that moved into the Desktop half), counted in the YAML.
 - **Why a separate plugin**: updates for newer Hermes versions were offered there as pull requests [#1](https://github.com/dandacompany/hermes-lang-ko/pull/1) (2026-10-25) and [#2](https://github.com/dandacompany/hermes-lang-ko/pull/2) and have had no maintainer response. Everything here may be merged back into the original under the same license.
-- **Review**: every entry was compared with its English source in two full passes (36 review batches, about 730 findings), and each finding was accepted, edited or rejected individually. A consistency pass then unified terms across the catalog. For 0.4.0 and 0.4.1 the whole pack was compared with the English twice more from the start. For 0.4.4 the whole pack was searched again for one feature named with two different words, and for words that do not fit what their screen actually does. For 0.4.5 it was searched for stiff, word-for-word Korean whose meaning came through but that Korean screens do not use. For 0.4.7 every string was read again sentence by sentence, and sentences that were right but read awkwardly were rewritten. For 0.4.8 the maintainer, a native Korean speaker, went through the 909 lines of the glossary one by one, and the 269 strings that used a term marked for correction were changed.
+- **Review**: every entry was compared with its English source in two full passes (36 review batches, about 730 findings), and each finding was accepted, edited or rejected individually. A consistency pass then unified terms across the catalog. For 0.4.0 and 0.4.1 the whole pack was compared with the English twice more from the start. For 0.4.4 the whole pack was searched again for one feature named with two different words, and for words that do not fit what their screen actually does. For 0.4.5 it was searched for stiff, word-for-word Korean whose meaning came through but that Korean screens do not use. For 0.4.7 every string was read again sentence by sentence, and sentences that were right but read awkwardly were rewritten. For 0.4.8 the maintainer, a native Korean speaker, went through the 909 lines of the glossary one by one, and the 269 strings that used a term marked for correction were changed. For 0.4.9 the maintainer went through every string of the pack (6,531 lines once identical ones are merged), and 406 strings were changed: the corrected ones and those that the new wording rules cover.
 - **Checks**:
   - The first release was loaded through Hermes Desktop's own language registry (v1.0.0 sources): every entry has the type Hermes expects, and the result is the same whichever half loads first.
   - Each later release is loaded through the registry of the Hermes versions it targets, and changed strings are laid out at many widths to measure line breaks.
-  - 0.4.7 was installed with Install from Git on Hermes Desktop 1.0.7 (Windows 11), and its changed strings were checked on screen. For 0.4.8, over 60 of the changed strings were seen on the same version, in the new and the classic interface.
+  - 0.4.7 was installed with Install from Git on Hermes Desktop 1.0.7 (Windows 11), and its changed strings were checked on screen. For 0.4.8 over 60 of the changed strings, and for 0.4.9 nearly 50, were seen on the same version, in the new and the classic interface.
   - What each release checked, and what it could not, is in [CHANGELOG.en.md](CHANGELOG.en.md).
 - **AI assistance**: the translation and review were done with AI assistance (Claude) under the direction of a native Korean speaker.
 
@@ -172,10 +173,10 @@ Mistakes are still possible in 7,500 strings: please [open an issue](https://git
 
 The full history is in [CHANGELOG.en.md](CHANGELOG.en.md).
 
+- **0.4.9** (2026-12-19): the maintainer, a native Korean speaker, reviewed every string of the pack line by line, and 406 strings are changed ("routine deleted" 루틴 삭제됨 → 루틴을 삭제했습니다, Inbox 받은편지함 → 수신함, enable 활성화 → 켜기). Times and words that Hermes writes in English now show in Korean ("12s 동안 생각함" → "12초 동안 생각함").
 - **0.4.8** (2026-12-19): the maintainer, a native Korean speaker, reviewed the glossary line by line (909 lines), and the 269 strings that used a term marked for correction are changed (transcription 전사 → 텍스트 변환, idle 유휴 → 대기 중, read aloud 소리 내어 읽기 → 읽어 주기, choose 고르기 → 선택).
 - **0.4.7** (2026-12-19): every string read again sentence by sentence, and 54 sentences that read awkwardly rewritten (the settings section 모양과 느낌, "Look and feel", is now 모양 및 동작). Also takes out the invisible characters in the documents that made Hermes's install scan block installing the pack from Git.
 - **0.4.6** (2026-12-19): corrects a 0.4.5 rewrite on the update-wait dialog that had turned the English "can load" into a certainty.
-- **0.4.5** (2026-12-19): rewrites 29 strings whose meaning came through but whose Korean read as stiff translation (the update-wait screen's 점유 is now 사용 중, the composer's 팝오버 is now 제안 목록).
 
 ## For contributors
 
