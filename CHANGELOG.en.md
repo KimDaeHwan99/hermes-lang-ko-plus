@@ -16,6 +16,7 @@ Four notices now end the same way as the others on their screens (6 strings). On
 - **How a name is read**: DingTalk is read 딩톡, so it takes 을.
 - **Desktop half**: the two on/off notices need a chosen particle, so they moved from the catalog to `desktop/plugin.js`. If the pack was installed from the command line and its Desktop half was never switched on, these two show in English as well.
 - **Tests**: a new test goes through the on/off notices with 20 platform names.
+- **Cover image**: the cover used in the official catalog (`docs/catalog-cover.jpg`) now shows Hermes Desktop 1.0.7 with 0.4.10 installed. The old one (1.0.4) still showed wording the pack no longer uses, such as 제공업체 키를 고릅니다.
 
 **Checked**
 
