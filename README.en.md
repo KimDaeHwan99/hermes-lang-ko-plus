@@ -11,7 +11,7 @@ Korean (한국어) language pack for [Hermes Desktop](https://github.com/NousRes
 
 ![Settings in Korean](docs/screenshots/settings-home.jpg)
 
-**Contents**: [Install](#install) · [Choose Korean](#choose-korean) · [Verify](#verify) · [Update and remove](#update-and-remove) · [Coverage](#coverage) · [Line breaking](#line-breaking) · [How it was made and reviewed](#how-it-was-made-and-reviewed) · [Recent changes](#recent-changes) · [For contributors](#for-contributors)
+**Contents**: [Install](#install) · [Choose Korean](#choose-korean) · [Verify](#verify) · [Update and remove](#update-and-remove) · [Coverage](#coverage) · [Line breaking](#line-breaking) · [LQA sheets](docs/lqa/README.md) · [How it was made and reviewed](#how-it-was-made-and-reviewed) · [Recent changes](#recent-changes) · [For contributors](#for-contributors)
 
 ## At a glance
 
@@ -195,6 +195,7 @@ hermes plugins validate .
 - No file may contain the invisible characters that Hermes's install scan reports as hidden text (U+2060 WORD JOINER, zero-width spaces, text-direction marks). One such line gives the plugin a caution verdict, and Hermes Desktop then refuses to install it from Git. The tests find them and `node tools/invisible.mjs` removes them. Text copied from the documents of 0.4.4 to 0.4.6 carries U+2060.
 - The debug-share strings describe Hermes 1.0.3 and later (a private bundle with full logs sent to Nous). The confirmation keeps one line for 1.0.2 and earlier, which upload a summary to a public paste service instead.
 - The full update procedure and the translation rules are in [docs/UPDATING.md](docs/UPDATING.md) (Korean).
+- The full 0.4.12 glossary (846 rows) and sentence review sheets (browser-viewable UTF-8 CSV tables and `.xlsx` workbooks) are published in [docs/lqa/README.md](docs/lqa/README.md).
 
 ## Translation and attribution
 

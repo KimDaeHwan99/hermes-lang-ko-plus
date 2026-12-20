@@ -1,0 +1,29 @@
+번호,분류,영어 원문,이전 번역,바뀐 번역,영향 문구 수,예문(영어),바뀌기 전,바뀐 뒤,바뀐 이유,비고
+13,대화와 메시지,turn,턴 (전체 52건),턴,40,Steer — add to current turn,지시 추가 — 현재 턴에 바로 반영,지시 추가 — 현재 작업에 바로 반영,"B1·G1: 기술 단위(10건)만 ‘턴’ 유지, 일반 대화(40건)는 914번으로 분리",914번과 짝을 이룸
+914,대화와 메시지,turn,턴 (13번),응답 / 작업 / 메시지,40,Queued turn editing in composer,대기 중인 턴을 입력창에서 편집 중,대기 중인 메시지를 입력창에서 편집 중,B1·G1: 일반 대화·대기열·타이머의 turn을 자연스러운 한국어로 분리,13번(기술 단위 ‘턴’)에서 분리
+100,대화 목록·사이드바·라이브러리,Input needed,입력 필요 / 입력이 필요합니다(101번),입력 필요,1,Input needed,입력이 필요합니다,입력 필요,알림 제목군(입력 필요 — {0})과 명사형 통일,101번 합침
+112,프로젝트·폴더·Git,directory,디렉터리,폴더,10,Failed to update default directory,기본 디렉터리를 변경하지 못했습니다,기본 폴더를 변경하지 못했습니다,B2·G2: 일반 UI는 ‘폴더’로 통일(작업 디렉터리 113번만 유지),113번(working directory=작업 디렉터리)은 13건 유지
+121,프로젝트·폴더·Git,diff,diff (일부 2건),변경 내용,2,"For developers: terminal, files, diffs.","개발자용: 터미널, 파일, diff.","개발자용: 터미널, 파일, 변경 내용.",A5: UI 설명의 diff를 ‘변경 내용’으로 통일,123번(/rollback CLI 구문 2건)만 diff 유지
+130,프로젝트·폴더·Git,detached (Git),분리됨,HEAD 분리됨,1,detached,분리됨,HEAD 분리됨,R2(코드 검증): 저장소 이름 옆에서 연결 끊김으로 오해 방지,statusStack.coding.detached
+223,도구·승인·실행 환경,Approval needed,승인 필요 / 승인이 필요합니다(224번),승인 필요,1,Approval needed,승인이 필요합니다,승인 필요,알림 제목군(승인 필요 — {0})과 명사형 통일,224번 합침
+239,도구·승인·실행 환경,execution backend / terminal backend,실행 백엔드 / 터미널 백엔드,실행 백엔드,2,Could not load terminal backends,터미널 백엔드를 불러오지 못했습니다,실행 백엔드를 불러오지 못했습니다,T1: 같은 설정 화면 내 동의어 분열 해소,tests/terms.test.mjs 재발 방지 규칙 추가
+297,스킬·플러그인·MCP·커넥터,header,머리글,상단,1,Shown in the agent list and chat headers.,에이전트 목록과 대화 머리글에 표시됩니다.,에이전트 목록과 대화 상단에 표시됩니다.,T5: 채팅 UI 문맥에 맞게 ‘대화 머리글’ → ‘대화 상단’,redesign.agentSettingsEditor.generalPage.nameDescription
+346,루틴·웹훅,payload,페이로드(345번) / 데이터(346번),데이터,1,Deliver payload only,페이로드만 전달,데이터만 전달,T2: 웹훅 화면 내 개발자 용어(‘페이로드’) 제거 및 통일,"345번 합침, tests/terms.test.mjs 규칙 추가"
+461,화면 모양·창,toggle,토글,스위치,3,Set automatically by the toggle below. Leave alone unless you know you need it.,아래 토글에서 자동으로 설정됩니다. 필요한 경우에만 변경하세요.,아래 스위치에서 자동으로 설정됩니다. 필요한 경우에만 변경하세요.,B3·G3: UI 토글을 ‘스위치’로 통일(제목 표시줄 버튼 1곳은 코드 확인 후 ‘버튼’),tests/terms.test.mjs 재발 방지 규칙 추가
+915,화면 모양·창,dialog,대화상자,창,3,The destination changed. Close this dialog and open the install link again.,설치 위치가 바뀌었습니다. 이 대화상자를 닫고 설치 링크를 다시 여세요.,설치 위치가 바뀌었습니다. 이 창을 닫고 설치 링크를 다시 여세요.,B4·G4: ‘대화상자’를 ‘창’으로 통일,tests/terms.test.mjs 재발 방지 규칙 추가
+916,화면 모양·창,density,(새 용어),밀도,1,… interface density and chat list density (including defaults),(새 항목),"… 인터페이스 밀도, 대화 목록 밀도(기본값 포함)",N4: Hermes v1.0.8/main 통계 수집 안내 신규 용어,sharedMetrics.collectedNames
+917,화면 모양·창,daily layout,(새 용어),일별 레이아웃,1,Daily layout: classic or redesigned interface …,(새 항목),일별 레이아웃: 기존 또는 새 인터페이스 …,N5: Hermes v1.0.8/main 통계 수집 안내 신규 용어,sharedMetrics.collectedNames
+513,계정·로그인·보안,login (저장해 둔 것),로그인 (일부 3건),로그인 정보,3,"Add a login, card or address","로그인, 카드 또는 주소 추가","로그인 정보, 카드 또는 주소 추가",T11: 저장된 자격 증명 항목을 ‘로그인 정보’로 통일,514번은 메뉴명·짧은 라벨 7건만 유지
+531,계정·로그인·보안,authorize,인증(529번) / 권한 허용(531번),권한 허용,12,Authorized. Tools unavailable.,인증되었지만 도구를 사용할 수 없습니다.,권한이 허용되었지만 도구를 사용할 수 없습니다.,A5·G5: authentication(인증)과 authorize(권한 허용) 구분 통일,529번 합침
+542,계정·로그인·보안,revoke,해제(544번),권한 취소,1,Your {0} sign-in expired or was revoked. Sign in again to keep chatting.,{0} 로그인이 만료되었거나 해제되었습니다. 계속 대화하려면 다시 로그인하세요.,{0} 로그인이 만료되었거나 권한이 취소되었습니다. 계속 대화하려면 다시 로그인하세요.,A5·G5: revoke를 ‘권한 취소’로 통일,544번 합침
+545,계정·로그인·보안,expired,만료됨,만료,2,Expired,만료됨,만료,A5: 짧은 상태 표시 Expired를 ‘만료’로 통일,"messaging.telegramQr.expired, shell.modelMenu.sessionExpired"
+596,설치·업데이트·첫 설정,update,갱신(598번),업데이트,3,Updated todos,할 일 갱신함,할 일 업데이트함,T4: 할 일 ‘갱신’을 ‘업데이트’로 통일,598번·715번 합침
+600,설치·업데이트·첫 설정,Update available,업데이트가 있습니다 (일부 1건),업데이트 있음,1,Update available,업데이트가 있습니다,업데이트 있음,A5: 짧은 제목 Update available을 ‘업데이트 있음’으로 통일,601번은 문장형 알림 제목 4건 유지
+613,설치·업데이트·첫 설정,Canary / nightly,Canary / 야간 미리보기 빌드,Canary / 일일 미리보기 빌드,4,This package follows nightly Canary preview builds.,이 패키지는 야간 Canary 미리보기 빌드를 따릅니다.,이 패키지는 일일 Canary 미리보기 빌드를 따릅니다.,T6: ‘야간’ 직역으로 인한 밤 전용 오해 해소,tests/terms.test.mjs 재발 방지 규칙 추가
+920,상태 표시,Enabled,켜짐 (680번),사용,1,Enabled,켜짐,사용,C3(코드 검증): 스위치를 꺼도 고정 표시되는 라벨 오인 방지,settings.model.moaEnabled
+714,상태 표시,Updating…,갱신 중(715번),업데이트 중,2,Updating,갱신 중,업데이트 중,T4: 할 일 ‘갱신 중’을 ‘업데이트 중’으로 통일,715번 합침
+754,공통 버튼·동작,Remove,삭제 (일부 3건),제거,3,Couldn't remove the queued turn,대기 중인 턴을 삭제하지 못했습니다,대기 중인 메시지를 제거하지 못했습니다,"A5·G6: 목록·대기열·설정에서 빼기는 ‘제거’, 영구 삭제만 ‘삭제’",755번은 영구 삭제 문맥만 유지
+854,펫·인사말·말투,mascot,마스코트,펫,3,Resize the floating mascot. Applies everywhere instantly.,떠 있는 마스코트의 크기를 조절합니다. 모든 화면에 즉시 적용됩니다.,떠 있는 펫의 크기를 조절합니다. 모든 화면에 즉시 적용됩니다.,T3: 같은 설정 화면의 pet(853번)과 ‘펫’으로 통일,tests/terms.test.mjs 재발 방지 규칙 추가
+918,입력창·명령·목표,previous run,(새 용어),이전 실행,4,Chat paused. The previous run may still be working.,(새 문구),대화가 일시 중지되었습니다. 이전 실행이 아직 진행 중일 수 있습니다.,N2: Hermes v1.0.8 워커 일시 중지 배너 신규 용어,composer.workerPaused 등 4건
+919,입력창·명령·목표,progress,(새 용어),진행 상황,3,Inspect progress,(새 문구),진행 상황 보기,N3: Hermes v1.0.8 워커 진행 상황 보기 창 신규 용어,composer.workerInspect 등 3건
+921,영어로 두는 이름,Hermes Mobile,(새 용어),Hermes Mobile,1,Hermes Mobile app is here!,(새 문구),Hermes Mobile 앱이 출시되었습니다!,N1: Hermes v1.0.8 모바일 앱 고유 제품명 (A7 영문 유지),redesign.discovery.mobileApp.title

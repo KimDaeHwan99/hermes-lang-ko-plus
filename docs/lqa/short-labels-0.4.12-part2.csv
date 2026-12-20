@@ -1,0 +1,654 @@
+번호,분류,나오는 화면,영어 원문,현재 번역,상태,통일 여부,참고,문구 이름
+3032,결제·요금제·사용량,설정 → 결제,Invoices,청구서,확정,한 가지,,settings.billing.sections.invoices
+3033,결제·요금제·사용량,설정 → 결제,Payment & credits,결제 및 크레딧,확정,한 가지,,settings.billing.sections.paymentAndCredits
+3034,결제·요금제·사용량,설정 → 결제,Plan limits,요금제 한도,확정,한 가지,,settings.billing.sections.usage 외 1개
+3035,결제·요금제·사용량,설정 → 결제,Custom credit amount,사용자 지정 크레딧 금액,확정,한 가지,앱에서 쓰는 곳을 찾지 못했습니다. 화면에 나오지 않는 문구일 수 있습니다.,settings.billing.buyCredits.customAmount
+3036,결제·요금제·사용량,설정 → 결제,Buy credits now,지금 크레딧 구매,확정,한 가지,,settings.billing.buyCredits.title
+3037,결제·요금제·사용량,설정 → 결제,Buy,구매,확정,한 가지,앱에서 쓰는 곳을 찾지 못했습니다. 화면에 나오지 않는 문구일 수 있습니다.,settings.billing.buyCredits.buyButton
+3038,결제·요금제·사용량,설정 → 결제,Buy credits,크레딧 구매,확정,한 가지,,settings.billing.buyCredits.portalAction
+3039,결제·요금제·사용량,"설정 → 결제, 설정 → 백업 및 이전",Open portal,포털 열기,확정,한 가지,,settings.billing.buyCredits.openPortal 외 1개
+3040,결제·요금제·사용량,"설정 → 결제, 설정 메뉴",Plans,요금제,확정,한 가지,,settings.billing.plan.title 외 1개
+3041,결제·요금제·사용량,설정 → 결제,Change plan,요금제 변경,확정,한 가지,,settings.billing.plan.changePlan
+3042,결제·요금제·사용량,설정 → 결제,Back to billing,결제로 돌아가기,확정,한 가지,,settings.billing.plan.backAria
+3043,결제·요금제·사용량,설정 → 결제,Current plan,현재 요금제,확정,한 가지,,settings.billing.plan.current
+3044,결제·요금제·사용량,"설정 → 결제, 설정 → 백업 및 이전",Undoing…,실행 취소 중…,확정,한 가지,,settings.billing.plan.undoing 외 1개
+3045,결제·요금제·사용량,설정 → 결제,Downgrade,다운그레이드,확정,한 가지,,settings.billing.plan.downgrade
+3046,결제·요금제·사용량,설정 → 결제,Confirm downgrade,다운그레이드 확인,확정,한 가지,,settings.billing.plan.confirmDowngrade
+3047,결제·요금제·사용량,"커넥터, 첫 설정 화면 등",Try again,다시 시도,확정,문맥에 따라,"다른 번역: ‘다시 시도하세요’(‘문장’ 탭 147번, ‘문장’ 탭 341번, ‘문장’ 탭 372번 등). 버튼은 ‘다시 시도’, 문장은 ‘다시 시도하세요’입니다.",settings.billing.plan.tryAgain 외 17개
+3048,결제·요금제·사용량,설정 → 결제,Checking this change…,변경 사항 확인 중…,확정,한 가지,,settings.billing.plan.checkingChange
+3049,결제·요금제·사용량,설정 → 결제,Scheduling…,예약 중…,확정,한 가지,,settings.billing.plan.scheduling
+3050,결제·요금제·사용량,설정 → 결제,Keep going on credits,크레딧으로 계속 사용,확정,한 가지,,settings.billing.keepGoingOnCredits.title
+3051,결제·요금제·사용량,설정 → 결제,Open again,다시 열기,확정,한 가지,,settings.billing.keepGoingOnCredits.openAgain
+3052,결제·요금제·사용량,설정 → 결제,Threshold,기준 금액,확정,한 가지,,settings.billing.autoReload.threshold
+3053,결제·요금제·사용량,설정 → 결제,Auto-refill threshold,자동 충전 기준 금액,확정,한 가지,앱에서 쓰는 곳을 찾지 못했습니다. 화면에 나오지 않는 문구일 수 있습니다.,settings.billing.autoReload.thresholdAria
+3054,결제·요금제·사용량,설정 → 결제,Reload to,충전 목표 금액,확정,한 가지,,settings.billing.autoReload.reloadTo
+3055,결제·요금제·사용량,설정 → 결제,Auto-refill reload-to amount,자동 충전 목표 금액,확정,한 가지,앱에서 쓰는 곳을 찾지 못했습니다. 화면에 나오지 않는 문구일 수 있습니다.,settings.billing.autoReload.reloadToAria
+3056,결제·요금제·사용량,"설정 → 결제, 설정 화면 안내 등",Manage,관리,확정,한 가지,,settings.billing.autoReload.manage 외 7개
+3057,결제·요금제·사용량,설정 → 결제,Connect your Nous account,Nous 계정 연결,확정,한 가지,,settings.billing.state.notice.loggedOut.title
+3058,결제·요금제·사용량,설정 → 결제,Open portal ↗,포털 열기 ↗,확정,한 가지,,settings.billing.state.notice.openPortal
+3059,결제·요금제·사용량,설정 → 결제,Add card ↗,카드 추가 ↗,확정,한 가지,앱에서 쓰는 곳을 찾지 못했습니다. 화면에 나오지 않는 문구일 수 있습니다.,settings.billing.state.notice.noCard.action
+3060,결제·요금제·사용량,설정 → 결제,Payment method,결제 수단,확정,한 가지,,settings.billing.state.paymentMethod.title
+3061,결제·요금제·사용량,설정 → 결제,Add payment method,결제 수단 추가,확정,한 가지,,settings.billing.state.paymentMethod.addAction
+3062,결제·요금제·사용량,설정 → 결제,Manage payment method,결제 수단 관리,확정,한 가지,,settings.billing.state.paymentMethod.managePaymentMethodAction
+3063,결제·요금제·사용량,설정 → 결제,auto-refill card,자동 충전 카드,확정,한 가지,,settings.billing.state.paymentMethod.provenance.autoRefill
+3064,결제·요금제·사용량,설정 → 결제,customer default,기본 카드,확정,한 가지,,settings.billing.state.paymentMethod.provenance.customerDefault
+3065,결제·요금제·사용량,설정 → 결제,subscription card,구독 카드,확정,한 가지,,settings.billing.state.paymentMethod.provenance.subPin
+3066,결제·요금제·사용량,설정 → 결제,Refill when low,잔액 부족 시 충전,확정,한 가지,,settings.billing.state.autoRefill.title
+3067,결제·요금제·사용량,설정 → 결제,Enabled,켜짐,확정,한 가지,0.4.9에서 1370번이 같은 번역이 되어 이 줄로 합쳤습니다. 1370번의 이전 번역: 활성 / 0.4.12에서 스위치 옆 고정 라벨(settings.model.moaEnabled)을 ‘사용’(3709번)으로 분리했습니다(C3).,messaging.enabled 외 1개
+3068,결제·요금제·사용량,설정 → 결제,a different card,다른 카드,확정,한 가지,앱에서 쓰는 곳을 찾지 못했습니다. 화면에 나오지 않는 문구일 수 있습니다.,settings.billing.state.autoRefill.distinctCardFallback
+3069,결제·요금제·사용량,설정 → 결제,Reconcile ↗,카드 맞추기 ↗,확정,한 가지,앱에서 쓰는 곳을 찾지 못했습니다. 화면에 나오지 않는 문구일 수 있습니다.,settings.billing.state.autoRefill.reconcileAction
+3070,결제·요금제·사용량,설정 → 결제,Subscription credits,구독 크레딧,확정,한 가지,,settings.billing.state.usage.subscriptionCredits.title
+3071,결제·요금제·사용량,설정 → 결제,Subscription credits remaining,남은 구독 크레딧,확정,한 가지,,settings.billing.state.usage.subscriptionCredits.barLabel
+3072,결제·요금제·사용량,설정 → 결제,Resets {0},{0} 초기화,확정,한 가지,,settings.billing.state.usage.subscriptionCredits.captionResets
+3073,결제·요금제·사용량,설정 → 결제,{0} of {1} left,{1} 중 {0} 남음,확정,한 가지,,settings.billing.state.usage.subscriptionCredits.valueOf
+3074,결제·요금제·사용량,설정 → 결제,Top-up credits,충전 크레딧,확정,한 가지,,settings.billing.state.usage.topupCredits.title
+3075,결제·요금제·사용량,설정 → 결제,Does not expire,만료되지 않음,확정,한 가지,,settings.billing.state.usage.topupCredits.caption
+3076,결제·요금제·사용량,설정 → 결제,Monthly spend cap,월 지출 한도,확정,한 가지,,settings.billing.state.usage.monthlyCap.title
+3077,결제·요금제·사용량,설정 → 결제,Monthly spend cap used,월 지출 한도 사용량,확정,한 가지,,settings.billing.state.usage.monthlyCap.barLabel
+3078,결제·요금제·사용량,설정 → 결제,Default ceiling,기본 한도,확정,한 가지,,settings.billing.state.usage.monthlyCap.captionDefault
+3079,결제·요금제·사용량,설정 → 결제,Monthly remote spending,월 원격 지출액,확정,한 가지,,settings.billing.state.usage.monthlyCap.captionSpending
+3080,결제·요금제·사용량,설정 → 결제,{0} of {1} used,{1} 중 {0} 사용,확정,한 가지,,settings.billing.state.usage.monthlyCap.valueUsed
+3081,결제·요금제·사용량,설정 → 결제,This week,이번 주,확정,한 가지,,settings.billing.state.usage.window.week
+3082,결제·요금제·사용량,설정 → 결제,This month,이번 달,확정,한 가지,,settings.billing.state.usage.window.month
+3083,결제·요금제·사용량,설정 → 결제,Resets in {0},{0} 후 초기화,확정,한 가지,앱이 영어로 주는 시간을 한국어로 바꿔 넣습니다. / 0.4.9에서 적어 주신 대로 고쳤습니다. 이전: 2h 후 초기화,settings.billing.state.usage.window.captionResetsIn
+3084,결제·요금제·사용량,설정 → 결제,Included usage,기본 제공 사용량,확정,한 가지,,settings.billing.state.usage.window.captionIncluded
+3085,결제·요금제·사용량,설정 → 결제,Choose ↗,선택 ↗,확정,한 가지,,settings.billing.state.planCard.chooseAction
+3086,결제·요금제·사용량,설정 → 결제,Adjust plan ↗,요금제 조정 ↗,확정,한 가지,,settings.billing.state.planCard.adjustPlanAction
+3087,결제·요금제·사용량,설정 → 결제,Renews {0},{0} 갱신,확정,한 가지,,settings.billing.state.planCard.renewsCaption
+3088,결제·요금제·사용량,설정 → 결제,Card confirmation needed,카드 확인 필요,확정,한 가지,,settings.billing.errors.consentRequired.title
+3089,결제·요금제·사용량,설정 → 결제,Remote Spending needs approval,원격 지출 승인 필요,확정,한 가지,,settings.billing.errors.insufficientScope.title
+3090,결제·요금제·사용량,설정 → 결제,Session logged out,세션 로그아웃됨,확정,한 가지,,settings.billing.errors.sessionRevoked.title
+3091,결제·요금제·사용량,설정 → 결제,Admin role required,관리자 권한 필요,확정,한 가지,,settings.billing.errors.roleRequired.title
+3092,결제·요금제·사용량,설정 → 결제,No saved card,저장된 카드 없음,확정,한 가지,,settings.billing.errors.noPaymentMethod.title
+3093,결제·요금제·사용량,설정 → 결제,Org access denied,조직 접근 거부,확정,한 가지,,settings.billing.errors.orgAccessDenied.title
+3094,결제·요금제·사용량,설정 → 결제,Monthly spend cap reached,월 지출 한도 도달,확정,한 가지,,settings.billing.errors.monthlyCapExceeded.title
+3095,결제·요금제·사용량,설정 → 결제,Billing request timed out,결제 요청 시간 초과,확정,문맥에 따라,다른 번역: ‘결제 요청 시간이 초과되었습니다’(‘문장’ 탭 2354번). 제목과 본문의 차이입니다.,settings.billing.errors.timeout.title
+3096,결제·요금제·사용량,설정 → 결제,Billing connection failed,결제 연결 실패,확정,한 가지,,settings.billing.errors.transport.title
+3097,결제·요금제·사용량,설정 → 결제,Billing request failed,결제 요청 실패,확정,문맥에 따라,다른 번역: ‘결제 요청을 처리하지 못했습니다’(‘문장’ 탭 2356번). 제목과 본문의 차이입니다.,settings.billing.errors.default.title
+3098,결제·요금제·사용량,무료 이용 안내,Free · connectors included,무료 · 커넥터 포함,확정,한 가지,,freeTier.readyCaption
+3099,결제·요금제·사용량,무료 이용 안내,Setting up free inference…,무료 모델 설정 중…,확정,한 가지,0.4.9에서 10번 기준에 맞춰 고쳤습니다. 이전: 무료 추론 설정 중…,freeTier.settingUp
+3100,결제·요금제·사용량,무료 이용 안내,Open page again,페이지 다시 열기,확정,한 가지,,freeTier.openPageAgain
+3101,결제·요금제·사용량,무료 이용 안내,Waiting for sign-in…,로그인 대기 중…,확정,한 가지,,freeTier.waiting
+3102,결제·요금제·사용량,무료 이용 안내,Finishing sign-in…,로그인 마무리 중…,확정,한 가지,,freeTier.finishingHeading
+3103,결제·요금제·사용량,무료 이용 안내,Signed in as,로그인 계정,확정,한 가지,,freeTier.signedInAsLabel
+3104,결제·요금제·사용량,무료 이용 안내,Open Connectors,커넥터 열기,확정,한 가지,,freeTier.openConnectors
+3105,결제·요금제·사용량,무료 이용 안내,Trying again…,다시 시도 중…,확정,한 가지,,freeTier.setupFailed.retrying
+3106,업데이트,설정 → 정보,Update channel,업데이트 채널,확정,한 가지,,settings.about.channel.title
+3107,업데이트,설정 → 정보,Machine update channel,컴퓨터 업데이트 채널,확정,한 가지,,settings.about.channel.backendTitle
+3108,업데이트,설정 → 정보,Stable releases,안정 버전,확정,한 가지,,settings.about.channel.stable
+3109,업데이트,설정 → 정보,Every commit,모든 커밋,확정,한 가지,,settings.about.channel.main
+3110,업데이트,설정 → 정보,Switch to stable,안정 버전으로 전환,확정,한 가지,,settings.about.channel.stableConfirm
+3111,업데이트,설정 → 정보,Channel,채널,확정,한 가지,,settings.about.channel.detailsLabel
+3112,업데이트,설정 → 정보,Branch: {0},브랜치: {0},확정,한 가지,,settings.about.channel.branch
+3113,업데이트,설정 → 정보,Back to release {0},{0} 릴리스로 되돌리기,확정,한 가지,,settings.about.channel.rollbackTitle
+3114,업데이트,설정 → 정보,Roll back to {0},{0} 버전으로 되돌리기,확정,한 가지,,settings.about.channel.rollbackAction
+3115,업데이트,설정 → 정보,See all changes,모든 변경 사항 보기,확정,한 가지,,settings.about.channel.allChanges
+3116,업데이트,설정 → 정보,About Canary,Canary 정보,확정,한 가지,,settings.about.channel.aboutCanary
+3117,업데이트,설정 → 정보,Download Canary,Canary 다운로드,확정,한 가지,,settings.about.channel.downloadCanary
+3118,업데이트,설정 → 정보,Download Stable,안정 버전 다운로드,확정,한 가지,,settings.about.channel.downloadStable
+3119,업데이트,설정 → 정보,Prepare updates in the background,백그라운드에서 업데이트 준비,확정,한 가지,,settings.about.prestageTitle
+3120,업데이트,업데이트,Stable,안정,확정,한 가지,,updates.channels.stable
+3121,업데이트,업데이트,Getting ready…,준비 중…,확정,한 가지,,updates.stages.idle 외 1개
+3122,업데이트,업데이트,Finishing up…,마무리 중…,확정,한 가지,,updates.stages.pydeps
+3123,업데이트,업데이트,Updating Hermes…,Hermes 업데이트 중…,확정,한 가지,,updates.stages.update
+3124,업데이트,업데이트,Restarting Hermes…,Hermes 다시 시작 중…,확정,한 가지,,updates.stages.restart
+3125,업데이트,업데이트,Update complete,업데이트 완료,확정,한 가지,,updates.stages.done
+3126,업데이트,업데이트,Update from your terminal,터미널에서 업데이트,확정,한 가지,,updates.stages.manual 외 1개
+3127,업데이트,업데이트,Update the desktop app,데스크톱 앱 업데이트,확정,한 가지,,updates.stages.guiSkew 외 1개
+3128,업데이트,업데이트,Update paused,업데이트 일시 중지됨,확정,한 가지,,updates.stages.error
+3129,업데이트,업데이트,Looking for updates…,업데이트 확인 중…,확정,한 가지,,updates.checking
+3130,업데이트,업데이트,Update not available,업데이트할 수 없음,확정,한 가지,앱에서 쓰는 곳을 찾지 못했습니다. 화면에 나오지 않는 문구일 수 있습니다.,updates.notAvailableTitle
+3131,업데이트,업데이트,Open download page,다운로드 페이지 열기,확정,한 가지,앱에서 쓰는 곳을 찾지 못했습니다. 화면에 나오지 않는 문구일 수 있습니다.,updates.openDownloadPage
+3132,업데이트,"업데이트, 팁·둘러보기",Update now,지금 업데이트,확정,한 가지,,updates.updateNow 외 1개
+3133,업데이트,업데이트,Restart to update,다시 시작하여 업데이트,확정,한 가지,,updates.restartToUpdate
+3134,업데이트,업데이트,Preparing update in the background…,백그라운드에서 업데이트 준비 중…,확정,한 가지,,updates.updatePreparingBackground
+3135,업데이트,업데이트,Maybe later,나중에,확정,한 가지,,updates.maybeLater
+3136,업데이트,업데이트,Copy full changelog,전체 변경 내역 복사,확정,한 가지,,updates.copyFullLog
+2334,업데이트,"업데이트, 여러 화면 공통",Copied,복사됨,확정,문맥에 따라,다른 번역: ‘복사했습니다’(3695번). 상태 표시와 알림 문장의 차이입니다.,updates.copied 외 1개
+3137,업데이트,업데이트,Close previews and update,미리보기 닫고 업데이트,확정,한 가지,앱에서 쓰는 곳을 찾지 못했습니다. 화면에 나오지 않는 문구일 수 있습니다.,updates.closePreviewsAndUpdate
+3138,업데이트,업데이트,Close previews and check again,미리보기 닫고 다시 확인,확정,한 가지,앱에서 쓰는 곳을 찾지 못했습니다. 화면에 나오지 않는 문구일 수 있습니다.,updates.closePreviewsAndCheckAgain
+3139,업데이트,업데이트,Local preview,로컬 미리보기,확정,한 가지,앱에서 쓰는 곳을 찾지 못했습니다. 화면에 나오지 않는 문구일 수 있습니다.,updates.localPreview
+3140,업데이트,업데이트,Port {0},포트 {0},확정,한 가지,앱에서 쓰는 곳을 찾지 못했습니다. 화면에 나오지 않는 문구일 수 있습니다.,updates.portLabel
+3141,업데이트,업데이트,Technical details,기술 세부 정보,확정,한 가지,,updates.technicalDetails
+3142,업데이트,업데이트,Update desktop app,데스크톱 앱 업데이트,확정,한 가지,,updates.clientAlsoBehindAction
+3143,업데이트,업데이트,Update dispatched,업데이트를 요청했습니다,확정,한 가지,0.4.9에서 2번 기준에 맞춰 고쳤습니다. 이전: 업데이트 요청됨,updates.everythingDispatched
+3697,업데이트,업데이트,Skipped,업데이트를 건너뛰었습니다,확정,문맥에 따라,다른 번역: ‘건너뜀’(84번). 상태 표시와 알림 문장의 차이입니다. / 0.4.9에서 2번 기준에 맞춰 고쳤습니다. 이전: 건너뜀 (84번),updates.everythingSkipped
+3144,업데이트,업데이트,What's new,새로운 기능,확정,한 가지,,updates.changeLogNew
+3145,업데이트,업데이트,Fixed,수정됨,확정,한 가지,,updates.changeLogFixed
+3146,업데이트,업데이트,Faster,더 빨라짐,확정,한 가지,,updates.changeLogFaster
+3147,업데이트,업데이트,Improved,개선됨,확정,한 가지,,updates.changeLogImproved
+3148,업데이트,업데이트,Other improvements,기타 개선 사항,확정,한 가지,,updates.changeLogOther
+3149,업데이트,업데이트,In this update,이번 업데이트,확정,한 가지,,updates.changeLogFallbackLabel
+3150,업데이트,업데이트,Retry check,다시 확인,확정,한 가지,,updates.wait.retryCheck
+3151,업데이트,업데이트,Update when idle,작업이 없을 때 업데이트,확정,한 가지,,updates.wait.updateWhenIdle
+3152,업데이트,업데이트,Waiting window: {0} left,대기 시간: {0} 남음,확정,한 가지,앱이 영어로 주는 시간을 한국어로 바꿔 넣습니다. / 0.4.9에서 적어 주신 대로 고쳤습니다. 이전: 대기 시간: 1h 15m 남음,updates.wait.waitingCountdown
+3153,업데이트,업데이트,Needs your answer,답변 필요,확정,한 가지,,updates.wait.waitingForAnswer
+3154,업데이트,업데이트,Continue in background,백그라운드에서 계속,확정,한 가지,,updates.wait.continueInBackground
+3155,업데이트,업데이트,Cancel update,업데이트 취소,확정,한 가지,,updates.wait.cancelUpdate
+3156,업데이트,업데이트,Cancelling…,취소 중…,확정,한 가지,,updates.wait.cancelling
+3157,업데이트,업데이트,Stop & update now,중지하고 지금 업데이트,확정,한 가지,,updates.wait.forceConfirmAction
+3158,업데이트,업데이트,waiting · {0},대기 중 · {0},확정,한 가지,나오는 때: 진행 중인 작업이 있을 때,updates.wait.pillHint
+3159,업데이트,업데이트,waiting,대기 중,확정,한 가지,나오는 때: 작업 수를 모를 때,updates.wait.pillHint
+3160,업데이트,업데이트,Active chat,진행 중인 대화,확정,한 가지,,updates.wait.kindChat
+3161,업데이트,업데이트,Scheduled task,예약 작업,확정,한 가지,,updates.wait.kindRoutine
+3162,업데이트,업데이트,Background command,백그라운드 명령,확정,한 가지,,updates.wait.kindProcess
+3163,업데이트,업데이트,Active task,진행 중인 작업,확정,한 가지,,updates.wait.kindWork
+3164,업데이트,업데이트,Updating backend…,백엔드 업데이트 중…,확정,한 가지,,updates.applyStatus.preparing
+3165,업데이트,업데이트,Backend updating…,백엔드 업데이트 중…,확정,한 가지,,updates.applyStatus.pulling
+3166,업데이트,업데이트,Version {0},버전 {0},확정,한 가지,,updates.version
+3167,업데이트,업데이트,Version unavailable,버전 정보 없음,확정,한 가지,,updates.versionUnavailable
+3168,업데이트,업데이트,Check now,지금 확인,확정,한 가지,,updates.checkNow
+3169,업데이트,"업데이트, 알림",See what's new,새로운 기능 보기,확정,한 가지,,updates.seeWhatsNew 외 1개
+3170,업데이트,업데이트,Release notes,릴리스 노트,확정,한 가지,,updates.releaseNotes
+3171,업데이트,업데이트,never,없음,확정,문맥에 따라,"다른 번역: ‘표시 안 함’(2665번), ‘안 함’(3598번). 무엇을 하지 않는지에 따라 다릅니다.",updates.never
+3172,업데이트,업데이트,{0} min ago,{0}분 전,확정,한 가지,,updates.minAgo
+3173,업데이트,업데이트,· just now,· 확인 완료,확정,한 가지,0.4.12에서 코드 검증 수정 (1·2단계) 기준으로 고쳤습니다. 이전: · 방금,updates.justNowSuffix
+3174,업데이트,업데이트,Get the installer,설치 프로그램 받기,확정,한 가지,,updates.bundleOutOfSyncAction
+3175,업데이트,업데이트,Version details,버전 세부 정보,확정,한 가지,앱에서 쓰는 곳을 찾지 못했습니다. 화면에 나오지 않는 문구일 수 있습니다.,updates.versionDetailsTitle
+3176,업데이트,업데이트,Connected backend,연결된 백엔드,확정,한 가지,,updates.versionDetailsBackend
+3177,업데이트,업데이트,Build Origin,빌드 출처,확정,한 가지,,updates.versionDetailsBuildOrigin
+3178,업데이트,업데이트,Distribution,배포 방식,확정,한 가지,,updates.versionDetailsDistribution
+3179,업데이트,업데이트,Desktop app,데스크톱 앱,확정,한 가지,,updates.versionDetailsDistributionDesktop
+3180,업데이트,업데이트,Desktop app (MSIX),데스크톱 앱(MSIX),확정,한 가지,,updates.versionDetailsDistributionDesktopMsix
+3181,업데이트,업데이트,Desktop app (installer),데스크톱 앱(설치 프로그램),확정,한 가지,,updates.versionDetailsDistributionDesktopInstaller
+3182,업데이트,업데이트,Source (install script),소스(설치 스크립트),확정,한 가지,,updates.versionDetailsDistributionSourceInstaller
+3183,업데이트,업데이트,Source,소스,확정,문맥에 따라,다른 번역: ‘출처’(1625번). 출처와 소스 코드의 차이입니다.,updates.versionDetailsDistributionSource
+3184,업데이트,업데이트,Source + hermes desktop,소스 + hermes desktop,확정,한 가지,,updates.versionDetailsDistributionSourceDesktop
+3185,업데이트,업데이트,Embedded runtime,내장 런타임,확정,한 가지,,updates.versionDetailsRuntimeEmbedded
+3186,업데이트,업데이트,External (uses the machine runtime),외부(컴퓨터 런타임 사용),확정,한 가지,,updates.versionDetailsRuntimeExternal
+3187,업데이트,업데이트,Install ID,설치 ID,확정,한 가지,,updates.versionDetailsInstallId
+3188,업데이트,업데이트,uncommitted changes,커밋하지 않은 변경 사항,확정,한 가지,,updates.versionDetailsUncommittedChanges
+3189,백업·진단·오류,"오류 화면, 진단 정보 보내기 등",Copy link,링크 복사,확정,한 가지,,externalOpenFailed.copyUrl 외 2개
+3190,백업·진단·오류,사용 통계 공유,Usage stats,사용 통계,확정,한 가지,,sharedMetrics.dialogTitle
+3191,백업·진단·오류,사용 통계 공유,What is counted,집계 항목,확정,한 가지,,sharedMetrics.whatIsCollected
+3192,백업·진단·오류,사용 통계 공유,Read the full details,자세한 내용 보기,확정,한 가지,,sharedMetrics.readDocs
+3193,백업·진단·오류,사용 통계 공유,Share with Nous,Nous와 공유,확정,한 가지,,sharedMetrics.share 외 2개
+3194,백업·진단·오류,사용 통계 공유,No thanks,공유 안 함,확정,한 가지,,sharedMetrics.off 외 2개
+3195,백업·진단·오류,사용 통계 공유,Share usage stats with Nous,Nous와 사용 통계 공유,확정,한 가지,,sharedMetrics.sendLabel
+3196,백업·진단·오류,진단 정보 보내기,Send diagnostics to Nous,Nous에 진단 정보 보내기,확정,한 가지,,sendDiagnostics.title
+3197,백업·진단·오류,진단 정보 보내기,Upload,업로드,확정,한 가지,,sendDiagnostics.upload
+3198,백업·진단·오류,진단 정보 보내기,Uploading…,업로드 중…,확정,한 가지,,sendDiagnostics.uploading
+3199,백업·진단·오류,진단 정보 보내기,Upload failed,업로드 실패,확정,한 가지,,sendDiagnostics.failedTitle
+3200,백업·진단·오류,진단 정보 보내기,Pick up the discussion in:,다음 채널에서 문의를 이어가세요:,확정,한 가지,,sendDiagnostics.handoffLead
+3201,백업·진단·오류,진단 정보 보내기,GitHub Issues,GitHub 이슈,확정,한 가지,,sendDiagnostics.links.github
+3202,백업·진단·오류,진단 정보 보내기,Nous Portal Support,Nous Portal 지원,확정,한 가지,,sendDiagnostics.links.portal
+3203,백업·진단·오류,설정 → 정보(제거),Danger zone,위험 구역,확정,한 가지,,settings.uninstallSection.dangerZone
+3204,백업·진단·오류,설정 → 정보(제거),Checking what’s installed…,설치된 항목 확인 중…,확정,한 가지,앱에서 쓰는 곳을 찾지 못했습니다. 화면에 나오지 않는 문구일 수 있습니다.,settings.uninstallSection.checkingInstalled
+3205,백업·진단·오류,설정 → 정보(제거),Uninstall Hermes,Hermes 제거,확정,한 가지,,settings.uninstallSection.uninstallHermes
+3206,백업·진단·오류,설정 → 정보(제거),Open Apps settings,Windows 앱 설정 열기,확정,한 가지,,settings.uninstallSection.openAppsSettings
+3207,백업·진단·오류,설정 → 정보(제거),Confirm uninstall,제거 확인,확정,한 가지,,settings.uninstallSection.confirmUninstall
+3208,백업·진단·오류,설정 → 정보(제거),App:,앱:,확정,한 가지,,settings.uninstallSection.appLabel
+3209,백업·진단·오류,설정 → 정보(제거),Uninstalling…,제거 중…,확정,한 가지,,settings.uninstallSection.uninstalling
+3210,백업·진단·오류,설정 → 정보(제거),"Yes, uninstall",제거,확정,한 가지,,settings.uninstallSection.yesUninstall
+3211,백업·진단·오류,설정 → 정보(제거),Uninstall Chat GUI only,대화 GUI만 제거,확정,한 가지,,settings.uninstallSection.options.gui.title
+3212,백업·진단·오류,설정 → 정보(제거),Uninstall everything,모두 제거,확정,한 가지,,settings.uninstallSection.options.full.title
+3213,백업·진단·오류,설정 → 백업 및 이전,Back up this agent,이 에이전트 백업,확정,한 가지,,settings.backup.backupCommand 외 1개
+3214,백업·진단·오류,설정 → 백업 및 이전,Transfer to Hermes Cloud,Hermes Cloud로 이전,확정,한 가지,,settings.backup.transferCommand 외 1개
+3215,백업·진단·오류,설정 → 백업 및 이전,Back up,백업,확정,한 가지,,settings.backup.backup
+3216,백업·진단·오류,설정 → 백업 및 이전,Backing up…,백업 중…,확정,한 가지,,settings.backup.backupRunning
+3217,백업·진단·오류,설정 → 백업 및 이전,Kept on the agent at {0},에이전트의 {0}에 보관됨,확정,한 가지,,settings.backup.backupKept
+3218,백업·진단·오류,설정 → 백업 및 이전,Sign in to Hermes Cloud,Hermes Cloud에 로그인,확정,한 가지,,settings.backup.signInTitle
+3219,백업·진단·오류,설정 → 백업 및 이전,Choose a team,팀 선택,확정,한 가지,,settings.backup.pickOrg
+3220,백업·진단·오류,설정 → 백업 및 이전,Choose the cloud agent to replace,복사할 곳을 선택하세요,확정,한 가지,다음 Hermes 버전의 영어: Choose the cloud machine / 두 버전에 모두 맞게 적었습니다. / 0.4.9에서 다음 버전에 맞춰 고쳤습니다. 이전: 교체할 클라우드 에이전트 선택,settings.backup.chooseAgent
+3221,백업·진단·오류,설정 → 백업 및 이전,Setting up…,설정 중…,확정,한 가지,,settings.backup.provisioning
+3222,백업·진단·오류,설정 → 백업 및 이전,New cloud agent,새 클라우드 컴퓨터,확정,한 가지,다음 Hermes 버전의 영어: New cloud machine / 두 버전에 모두 맞게 적었습니다. / 0.4.9에서 다음 버전에 맞춰 고쳤습니다. 이전: 새 클라우드 에이전트,settings.backup.newAgentTitle
+3698,백업·진단·오류,설정 → 백업 및 이전,Agents to copy,복사할 에이전트,확정,한 가지,아직 나오지 않은 버전의 문구입니다. / 0.4.9에서 새로 넣었습니다.,settings.backup.agentsTitle
+3699,백업·진단·오류,설정 → 백업 및 이전,Copy {0} agents to {1},에이전트 {0}개를 {1}에 복사,확정,한 가지,아직 나오지 않은 버전의 문구입니다. / 0.4.9에서 새로 넣었습니다.,settings.backup.copyAgents
+3223,백업·진단·오류,설정 → 백업 및 이전,Replaced on the cloud agent,클라우드 에이전트에서 교체되는 항목,확정,한 가지,,settings.backup.replacesTitle
+3224,백업·진단·오류,설정 → 백업 및 이전,Persona,페르소나,확정,한 가지,,settings.backup.replaces
+3225,백업·진단·오류,설정 → 백업 및 이전,Conversations,대화,확정,한 가지,,settings.backup.replaces
+3226,백업·진단·오류,설정 → 백업 및 이전,The cloud agent keeps,클라우드 에이전트에 유지되는 항목,확정,한 가지,,settings.backup.keepsTitle
+3227,백업·진단·오류,설정 → 백업 및 이전,Its Nous Portal sign-in,Nous Portal 로그인,확정,한 가지,,settings.backup.keeps
+3228,백업·진단·오류,설정 → 백업 및 이전,Its model and provider,모델 및 제공업체,확정,한 가지,,settings.backup.keeps
+3229,백업·진단·오류,설정 → 백업 및 이전,Hermes Cloud tools,Hermes Cloud 도구,확정,한 가지,,settings.backup.keeps
+3230,백업·진단·오류,설정 → 백업 및 이전,Its scheduler settings,스케줄러 설정,확정,한 가지,,settings.backup.keeps
+3231,백업·진단·오류,설정 → 백업 및 이전,Replace {0},{0} 교체,확정,한 가지,,settings.backup.replace
+3232,백업·진단·오류,설정 → 백업 및 이전,Backing up this agent,에이전트 파일 준비 중,확정,한 가지,다음 Hermes 버전의 영어: Packing your agents / 두 버전에 모두 맞게 적었습니다. / 0.4.9에서 다음 버전에 맞춰 고쳤습니다. 이전: 이 에이전트 백업 중,settings.backup.stepBackup
+3233,백업·진단·오류,설정 → 백업 및 이전,Uploading,업로드 중,확정,한 가지,,settings.backup.stepUpload
+3234,백업·진단·오류,설정 → 백업 및 이전,Restoring on {0},{0}에 적용 중,확정,한 가지,다음 Hermes 버전의 영어: Adding them on {0} / 두 버전에 모두 맞게 적었습니다. / 0.4.9에서 다음 버전에 맞춰 고쳤습니다. 이전: {0}에 복원 중,settings.backup.stepRestore
+3235,백업·진단·오류,설정 → 백업 및 이전,Transferred,에이전트를 복사했습니다,확정,한 가지,다음 Hermes 버전의 영어: Copied / 두 버전에 모두 맞게 적었습니다. / 0.4.9에서 다음 버전에 맞춰 고쳤습니다. 이전: 에이전트 이전 완료,settings.backup.doneTitle
+3236,백업·진단·오류,설정 → 백업 및 이전,Undone,실행 취소했습니다,확정,한 가지,0.4.9에서 2번 기준에 맞춰 고쳤습니다. 이전: 실행 취소됨,settings.backup.undoneTitle
+3237,백업·진단·오류,설정 → 백업 및 이전,Start again,처음부터 다시,확정,한 가지,,settings.backup.startAgain
+3238,백업·진단·오류,명령 센터(유지 관리),Run doctor,진단 실행,확정,한 가지,,commandCenter.maintenance.doctor
+3239,백업·진단·오류,명령 센터(유지 관리),Security audit,보안 감사,확정,한 가지,,commandCenter.maintenance.securityAudit
+3240,백업·진단·오류,명령 센터(유지 관리),Create backup,백업 만들기,확정,한 가지,,commandCenter.maintenance.backup
+3241,백업·진단·오류,명령 센터(유지 관리),Debug share,디버그 정보 공유,확정,한 가지,,commandCenter.maintenance.debugShare
+3242,백업·진단·오류,명령 센터(유지 관리),Send to Nous,Nous에 보내기,확정,한 가지,,commandCenter.maintenance.debugShareSend
+3243,백업·진단·오류,명령 센터(유지 관리),Sending to Nous...,Nous에 보내는 중…,확정,한 가지,0.4.12에서 B7·B8 (말줄임표·따옴표) 기준으로 고쳤습니다. 이전: Nous에 보내는 중...,commandCenter.maintenance.debugShareRunning
+3244,백업·진단·오류,명령 센터(유지 관리),Staff link,직원용 링크,확정,한 가지,,commandCenter.maintenance.debugShareViewLink
+3245,백업·진단·오류,명령 센터(유지 관리),Reference ID,참조 ID,확정,한 가지,,commandCenter.maintenance.debugShareReference
+3246,백업·진단·오류,명령 센터(유지 관리),Debug share failed,디버그 정보 공유 실패,확정,한 가지,,commandCenter.maintenance.debugShareFailed
+3247,백업·진단·오류,명령 센터(유지 관리),Link copied,링크를 복사했습니다,확정,한 가지,0.4.9에서 2번 기준에 맞춰 고쳤습니다. 이전: 링크 복사됨,commandCenter.maintenance.linkCopied
+3248,백업·진단·오류,명령 센터(유지 관리),Reference ID copied,참조 ID를 복사했습니다,확정,한 가지,0.4.9에서 2번 기준에 맞춰 고쳤습니다. 이전: 참조 ID 복사됨,commandCenter.maintenance.idCopied
+3249,백업·진단·오류,명령 센터(유지 관리),Skill curator,스킬 큐레이터,확정,한 가지,,commandCenter.maintenance.curator
+3250,백업·진단·오류,명령 센터(유지 관리),Last run {0},마지막 실행 {0},확정,한 가지,,commandCenter.maintenance.curatorLastRun
+3251,백업·진단·오류,명령 센터(유지 관리),Never ran,실행 기록 없음,확정,한 가지,,commandCenter.maintenance.curatorNeverRan
+3252,백업·진단·오류,명령 센터(유지 관리),Memory data,메모리 데이터,확정,한 가지,,commandCenter.maintenance.memoryData
+3253,백업·진단·오류,명령 센터(유지 관리),Agent memory (MEMORY.md),에이전트 메모리(MEMORY.md),확정,한 가지,,commandCenter.maintenance.memoryFile
+3254,백업·진단·오류,명령 센터(유지 관리),User profile (USER.md),사용자 프로필(USER.md),확정,한 가지,,commandCenter.maintenance.userFile
+3255,백업·진단·오류,명령 센터(유지 관리),empty,비어 있음,확정,문맥에 따라,다른 번역: ‘비어 있는’(1179번). 문장 안에 들어가는 말과 상태 표시의 차이입니다.,commandCenter.maintenance.empty
+3256,백업·진단·오류,명령 센터(유지 관리),Reset memory,메모리 초기화,확정,한 가지,,commandCenter.maintenance.resetMemory
+3257,백업·진단·오류,명령 센터(유지 관리),Reset user profile,사용자 프로필 초기화,확정,한 가지,,commandCenter.maintenance.resetUser
+3258,백업·진단·오류,명령 센터(유지 관리),Reset both,모두 초기화,확정,한 가지,,commandCenter.maintenance.resetAll
+3259,백업·진단·오류,명령 센터(유지 관리),Deleted {0}.,{0} 파일을 삭제했습니다.,확정,한 가지,0.4.9에서 2번 기준에 맞춰 고쳤습니다. 이전: {0} 삭제됨.,commandCenter.maintenance.resetDone
+3260,백업·진단·오류,명령 센터(유지 관리),Memory reset failed,메모리 초기화 실패,확정,한 가지,,commandCenter.maintenance.resetFailed
+3261,백업·진단·오류,명령 센터(유지 관리),{0} failed to start,{0} 작업을 시작하지 못했습니다,확정,한 가지,0.4.9에서 1번 기준에 맞춰 고쳤습니다. 이전: {0} 시작 실패,commandCenter.maintenance.actionFailed
+3262,백업·진단·오류,명령 센터(유지 관리),Running...,실행 중…,확정,한 가지,0.4.12에서 B7·B8 (말줄임표·따옴표) 기준으로 고쳤습니다. 이전: 실행 중...,commandCenter.maintenance.running
+3263,백업·진단·오류,사용 통계 공유,Move to notifications,알림으로 이동,확정,한 가지,,redesign.usageStats.card.later
+3264,백업·진단·오류,사용 통계 공유,Help improve Hermes,Hermes 개선에 참여하기,확정,문맥에 따라,다른 번역: ‘Hermes 개선에 참여해 주세요’(‘문장’ 탭 2548번). 창 제목과 안내 문장의 차이입니다.,redesign.usageStats.dialog.title
+3265,백업·진단·오류,사용 통계 공유,See what’s shared,공유되는 내용 보기,확정,한 가지,,redesign.usageStats.dialog.seeShared
+3266,백업·진단·오류,사용 통계 공유,Share stats,통계 공유,확정,한 가지,,redesign.usageStats.dialog.share
+3267,알림·팁·단축키,팁·둘러보기,Your chats,내 대화,확정,한 가지,,appTour.sessions.title
+3268,알림·팁·단축키,팁·둘러보기,Start fresh,새로 시작,확정,한 가지,,appTour.newSession.title 외 1개
+3269,알림·팁·단축키,팁·둘러보기,Model picker,모델 선택기,확정,한 가지,,appTour.model.title
+3270,알림·팁·단축키,팁·둘러보기,The working pane,작업 패널,확정,한 가지,,appTour.rightPane.title 외 1개
+3271,알림·팁·단축키,"알림, 설정 → 알림 등",Notifications,알림,확정,한 가지,,notifications.region 외 3개
+3272,알림·팁·단축키,알림,Show,보기,확정,문맥에 따라,"다른 번역: ‘표시’(898번). 숨기기와 짝인 버튼은 ‘표시’, 알림을 여는 버튼은 ‘보기’입니다(14번 기준).",notifications.show
+3273,알림·팁·단축키,알림,{0} more notifications,· 이전 알림 {0}개,확정,한 가지,,notifications.more
+3274,알림·팁·단축키,알림,Dismiss notification,알림 닫기,확정,한 가지,,notifications.dismiss
+3275,알림·팁·단축키,알림,Copy detail,세부 정보 복사,확정,한 가지,,notifications.copyDetail
+3276,알림·팁·단축키,알림,Context compression finished,컨텍스트 압축을 완료했습니다,확정,한 가지,0.4.9에서 2번 기준에 맞춰 고쳤습니다. 이전: 컨텍스트 압축 완료,notifications.compressDeferredDone
+3277,알림·팁·단축키,알림,Hermes app out of date,Hermes 앱 업데이트 필요,확정,한 가지,,notifications.desktopOutOfDateTitle
+3278,알림·팁·단축키,알림,Update app,앱 업데이트,확정,한 가지,,notifications.updateDesktopApp
+3279,알림·팁·단축키,알림,Unsupported install method,지원하지 않는 설치 방식,확정,한 가지,,notifications.installMethodUnsupportedTitle
+3280,알림·팁·단축키,"알림, 새 기능 안내",Update ready,업데이트 준비 완료,확정,한 가지,,notifications.updateReadyTitle 외 1개
+3281,알림·팁·단축키,알림,Open Keys,키 설정 열기,확정,한 가지,,notifications.actions.openKeys
+3282,알림·팁·단축키,알림,Open Machines,컴퓨터 설정 열기,확정,한 가지,,notifications.actions.openGateways
+3283,알림·팁·단축키,알림,Open Maintenance,유지 관리 열기,확정,한 가지,,notifications.actions.openMaintenance
+3284,알림·팁·단축키,알림,Approval needed — {0},승인 필요 — {0},확정,한 가지,,notifications.native.approvalTitleNamed
+3285,알림·팁·단축키,알림,Folder access needed,폴더 접근 권한 필요,확정,한 가지,,notifications.native.accessTitle
+3286,알림·팁·단축키,알림,Read only: {0},읽기 전용: {0},확정,한 가지,,notifications.native.accessReadBody
+3287,알림·팁·단축키,알림,Read and write: {0},읽기 및 쓰기: {0},확정,한 가지,,notifications.native.accessReadWriteBody
+3288,알림·팁·단축키,알림,Website access needed,웹사이트 접근 권한 필요,확정,한 가지,,notifications.native.networkTitle
+3289,알림·팁·단축키,알림,Input needed — {0},입력 필요 — {0},확정,한 가지,,notifications.native.inputTitleNamed
+3290,알림·팁·단축키,알림,Agent finished,에이전트 작업 완료,확정,한 가지,,notifications.native.turnDoneTitle
+3291,알림·팁·단축키,"알림, 설정 → 알림",Turn failed,응답 처리 실패,확정,한 가지,,notifications.native.turnErrorTitle 외 1개
+3292,알림·팁·단축키,"알림, 설정 → 알림",Background task finished,백그라운드 작업 완료,확정,한 가지,,notifications.native.backgroundDoneTitle 외 1개
+3293,알림·팁·단축키,알림,Background task failed,백그라운드 작업 실패,확정,한 가지,,notifications.native.backgroundFailedTitle
+3294,알림·팁·단축키,알림,Credits,크레딧,확정,한 가지,,notifications.native.creditsTitle
+3295,알림·팁·단축키,알림 막대,Show notice {0} of {1},알림 {0}/{1} 보기,확정,한 가지,,butterbar.goTo
+3296,알림·팁·단축키,알림 막대,Terms of Service,서비스 약관,확정,한 가지,,butterbar.legal.terms
+3297,알림·팁·단축키,알림 막대,Privacy Policy,개인정보처리방침,확정,한 가지,,butterbar.legal.privacy
+3298,알림·팁·단축키,키보드 단축키,Keyboard shortcuts,키보드 단축키,확정,한 가지,,keybinds.title
+3299,알림·팁·단축키,키보드 단축키,Search shortcuts…,단축키 검색…,확정,한 가지,,keybinds.search
+3300,알림·팁·단축키,키보드 단축키,Rebind,단축키 변경,확정,한 가지,,keybinds.rebind
+3301,알림·팁·단축키,키보드 단축키,Reset to default,기본값으로 초기화,확정,한 가지,,keybinds.reset
+3302,알림·팁·단축키,키보드 단축키,Reset all,모두 초기화,확정,한 가지,,keybinds.resetAll
+3303,알림·팁·단축키,키보드 단축키,set,설정,확정,문맥에 따라,다른 번역: ‘설정됨’(1674번). 버튼과 상태 표시의 차이입니다.,keybinds.set
+3304,알림·팁·단축키,키보드 단축키,Composer,입력창,확정,한 가지,,keybinds.categories.composer
+3305,알림·팁·단축키,키보드 단축키,Navigation,탐색,확정,한 가지,,keybinds.categories.navigation
+3306,알림·팁·단축키,키보드 단축키,Open keyboard shortcuts,키보드 단축키 열기,확정,한 가지,,keybinds.actions.keybinds.openPanel
+3307,알림·팁·단축키,키보드 단축키,Open command palette,명령 팔레트 열기,확정,한 가지,,keybinds.actions.nav.commandPalette
+3308,알림·팁·단축키,키보드 단축키,Open command center,명령 센터 열기,확정,한 가지,,keybinds.actions.nav.commandCenter
+3309,알림·팁·단축키,"키보드 단축키, 상태 표시줄",Open agents,에이전트 열기,확정,한 가지,,keybinds.actions.nav.profiles 외 2개
+3310,알림·팁·단축키,키보드 단축키,Open skills,스킬 열기,확정,한 가지,,keybinds.actions.nav.capabilities
+3311,알림·팁·단축키,키보드 단축키,Open messaging,메시징 열기,확정,한 가지,,keybinds.actions.nav.messaging
+3312,알림·팁·단축키,키보드 단축키,Open library,라이브러리 열기,확정,한 가지,클래식 화면의 영어: Open artifacts,keybinds.actions.nav.artifacts
+3313,알림·팁·단축키,키보드 단축키,Go back,뒤로,확정,한 가지,,keybinds.actions.nav.back
+3314,알림·팁·단축키,키보드 단축키,Next chat,다음 대화,확정,한 가지,,keybinds.actions.session.next
+3315,알림·팁·단축키,키보드 단축키,Previous chat,이전 대화,확정,한 가지,,keybinds.actions.session.prev
+3316,알림·팁·단축키,키보드 단축키,Switch to recent chat 1,최근 대화 1로 전환,확정,한 가지,,keybinds.actions.session.slot.1
+3317,알림·팁·단축키,키보드 단축키,Switch to recent chat 2,최근 대화 2로 전환,확정,한 가지,,keybinds.actions.session.slot.2
+3318,알림·팁·단축키,키보드 단축키,Switch to recent chat 3,최근 대화 3으로 전환,확정,한 가지,,keybinds.actions.session.slot.3
+3319,알림·팁·단축키,키보드 단축키,Switch to recent chat 4,최근 대화 4로 전환,확정,한 가지,,keybinds.actions.session.slot.4
+3320,알림·팁·단축키,키보드 단축키,Switch to recent chat 5,최근 대화 5로 전환,확정,한 가지,,keybinds.actions.session.slot.5
+3321,알림·팁·단축키,키보드 단축키,Switch to recent chat 6,최근 대화 6으로 전환,확정,한 가지,,keybinds.actions.session.slot.6
+3322,알림·팁·단축키,키보드 단축키,Switch to recent chat 7,최근 대화 7로 전환,확정,한 가지,,keybinds.actions.session.slot.7
+3323,알림·팁·단축키,키보드 단축키,Switch to recent chat 8,최근 대화 8로 전환,확정,한 가지,,keybinds.actions.session.slot.8
+3324,알림·팁·단축키,키보드 단축키,Switch to recent chat 9,최근 대화 9로 전환,확정,한 가지,,keybinds.actions.session.slot.9
+3325,알림·팁·단축키,키보드 단축키,Pin / unpin current chat,현재 대화 고정/해제,확정,한 가지,,keybinds.actions.session.togglePin
+3326,알림·팁·단축키,키보드 단축키,Archive current chat,현재 대화 보관,확정,한 가지,,keybinds.actions.session.archive
+3327,알림·팁·단축키,키보드 단축키,Undo archive,대화 보관 실행 취소,확정,한 가지,,keybinds.actions.session.undoArchive
+3328,알림·팁·단축키,키보드 단축키,Open folder as project,폴더를 프로젝트로 열기,확정,한 가지,,keybinds.actions.workspace.openFolder
+3329,알림·팁·단축키,키보드 단축키,Focus composer,메시지 입력창으로 이동,확정,한 가지,,keybinds.actions.composer.focus
+3330,알림·팁·단축키,키보드 단축키,Start / stop voice conversation,음성 대화 시작/중지,확정,한 가지,,keybinds.actions.composer.voice
+3331,알림·팁·단축키,키보드 단축키,Start / stop dictation,받아쓰기 시작/중지,확정,한 가지,,keybinds.actions.composer.dictate
+3332,알림·팁·단축키,키보드 단축키,Reasoning level up,추론 수준 높이기,확정,한 가지,,keybinds.actions.composer.reasoningUp
+3333,알림·팁·단축키,키보드 단축키,Reasoning level down,추론 수준 낮추기,확정,한 가지,,keybinds.actions.composer.reasoningDown
+3334,알림·팁·단축키,키보드 단축키,Toggle chats sidebar,대화 사이드바 표시/숨기기,확정,한 가지,,keybinds.actions.view.toggleSidebar
+3335,알림·팁·단축키,키보드 단축키,Cycle chat grouping,대화 그룹 방식 전환,확정,한 가지,,keybinds.actions.view.cycleSidebarGrouping
+3336,알림·팁·단축키,키보드 단축키,Toggle file browser,오른쪽 사이드바 표시/숨기기,확정,한 가지,다음 Hermes 버전의 영어: Toggle right sidebar / 두 버전에 모두 맞게 적었습니다. / 0.4.9에서 다음 버전에 맞춰 고쳤습니다. 이전: 파일 탐색기 표시/숨기기,keybinds.actions.view.toggleRightSidebar
+3337,알림·팁·단축키,키보드 단축키,Toggle review pane,검토 패널 표시/숨기기,확정,한 가지,,keybinds.actions.view.toggleReview
+3338,알림·팁·단축키,키보드 단축키,Toggle status bar,상태 표시줄 표시/숨기기,확정,한 가지,,keybinds.actions.view.toggleStatusbar
+3339,알림·팁·단축키,키보드 단축키,Toggle tabs,탭 표시/숨기기,확정,한 가지,,keybinds.actions.view.toggleTabStrip
+3340,알림·팁·단축키,키보드 단축키,Toggle agent rail,에이전트 바 표시/숨기기,확정,한 가지,,keybinds.actions.view.toggleProfileRail
+3341,알림·팁·단축키,키보드 단축키,Toggle Simple mode,간단 모드 켜기/끄기,확정,한 가지,,keybinds.actions.view.toggleSimpleMode
+3342,알림·팁·단축키,키보드 단축키,Show file browser,파일 탐색기 보기,확정,한 가지,,keybinds.actions.view.showFiles
+3343,알림·팁·단축키,키보드 단축키,Toggle HUD mode,HUD 모드 전환,확정,한 가지,,keybinds.actions.view.toggleHud
+3344,알림·팁·단축키,키보드 단축키,Toggle terminal,터미널 표시/숨기기,확정,한 가지,,keybinds.actions.view.showTerminal
+3345,알림·팁·단축키,키보드 단축키,Next terminal,다음 터미널,확정,한 가지,,keybinds.actions.view.nextTerminal
+3346,알림·팁·단축키,키보드 단축키,Previous terminal,이전 터미널,확정,한 가지,,keybinds.actions.view.prevTerminal
+3347,알림·팁·단축키,키보드 단축키,Close terminal,터미널 닫기,확정,한 가지,,keybinds.actions.view.closeTerminal
+3348,알림·팁·단축키,키보드 단축키,Copy terminal selection,터미널 선택 영역 복사,확정,한 가지,,keybinds.actions.view.terminalCopy
+3349,알림·팁·단축키,키보드 단축키,Paste into terminal,터미널에 붙여넣기,확정,한 가지,,keybinds.actions.view.terminalPaste
+3350,알림·팁·단축키,키보드 단축키,Reopen closed tab,닫은 탭 다시 열기,확정,한 가지,,keybinds.actions.view.reopenTab
+3351,알림·팁·단축키,키보드 단축키,Find in page,페이지에서 찾기,확정,한 가지,,keybinds.actions.view.findInPage
+3352,알림·팁·단축키,키보드 단축키,Find next match,다음 일치 항목 찾기,확정,한 가지,,keybinds.actions.view.findNext
+3353,알림·팁·단축키,키보드 단축키,Find previous match,이전 일치 항목 찾기,확정,한 가지,,keybinds.actions.view.findPrevious
+3354,알림·팁·단축키,키보드 단축키,Switch to tab 1,1번 탭으로 전환,확정,한 가지,,keybinds.actions.view.tabSlot.1
+3355,알림·팁·단축키,키보드 단축키,Switch to tab 2,2번 탭으로 전환,확정,한 가지,,keybinds.actions.view.tabSlot.2
+3356,알림·팁·단축키,키보드 단축키,Switch to tab 3,3번 탭으로 전환,확정,한 가지,,keybinds.actions.view.tabSlot.3
+3357,알림·팁·단축키,키보드 단축키,Switch to tab 4,4번 탭으로 전환,확정,한 가지,,keybinds.actions.view.tabSlot.4
+3358,알림·팁·단축키,키보드 단축키,Switch to tab 5,5번 탭으로 전환,확정,한 가지,,keybinds.actions.view.tabSlot.5
+3359,알림·팁·단축키,키보드 단축키,Switch to tab 6,6번 탭으로 전환,확정,한 가지,,keybinds.actions.view.tabSlot.6
+3360,알림·팁·단축키,키보드 단축키,Switch to tab 7,7번 탭으로 전환,확정,한 가지,,keybinds.actions.view.tabSlot.7
+3361,알림·팁·단축키,키보드 단축키,Switch to tab 8,8번 탭으로 전환,확정,한 가지,,keybinds.actions.view.tabSlot.8
+3362,알림·팁·단축키,키보드 단축키,Switch to tab 9,9번 탭으로 전환,확정,한 가지,,keybinds.actions.view.tabSlot.9
+3363,알림·팁·단축키,키보드 단축키,Toggle light / dark,라이트/다크 모드 전환,확정,한 가지,,keybinds.actions.appearance.toggleMode
+3364,알림·팁·단축키,키보드 단축키,Switch to default agent,기본 에이전트로 전환,확정,한 가지,,keybinds.actions.profile.default
+3365,알림·팁·단축키,키보드 단축키,Switch to agent 1,에이전트 1로 전환,확정,한 가지,,keybinds.actions.profile.switch.1
+3366,알림·팁·단축키,키보드 단축키,Switch to agent 2,에이전트 2로 전환,확정,한 가지,,keybinds.actions.profile.switch.2
+3367,알림·팁·단축키,키보드 단축키,Switch to agent 3,에이전트 3으로 전환,확정,한 가지,,keybinds.actions.profile.switch.3
+3368,알림·팁·단축키,키보드 단축키,Switch to agent 4,에이전트 4로 전환,확정,한 가지,,keybinds.actions.profile.switch.4
+3369,알림·팁·단축키,키보드 단축키,Switch to agent 5,에이전트 5로 전환,확정,한 가지,,keybinds.actions.profile.switch.5
+3370,알림·팁·단축키,키보드 단축키,Switch to agent 6,에이전트 6으로 전환,확정,한 가지,,keybinds.actions.profile.switch.6
+3371,알림·팁·단축키,키보드 단축키,Switch to agent 7,에이전트 7로 전환,확정,한 가지,,keybinds.actions.profile.switch.7
+3372,알림·팁·단축키,키보드 단축키,Switch to agent 8,에이전트 8로 전환,확정,한 가지,,keybinds.actions.profile.switch.8
+3373,알림·팁·단축키,키보드 단축키,Switch to agent 9,에이전트 9로 전환,확정,한 가지,,keybinds.actions.profile.switch.9
+3374,알림·팁·단축키,키보드 단축키,Switch to agent 10,에이전트 10으로 전환,확정,한 가지,,keybinds.actions.profile.switch.10
+3375,알림·팁·단축키,키보드 단축키,Switch to agent 11,에이전트 11로 전환,확정,한 가지,,keybinds.actions.profile.switch.11
+3376,알림·팁·단축키,키보드 단축키,Switch to agent 12,에이전트 12로 전환,확정,한 가지,,keybinds.actions.profile.switch.12
+3377,알림·팁·단축키,키보드 단축키,Switch to agent 13,에이전트 13으로 전환,확정,한 가지,,keybinds.actions.profile.switch.13
+3378,알림·팁·단축키,키보드 단축키,Switch to agent 14,에이전트 14로 전환,확정,한 가지,,keybinds.actions.profile.switch.14
+3379,알림·팁·단축키,키보드 단축키,Switch to agent 15,에이전트 15로 전환,확정,한 가지,,keybinds.actions.profile.switch.15
+3380,알림·팁·단축키,키보드 단축키,Switch to agent 16,에이전트 16으로 전환,확정,한 가지,,keybinds.actions.profile.switch.16
+3381,알림·팁·단축키,키보드 단축키,Switch to agent 17,에이전트 17로 전환,확정,한 가지,,keybinds.actions.profile.switch.17
+3382,알림·팁·단축키,키보드 단축키,Switch to agent 18,에이전트 18로 전환,확정,한 가지,,keybinds.actions.profile.switch.18
+3383,알림·팁·단축키,키보드 단축키,Next agent,다음 에이전트,확정,한 가지,,keybinds.actions.profile.next
+3384,알림·팁·단축키,키보드 단축키,Previous agent,이전 에이전트,확정,한 가지,,keybinds.actions.profile.prev
+3385,알림·팁·단축키,키보드 단축키,Toggle all-agents view,전체 에이전트 보기 전환,확정,한 가지,,keybinds.actions.profile.toggleAll
+3386,알림·팁·단축키,키보드 단축키,New agent (Agents page),새 에이전트(에이전트 페이지),확정,한 가지,,keybinds.actions.agents.new
+3387,알림·팁·단축키,키보드 단축키,Send message,메시지 보내기,확정,한 가지,,keybinds.actions.composer.send
+3388,알림·팁·단축키,키보드 단축키,Insert newline,줄 바꿈 삽입,확정,한 가지,,keybinds.actions.composer.newline
+3389,알림·팁·단축키,키보드 단축키,"Reference files, folders, URLs","파일, 폴더, URL 참조",확정,한 가지,,keybinds.actions.composer.mention
+3390,알림·팁·단축키,키보드 단축키,Slash command palette,슬래시 명령 팔레트,확정,한 가지,,keybinds.actions.composer.slash
+3391,알림·팁·단축키,키보드 단축키,Quick help,빠른 도움말,확정,한 가지,,keybinds.actions.composer.help
+3392,알림·팁·단축키,키보드 단축키,Cycle popover / history,제안 목록 / 기록 탐색,확정,한 가지,0.4.9에서 적어 주신 대로 고쳤습니다. 이전: 제안 목록/기록 탐색,keybinds.actions.composer.history
+3393,알림·팁·단축키,설정 → 알림,Enable notifications,알림 켜기,확정,한 가지,,settings.notifications.enableAll
+3394,알림·팁·단축키,설정 → 알림,Input needed,입력 필요,확정,문맥에 따라,다른 번역: ‘입력이 필요합니다’(‘문장’ 탭 2590번). 설정 항목 이름과 알림 제목의 차이입니다.,settings.notifications.kinds.input.label
+3395,알림·팁·단축키,설정 → 알림,Response ready,응답 준비됨,확정,한 가지,,settings.notifications.kinds.turnDone.label
+3396,알림·팁·단축키,설정 → 알림,Routine results,루틴 결과,확정,한 가지,,settings.notifications.kinds.inbox.label
+3397,알림·팁·단축키,설정 → 알림,Credit alerts,크레딧 알림,확정,한 가지,,settings.notifications.kinds.credits.label
+3398,알림·팁·단축키,설정 → 알림,Plugin notifications,플러그인 알림,확정,한 가지,,settings.notifications.kinds.plugin.label
+3399,알림·팁·단축키,"설정 → 알림, 설정 화면 안내",Browser notifications,브라우저 알림,확정,한 가지,,settings.notifications.browserPermission.title 외 1개
+3400,알림·팁·단축키,설정 → 알림,Send test notification,테스트 알림 보내기,확정,한 가지,,settings.notifications.test
+3401,알림·팁·단축키,설정 → 알림,Mute interface sounds,인터페이스 소리 끄기,확정,한 가지,,settings.notifications.muteSoundsTitle
+3402,알림·팁·단축키,설정 → 알림,Completion Sound,완료 소리,확정,한 가지,,settings.notifications.completionSoundTitle
+3403,알림·팁·단축키,설정 → 알림,Preview,미리 듣기,확정,문맥에 따라,"다른 번역: ‘미리보기’(2898번, 2911번, 3028번). 화면 미리보기와 소리 미리 듣기의 차이입니다.",settings.notifications.completionSoundPreview
+3404,알림·팁·단축키,설정 → 알림,Completion sound volume,완료 소리 크기,확정,한 가지,,settings.notifications.completionSoundVolumeTitle
+3405,알림·팁·단축키,설정 → 화면 캡처,Screenshot shortcut,스크린샷 단축키,확정,한 가지,,settings.screenshot.enabledTitle
+3406,알림·팁·단축키,설정 → 화면 캡처,Screenshot shortcut status,스크린샷 단축키 상태,확정,한 가지,,settings.screenshot.statusTitle
+3407,알림·팁·단축키,설정 → 화면 캡처,Checking screenshot shortcut…,스크린샷 단축키 확인 중…,확정,한 가지,,settings.screenshot.checking
+3408,알림·팁·단축키,설정 → 화면 캡처,Open System Settings,시스템 설정 열기,확정,한 가지,,settings.screenshot.openSettings
+3409,알림·팁·단축키,설정 → 화면 캡처,Screenshot shortcut error,스크린샷 단축키 오류,확정,한 가지,,settings.screenshot.errorTitle
+3410,알림·팁·단축키,빠른 입력,Quick Entry,빠른 입력,확정,한 가지,,settings.quickEntry.enabledTitle
+3411,알림·팁·단축키,빠른 입력,Quick Entry shortcut,빠른 입력 단축키,확정,한 가지,,settings.quickEntry.shortcutTitle
+3412,알림·팁·단축키,빠른 입력,Ask Hermes…,Hermes에게 요청하기…,확정,한 가지,,settings.quickEntry.ask
+3413,알림·팁·단축키,빠른 입력,Send to,보낼 곳,확정,한 가지,,settings.quickEntry.sendTo
+3414,알림·팁·단축키,빠른 입력,Target chat,보낼 대화,확정,한 가지,,settings.quickEntry.targetSession
+3415,알림·팁·단축키,빠른 입력,Current chat,현재 대화,확정,한 가지,,settings.quickEntry.currentChat
+3416,알림·팁·단축키,빠른 입력,Window…,창 첨부…,확정,한 가지,,settings.quickEntry.attachWindow
+3417,알림·팁·단축키,빠른 입력,Find a window by name,이름으로 창 찾기,확정,한 가지,,settings.quickEntry.windowSearch
+3418,알림·팁·단축키,빠른 입력,Remove window,창 제거,확정,한 가지,,settings.quickEntry.windowRemove
+3419,알림·팁·단축키,팁·둘러보기,Everything your agent made,에이전트가 만든 모든 것,확정,한 가지,,tips.items.artifacts.title
+3420,알림·팁·단축키,팁·둘러보기,Work that runs itself,알아서 실행되는 작업,확정,한 가지,,tips.items.cron.title
+3421,알림·팁·단축키,팁·둘러보기,One box for everything,한곳에서 모두 찾기,확정,한 가지,,tips.items.command-palette.title
+3422,알림·팁·단축키,팁·둘러보기,Attach and command,첨부와 명령,확정,한 가지,,tips.items.composer-mentions.title
+3423,알림·팁·단축키,새 기능 안내,Sessions,세션,확정,한 가지,,redesign.discovery.classicNames.sessions
+3424,알림·팁·단축키,새 기능 안내,Profiles,프로필,확정,한 가지,,redesign.discovery.classicNames.profiles
+3425,알림·팁·단축키,새 기능 안내,Artifacts,아티팩트,확정,한 가지,,redesign.discovery.classicNames.artifacts
+3426,알림·팁·단축키,새 기능 안내,Cron jobs,크론 작업,확정,한 가지,,redesign.discovery.classicNames.cron
+3427,알림·팁·단축키,새 기능 안내,Gateways,게이트웨이,확정,한 가지,,redesign.discovery.classicNames.gateways
+3428,알림·팁·단축키,새 기능 안내,Notifications & updates,알림 및 업데이트,확정,한 가지,,redesign.discovery.tray.heading
+3429,알림·팁·단축키,새 기능 안내,Something new,새 소식 있음,확정,한 가지,,redesign.discovery.tray.unseen
+3430,알림·팁·단축키,새 기능 안내,New,신규,확정,한 가지,,redesign.discovery.tray.newBadge
+3431,알림·팁·단축키,새 기능 안내,Mark all read,모두 읽음으로 표시,확정,한 가지,,redesign.discovery.tray.markAllRead
+3432,알림·팁·단축키,새 기능 안내,Open introduction,소개 열기,확정,한 가지,,redesign.discovery.tray.openIntroduction
+3433,알림·팁·단축키,새 기능 안내,{0} · finished {1},{0} · {1} 완료,확정,한 가지,,redesign.discovery.routineResult.description
+3434,알림·팁·단축키,새 기능 안내,Refresh now,지금 새로고침,확정,한 가지,,redesign.discovery.newVersion.refresh
+3435,알림·팁·단축키,새 기능 안내,Later,나중에,확정,한 가지,,redesign.discovery.newVersion.later
+3436,알림·팁·단축키,새 기능 안내,What was renamed,이름이 바뀐 항목,확정,한 가지,,redesign.discovery.renameSplash.listLabel
+3437,알림·팁·단축키,새 기능 안내,"{0}, now {1}",{0}의 새 이름: {1},확정,한 가지,,redesign.discovery.renameSplash.renamed
+3438,알림·팁·단축키,새 기능 안내,Everything your agents make,에이전트가 만든 모든 것,확정,한 가지,,redesign.discovery.renameSplash.lines.library
+3439,알림·팁·단축키,새 기능 안내,Where your agents run,에이전트가 실행되는 곳,확정,한 가지,,redesign.discovery.renameSplash.lines.machines
+3440,알림·팁·단축키,새 기능 안내,{0}+,{0}+,확정,한 가지,,redesign.discovery.renameSplash.atLeast
+3441,알림·팁·단축키,새 기능 안내,Formerly {0},이전 이름: {0},확정,한 가지,,redesign.discovery.formerlyLine
+3705,알림·팁·단축키,알림 트레이,Get the app,앱 받기,확정,한 가지,0.4.12에서 새로 넣었습니다(Hermes 1.0.8).,redesign.discovery.mobileApp.action
+3706,알림·팁·단축키,알림 트레이,Transfer your agents to Hermes Cloud,에이전트를 Hermes Cloud로 이전,확정,한 가지,"0.4.12에서 새로 넣었습니다(Hermes 1.0.8, settings.backup.transferTitle과 통일).",redesign.discovery.mobileApp.cloudAction
+3442,설정 항목 설명,"설정 항목, 디자인 시스템(개발자용)",Light,라이트,확정,한 가지,,settings.modeOptions.light.label 외 1개
+3443,설정 항목 설명,설정 항목,Bright desktop surfaces,밝은 화면,확정,한 가지,,settings.modeOptions.light.description
+3444,설정 항목 설명,"설정 항목, 디자인 시스템(개발자용)",Dark,다크,확정,한 가지,,settings.modeOptions.dark.label 외 1개
+3445,설정 항목 설명,설정 항목,Low-glare workspace,눈부심이 적은 작업 공간,확정,한 가지,,settings.modeOptions.dark.description
+3446,설정 항목 설명,설정 항목,Follow OS appearance,운영체제 화면 설정 따르기,확정,한 가지,,settings.modeOptions.system.description
+3447,설정 항목 설명,설정 항목,Fallback Models,대체 모델,확정,한 가지,,settings.fieldLabels.fallbackProviders
+3448,설정 항목 설명,설정 항목,Enabled Toolsets,켜진 도구 모음,확정,한 가지,0.4.9에서 적어 주신 대로 고쳤습니다. 이전: 활성화된 도구 모음,settings.fieldLabels.toolsets
+3449,설정 항목 설명,설정 항목,Timezone,시간대,확정,한 가지,,settings.fieldLabels.timezone
+3450,설정 항목 설명,설정 항목,Reasoning Blocks,추론 블록,확정,한 가지,,settings.fieldLabels.display.showReasoning
+3451,설정 항목 설명,설정 항목,Automatic Repository Discovery,저장소 자동 탐색,확정,한 가지,,settings.fieldLabels.desktop.repoScanEnabled
+3452,설정 항목 설명,설정 항목,Repository Discovery Roots,저장소 탐색 시작 폴더,확정,한 가지,,settings.fieldLabels.desktop.repoScanRoots
+3453,설정 항목 설명,설정 항목,Excluded Repository Paths,저장소 탐색 제외 경로,확정,한 가지,,settings.fieldLabels.desktop.repoScanExcludePaths
+3454,설정 항목 설명,설정 항목,Max Agent Steps,에이전트 최대 단계 수,확정,한 가지,,settings.fieldLabels.agent.maxTurns
+3455,설정 항목 설명,설정 항목,Image Attachments,이미지 첨부,확정,한 가지,,settings.fieldLabels.agent.imageInputMode
+3456,설정 항목 설명,설정 항목,API Retries,API 재시도,확정,한 가지,,settings.fieldLabels.agent.apiMaxRetries
+3457,설정 항목 설명,설정 항목,Service Tier,서비스 등급,확정,한 가지,,settings.fieldLabels.agent.serviceTier
+3458,설정 항목 설명,설정 항목,Tool-Use Enforcement,도구 사용 강제,확정,한 가지,,settings.fieldLabels.agent.toolUseEnforcement
+3459,설정 항목 설명,설정 항목,Working Directory,작업 디렉터리,확정,한 가지,,settings.fieldLabels.terminal.cwd
+3460,설정 항목 설명,설정 항목,Execution Backend,실행 백엔드,확정,한 가지,,settings.fieldLabels.terminal.backend
+3461,설정 항목 설명,설정 항목,Command Timeout,명령 시간 제한,확정,한 가지,,settings.fieldLabels.terminal.timeout
+3462,설정 항목 설명,설정 항목,Persistent Shell,셸 상태 유지,확정,한 가지,,settings.fieldLabels.terminal.persistentShell
+3463,설정 항목 설명,설정 항목,Environment Passthrough,환경 변수 전달,확정,한 가지,,settings.fieldLabels.terminal.envPassthrough
+3464,설정 항목 설명,설정 항목,Docker Image,Docker 이미지,확정,한 가지,,settings.fieldLabels.terminal.dockerImage
+3465,설정 항목 설명,설정 항목,Singularity Image,Singularity 이미지,확정,한 가지,,settings.fieldLabels.terminal.singularityImage
+3466,설정 항목 설명,설정 항목,Modal Image,Modal 이미지,확정,한 가지,,settings.fieldLabels.terminal.modalImage
+3467,설정 항목 설명,설정 항목,Daytona Image,Daytona 이미지,확정,한 가지,,settings.fieldLabels.terminal.daytonaImage
+3468,설정 항목 설명,설정 항목,File Read Limit,파일 읽기 한도,확정,한 가지,,settings.fieldLabels.fileReadMaxChars
+3469,설정 항목 설명,설정 항목,Terminal Output Limit,터미널 출력 한도,확정,한 가지,,settings.fieldLabels.toolOutput.maxBytes
+3470,설정 항목 설명,설정 항목,File Page Limit,파일 페이지 한도,확정,한 가지,,settings.fieldLabels.toolOutput.maxLines
+3471,설정 항목 설명,설정 항목,Line Length Limit,줄 길이 한도,확정,한 가지,,settings.fieldLabels.toolOutput.maxLineLength
+3472,설정 항목 설명,설정 항목,Code Execution Mode,코드 실행 모드,확정,한 가지,,settings.fieldLabels.codeExecution.mode
+3473,설정 항목 설명,설정 항목,Approval Mode,승인 모드,확정,한 가지,,settings.fieldLabels.approvals.mode
+3474,설정 항목 설명,설정 항목,Approval Timeout,승인 시간 제한,확정,한 가지,,settings.fieldLabels.approvals.timeout
+3475,설정 항목 설명,설정 항목,Command Allowlist,명령 허용 목록,확정,한 가지,,settings.fieldLabels.commandAllowlist
+3476,설정 항목 설명,설정 항목,Redact Secrets,비밀 정보 가리기,확정,한 가지,,settings.fieldLabels.security.redactSecrets
+3477,설정 항목 설명,설정 항목,Allow Private URLs,사설 URL 허용,확정,한 가지,,settings.fieldLabels.security.allowPrivateUrls
+3478,설정 항목 설명,설정 항목,Browser Private URLs,브라우저에서 사설 URL 허용,확정,한 가지,,settings.fieldLabels.browser.allowPrivateUrls
+3479,설정 항목 설명,설정 항목,File Checkpoints,파일 체크포인트,확정,한 가지,,settings.fieldLabels.checkpoints.enabled
+3480,설정 항목 설명,설정 항목,Checkpoint Limit,체크포인트 한도,확정,한 가지,,settings.fieldLabels.checkpoints.maxSnapshots
+3481,설정 항목 설명,설정 항목,Persistent Memory,영구 메모리,확정,한 가지,,settings.fieldLabels.memory.memoryEnabled
+3482,설정 항목 설명,설정 항목,User Profile,사용자 프로필,확정,한 가지,,settings.fieldLabels.memory.userProfileEnabled
+3483,설정 항목 설명,설정 항목,Memory Budget,메모리 용량,확정,한 가지,,settings.fieldLabels.memory.memoryCharLimit
+3484,설정 항목 설명,설정 항목,Profile Budget,프로필 용량,확정,한 가지,,settings.fieldLabels.memory.userCharLimit
+3485,설정 항목 설명,설정 항목,Memory Provider,메모리 제공업체,확정,한 가지,,settings.fieldLabels.memory.provider
+3486,설정 항목 설명,설정 항목,Context Engine,컨텍스트 엔진,확정,한 가지,,settings.fieldLabels.context.engine
+3487,설정 항목 설명,설정 항목,Auto-Compression,자동 압축,확정,한 가지,,settings.fieldLabels.compression.enabled
+3488,설정 항목 설명,설정 항목,Compression Threshold,압축 기준,확정,한 가지,,settings.fieldLabels.compression.threshold
+3489,설정 항목 설명,설정 항목,Compression Target,압축 목표,확정,한 가지,,settings.fieldLabels.compression.targetRatio
+3490,설정 항목 설명,설정 항목,Protected Recent Messages,보호할 최근 메시지 수,확정,한 가지,,settings.fieldLabels.compression.protectLastN
+3491,설정 항목 설명,설정 항목,Compression model timeout (s),압축 모델 시간 제한(초),확정,한 가지,,settings.fieldLabels.auxiliary.compression.timeout
+3492,설정 항목 설명,설정 항목,Subagent Turn Limit,하위 에이전트 턴 한도,확정,한 가지,,settings.fieldLabels.delegation.maxIterations
+3493,설정 항목 설명,설정 항목,Parallel Subagents,동시 하위 에이전트 수,확정,한 가지,,settings.fieldLabels.delegation.maxConcurrentChildren
+3494,설정 항목 설명,설정 항목,Subagent Timeout,하위 에이전트 시간 제한,확정,한 가지,,settings.fieldLabels.delegation.childTimeoutSeconds
+3495,설정 항목 설명,설정 항목,Subagent Reasoning Effort,하위 에이전트 추론 수준,확정,한 가지,,settings.fieldLabels.delegation.reasoningEffort
+3496,설정 항목 설명,설정 항목,Minimize to tray,트레이로 최소화,확정,한 가지,,settings.config.minimizeToTrayTitle
+3497,설정 항목 설명,설정 항목,(none),(없음),확정,한 가지,,settings.config.noneParen
+3498,설정 항목 설명,설정 항목,Built-in only,내장 메모리만,확정,한 가지,,settings.config.builtinOnly
+3499,설정 항목 설명,설정 항목,comma-separated values,쉼표로 구분한 값,확정,한 가지,,settings.config.commaSeparated
+3500,설정 항목 설명,설정 항목,Search…,검색…,확정,한 가지,,settings.config.searchPlaceholder
+3501,설정 항목 설명,설정 항목,System default,시스템 기본값,확정,한 가지,,settings.config.systemDefault
+3502,설정 항목 설명,설정 항목,Loading Hermes configuration...,Hermes 설정 불러오는 중…,확정,한 가지,0.4.12에서 B7·B8 (말줄임표·따옴표) 기준으로 고쳤습니다. 이전: Hermes 설정 불러오는 중...,settings.config.loading
+3503,설정 항목 설명,설정 항목,Nothing to configure,설정할 항목 없음,확정,한 가지,,settings.config.emptyTitle
+3504,설정 항목 설명,설정 항목,Autosave failed,자동 저장 실패,확정,한 가지,,settings.config.autosaveFailed
+3505,설정 항목 설명,설정 항목,Invalid config JSON,올바르지 않은 설정 JSON,확정,한 가지,,settings.config.invalidJson
+3506,설정 항목 설명,설정 항목,Keep computer awake,컴퓨터 절전 방지,확정,한 가지,,settings.config.keepAwakeTitle
+3507,설정 항목 설명,설정 항목,While working,작업 중일 때,확정,한 가지,,settings.config.keepAwakeWhileWorking
+3508,설정 항목 설명,설정 항목,Disable F12 DevTools,F12 개발자 도구 끄기,확정,한 가지,0.4.9에서 적어 주신 대로 고쳤습니다. 이전: F12 개발자 도구 비활성화,settings.config.disableF12Title
+3509,설정 항목 설명,설정 항목,Voice recording shortcut,음성 녹음 단축키,확정,한 가지,,settings.config.voiceShortcutHintTitle
+3510,설정 항목 설명,설정 항목,Show options,옵션 표시,확정,한 가지,,settings.config.showOptions
+3511,설정 화면 안내,설정 메뉴,Typography,글꼴,확정,한 가지,,settings.subpages.appearanceTypography
+3512,설정 화면 안내,설정 메뉴,Window & layout,창 및 레이아웃,확정,한 가지,,settings.subpages.appearanceWindowLayout
+3513,설정 화면 안내,설정 메뉴,Chat display,대화 표시,확정,한 가지,,settings.subpages.appearanceChatDisplay
+3514,설정 화면 안내,"설정 메뉴, 설정 → 화면",Pet,펫,확정,한 가지,,settings.subpages.appearancePet 외 1개
+3515,설정 화면 안내,설정 메뉴,Main model,메인 모델,확정,한 가지,,settings.subpages.modelMain
+3516,설정 화면 안내,"설정 메뉴, 설정 화면 안내",Fallback models,대체 모델,확정,한 가지,,settings.subpages.modelFallbacks 외 1개
+3517,설정 화면 안내,설정 메뉴,Attachments,첨부 파일,확정,한 가지,,settings.subpages.chatAttachments
+3518,설정 화면 안내,설정 메뉴,Projects & discovery,프로젝트 및 탐색,확정,한 가지,,settings.subpages.workspaceProjects
+3519,설정 화면 안내,설정 메뉴,Shell environment,셸 환경,확정,한 가지,,settings.subpages.workspaceShell
+3520,설정 화면 안내,설정 메뉴,Files & execution,파일 및 실행,확정,한 가지,,settings.subpages.workspaceFiles
+3521,설정 화면 안내,설정 메뉴,Privacy & network,개인정보 보호 및 네트워크,확정,한 가지,클래식 화면의 설정 메뉴에서는 칸이 좁아 뒤가 잘립니다(0.4.7 때도 같았습니다).,settings.subpages.safetyPrivacy
+3522,설정 화면 안내,설정 메뉴,Checkpoints,체크포인트,확정,한 가지,,settings.subpages.safetyCheckpoints
+3523,설정 화면 안내,설정 메뉴,Browser profile,브라우저 프로필,확정,한 가지,,settings.subpages.browserProfile
+3524,설정 화면 안내,설정 메뉴,Local & private URLs,로컬 및 사설 URL,확정,한 가지,,settings.subpages.browserNetwork
+3525,설정 화면 안내,설정 메뉴,Context & compression,컨텍스트 및 압축,확정,한 가지,,settings.subpages.memoryContext
+3526,설정 화면 안내,설정 메뉴,Voice conversation,음성 대화,확정,한 가지,,settings.subpages.voiceConversation
+3527,설정 화면 안내,설정 메뉴,Text to speech,음성 합성,확정,한 가지,,settings.subpages.voiceSpeech
+3528,설정 화면 안내,설정 메뉴,Agent limits,에이전트 한도,확정,한 가지,,settings.subpages.advancedRuntime
+3529,설정 화면 안내,설정 메뉴,Tool access,도구 접근,확정,한 가지,,settings.subpages.advancedTools
+3530,설정 화면 안내,설정 메뉴,Terminal backend,실행 백엔드,확정,한 가지,0.4.12에서 용어 정비 (A5·G5·T1~T6·T11) 기준으로 고쳤습니다. 이전: 터미널 백엔드,settings.subpages.advancedTerminal
+3531,설정 화면 안내,설정 메뉴,Output limits,출력 한도,확정,한 가지,,settings.subpages.advancedOutput
+3532,설정 화면 안내,설정 메뉴,Subagents,하위 에이전트,확정,한 가지,,settings.subpages.advancedDelegation
+3533,설정 화면 안내,설정 메뉴,Desktop & startup,데스크톱 및 시작,확정,한 가지,,settings.subpages.advancedDesktop
+3534,설정 화면 안내,설정 메뉴,Primary machine,기본 컴퓨터,확정,한 가지,,settings.subpages.gatewayConnection
+3535,설정 화면 안내,"설정 메뉴, 설정 화면 안내",Saved connections,저장된 연결,확정,한 가지,,settings.subpages.gatewayDevices 외 1개
+3536,설정 화면 안내,설정 메뉴,Remote updates,원격 업데이트,확정,한 가지,,settings.subpages.gatewayManagedUpdates
+3537,설정 화면 안내,"설정 메뉴, 설정 화면 안내",Key bindings,단축키,확정,한 가지,,settings.subpages.keyboardShortcuts 외 1개
+3538,설정 화면 안내,설정 메뉴,HUD gesture,HUD 제스처,확정,한 가지,,settings.subpages.hudGesture
+3539,설정 화면 안내,설정 메뉴,Screen capture,화면 캡처,확정,한 가지,,settings.subpages.screenCapture
+3540,설정 화면 안내,설정 메뉴,Desktop alerts,데스크톱 알림,확정,한 가지,,settings.subpages.notificationAlerts
+3541,설정 화면 안내,설정 메뉴,Sounds,소리,확정,한 가지,,settings.subpages.notificationSounds
+3542,설정 화면 안내,설정 메뉴,Archive & retention,보관 및 보존 기간,확정,한 가지,,settings.subpages.archivedSessions
+3543,설정 화면 안내,설정 메뉴,Default project folder,기본 프로젝트 폴더,확정,한 가지,,settings.subpages.defaultDirectory
+3544,설정 화면 안내,"설정 메뉴, 설정 화면 안내",Saved credentials,저장된 인증 정보,확정,한 가지,,settings.subpages.vaultCredentials 외 1개
+3545,설정 화면 안내,"설정 → 비밀번호 및 로그인, 설정 메뉴 등",Password managers,비밀번호 관리자,확정,한 가지,,settings.subpages.vaultSources 외 2개
+3546,설정 화면 안내,설정,Close settings,설정 닫기,확정,한 가지,,settings.closeSettings
+3547,설정 화면 안내,설정,Export config,설정 내보내기,확정,한 가지,,settings.exportConfig
+3548,설정 화면 안내,설정,Import config,설정 가져오기,확정,한 가지,,settings.importConfig
+3549,설정 화면 안내,설정,Reset failed,초기화 실패,확정,한 가지,,settings.resetFailed
+3550,설정 화면 안내,설정 메뉴,Providers,제공업체,확정,한 가지,,settings.nav.providers
+3551,설정 화면 안내,설정 메뉴,API keys,API 키,확정,한 가지,,settings.nav.providerApiKeys
+3552,설정 화면 안내,설정 메뉴,Tools & Keys,도구 및 키,확정,한 가지,,settings.nav.apiKeys
+3553,설정 화면 안내,설정 메뉴,Keyboard Shortcuts,키보드 단축키,확정,한 가지,,settings.nav.keybinds
+3554,설정 화면 안내,설정 메뉴,Archived Chats,보관된 대화,확정,한 가지,,settings.nav.archivedChats
+3555,설정 화면 안내,설정 메뉴,Backup & Transfer,백업 및 이전,확정,한 가지,,settings.nav.backup
+3556,설정 화면 안내,설정 메뉴,Backup,백업,확정,한 가지,,settings.nav.backupOnly
+3557,설정 화면 안내,설정 메뉴,About,정보,확정,문맥에 따라,다른 번역: ‘소개’(1623번). 소개 글과 앱 정보의 차이입니다.,settings.nav.about
+3558,설정 화면 안내,설정 메뉴,Safety,안전,확정,한 가지,,settings.sections.safety
+3559,설정 화면 안내,설정 메뉴,Memory & Context,메모리 및 컨텍스트,확정,한 가지,,settings.sections.memory
+3560,설정 화면 안내,설정 메뉴,About Hermes Desktop,Hermes Desktop 정보,확정,한 가지,,settings.searchPlaceholder.about
+3561,설정 화면 안내,설정 메뉴,Search settings...,설정 검색…,확정,한 가지,0.4.12에서 B7·B8 (말줄임표·따옴표) 기준으로 고쳤습니다. 이전: 설정 검색...,settings.searchPlaceholder.config
+3562,설정 화면 안내,설정 메뉴,Machine connection...,컴퓨터 연결…,확정,한 가지,0.4.12에서 B7·B8 (말줄임표·따옴표) 기준으로 고쳤습니다. 이전: 컴퓨터 연결...,settings.searchPlaceholder.gateway
+3563,설정 화면 안내,설정 메뉴,Search API keys...,API 키 검색…,확정,한 가지,0.4.12에서 B7·B8 (말줄임표·따옴표) 기준으로 고쳤습니다. 이전: API 키 검색...,settings.searchPlaceholder.keys
+3564,설정 화면 안내,설정 메뉴,Search MCP servers...,MCP 서버 검색…,확정,한 가지,0.4.12에서 B7·B8 (말줄임표·따옴표) 기준으로 고쳤습니다. 이전: MCP 서버 검색...,settings.searchPlaceholder.mcp
+3565,설정 화면 안내,설정 메뉴,Search archived chats...,보관된 대화 검색…,확정,한 가지,0.4.12에서 B7·B8 (말줄임표·따옴표) 기준으로 고쳤습니다. 이전: 보관된 대화 검색...,settings.searchPlaceholder.sessions
+3566,설정 화면 안내,설정 메뉴,Search all settings…,모든 설정 검색…,확정,한 가지,,settings.search.placeholder
+3567,설정 화면 안내,설정 메뉴,Search settings…,설정 검색…,확정,한 가지,,settings.search.menuPlaceholder
+3568,설정 화면 안내,설정 메뉴,Search settings,설정 검색,확정,한 가지,,settings.search.menuLabel
+3569,설정 화면 안내,설정 메뉴,Search appearance…,화면 설정 검색…,확정,한 가지,,settings.search.appearancePlaceholder
+3570,설정 화면 안내,설정 메뉴,Search advanced…,고급 설정 검색…,확정,한 가지,,settings.search.advancedPlaceholder
+3571,설정 화면 안내,설정 메뉴,Search all settings,모든 설정 검색,확정,한 가지,,settings.search.searchAll
+3572,설정 화면 안내,설정 → 대화,Loading archived chats…,보관된 대화 불러오는 중…,확정,한 가지,,settings.sessions.loading
+3573,설정 화면 안내,"명령 센터·명령 팔레트, 설정 → 대화 등",Archived chats,보관된 대화,확정,한 가지,,settings.sessions.archivedTitle 외 2개
+3574,설정 화면 안내,설정 → 대화,Nothing archived,보관된 대화 없음,확정,한 가지,,settings.sessions.emptyArchivedTitle
+3575,설정 화면 안내,설정 → 대화,Delete permanently,영구 삭제,확정,한 가지,,settings.sessions.deletePermanently
+3576,설정 화면 안내,설정 → 대화,Auto-archive stale chats,오래된 대화 자동 보관,확정,한 가지,,settings.sessions.autoArchiveTitle
+3577,설정 화면 안내,"설정 → 대화, 설정 화면 안내",Archive after,보관 기준,확정,한 가지,,settings.sessions.autoArchiveDaysLabel 외 1개
+3578,설정 화면 안내,설정 → 대화,days of inactivity,일간 미사용,확정,한 가지,,settings.sessions.autoArchiveDaysUnit
+3579,설정 화면 안내,설정 → 대화,Default project directory,기본 프로젝트 폴더,확정,한 가지,0.4.12에서 B2 (디렉터리→폴더) 기준으로 고쳤습니다. 이전: 기본 프로젝트 디렉터리,settings.sessions.defaultDirTitle
+3580,설정 화면 안내,설정 → 대화,Defaults to {0}.,기본값: {0}.,확정,한 가지,,settings.sessions.defaultsTo
+3581,설정 화면 안내,"설정 → 대화, 여러 화면 공통",Choose,선택,확정,한 가지,,settings.sessions.choose 외 1개
+3582,설정 화면 안내,설정 메뉴,Account & Plan,계정 및 요금제,확정,한 가지,,redesign.settingsNavigation.accountPlan
+3583,설정 화면 안내,"모델 선택기, 설정 → 로컬 모델 등",Models,모델,확정,한 가지,,redesign.settingsNavigation.models 외 4개
+3584,설정 화면 안내,설정 메뉴,Chats & History,대화 및 기록,확정,한 가지,,redesign.settingsNavigation.sessions
+3585,설정 화면 안내,설정 메뉴,About & Updates,정보 및 업데이트,확정,한 가지,,redesign.settingsNavigation.about
+3586,설정 화면 안내,설정 첫 화면,Go to agent settings,에이전트 설정으로 이동,확정,한 가지,,redesign.settingsHome.agentSettingsLink 외 1개
+3587,설정 화면 안내,설정 첫 화면,Got it,확인,확정,한 가지,,redesign.settingsHome.banner.dismiss
+3588,설정 화면 안내,설정 첫 화면,Your account and data,계정 및 데이터,확정,한 가지,,redesign.settingsHome.sections.account.title
+3589,설정 화면 안내,설정 첫 화면,Look and feel,모양 및 동작,확정,한 가지,,redesign.settingsHome.sections.look.title
+3590,설정 화면 안내,설정 첫 화면,Your computers,내 컴퓨터,확정,한 가지,,redesign.settingsHome.sections.computers.title
+3591,설정 화면 안내,설정 첫 화면,Help and advanced,도움말 및 고급,확정,한 가지,,redesign.settingsHome.sections.help.title
+3592,설정 화면 안내,설정 첫 화면,Models & fallbacks,모델 및 대체 모델,확정,한 가지,,redesign.settingsHome.modelsRowLabel
+3593,설정 화면 안내,설정 첫 화면,"Your Nous account, plan and billing","Nous 계정, 요금제, 결제",확정,한 가지,,redesign.settingsHome.rows.billing
+3594,설정 화면 안내,설정 첫 화면,"How much AI you have used, by model and by agent",모델별·에이전트별 AI 사용량,확정,한 가지,,redesign.settingsHome.rows.usage
+3595,설정 화면 안내,설정 화면 안내,New chats,새 대화,확정,한 가지,,redesign.settingsPages.newSessions
+3596,설정 화면 안내,설정 화면 안내,Saved to this browser,이 브라우저에 저장됨,확정,한 가지,,redesign.settingsPages.savedHere.browser
+3597,설정 화면 안내,설정 화면 안내,Saved on this computer,이 컴퓨터에 저장됨,확정,한 가지,,redesign.settingsPages.savedHere.device
+3598,설정 화면 안내,설정 화면 안내,Never,안 함,확정,문맥에 따라,"다른 번역: ‘표시 안 함’(2665번), ‘없음’(3171번). 무엇을 하지 않는지에 따라 다릅니다.",redesign.settingsPages.archiveChats.off
+3599,설정 화면 안내,설정 화면 안내,After {0} days,{0}일 후,확정,한 가지,,redesign.settingsPages.archiveChats.afterDays
+3600,설정 화면 안내,설정 화면 안내,View archive,보관함 표시,확정,한 가지,0.4.9에서 14번 기준에 맞춰 고쳤습니다. 이전: 보관함 보기,redesign.settingsPages.archiveChats.view
+3601,설정 화면 안내,설정 화면 안내,Hide archive,보관함 숨기기,확정,한 가지,,redesign.settingsPages.archiveChats.hide
+3602,설정 화면 안내,설정 화면 안내,"Remote updates, startup and diagnostics","원격 업데이트, 시작, 진단",확정,한 가지,,redesign.settingsPages.gateway.advancedDesc
+3603,설정 화면 안내,설정 화면 안내,What’s new,새로운 기능,확정,한 가지,,redesign.settingsPages.about.whatsNew
+3604,설정 화면 안내,설정 화면 안내,All shortcuts,모든 단축키,확정,한 가지,,redesign.settingsPages.keybinds.all
+3605,설정 화면 안내,설정 화면 안내,Reset shortcuts to defaults,단축키를 기본값으로 초기화,확정,한 가지,,redesign.settingsPages.keybinds.reset
+3606,설정 화면 안내,설정 화면 안내,Less common alerts,자주 발생하지 않는 알림,확정,한 가지,0.4.12에서 표현·어투 다듬기 기준으로 고쳤습니다. 이전: 자주 쓰지 않는 알림,redesign.settingsPages.notifications.advancedDesc
+3607,설정 화면 안내,설정 화면 안내,Completion sound,완료 소리,확정,한 가지,,redesign.settingsPages.notifications.completionSound
+3608,설정 화면 안내,설정 화면 안내,Plan & credits,요금제 및 크레딧,확정,한 가지,,redesign.settingsPages.account.planCredits
+3609,설정 화면 안내,설정 화면 안내,Add key,키 추가,확정,한 가지,,redesign.settingsPages.providers.addKey
+3610,설정 화면 안내,설정 화면 안내,Add channel,채널 추가,확정,한 가지,,redesign.settingsPages.messaging.addChannel
+3611,설정 화면 안내,설정 화면 안내,Configuration,구성,확정,한 가지,,redesign.settingsPages.configuration.title
+3612,설정 화면 안내,설정 화면 안내,Import,가져오기,확정,한 가지,,redesign.settingsPages.configuration.import
+3613,설정 화면 안내,설정 화면 안내,Reset…,초기화…,확정,한 가지,,redesign.settingsPages.configuration.reset
+3614,펫,설정 → 화면,Size,크기,확정,한 가지,,settings.appearance.pet.scaleTitle
+3615,펫,설정 → 화면,Roam,돌아다니기,확정,한 가지,,settings.appearance.pet.roamTitle
+3616,펫,설정 → 화면,Choose a pet,펫 선택,확정,한 가지,,settings.appearance.pet.chooseTitle
+3617,펫,"설정 → 화면, 펫",Search pets…,펫 검색…,확정,한 가지,,settings.appearance.pet.searchPlaceholder 외 1개
+3618,펫,설정 → 화면,installed,설치됨,확정,한 가지,,settings.appearance.pet.installedTag
+3619,펫,"설정 → 화면, 펫",Generated,생성됨,확정,한 가지,,settings.appearance.pet.generatedTag 외 1개
+3620,펫,설정 → 화면,{0} pets.,펫 {0}마리.,확정,한 가지,,settings.appearance.pet.count
+3621,펫,설정 → 화면,Uninstall {0},{0} 제거,확정,한 가지,,settings.appearance.pet.uninstall
+3622,펫,설정 → 화면,Rename pet,펫 이름 변경,확정,한 가지,,settings.appearance.pet.renameTitle
+3623,펫,"설정 → 화면, 펫",Name your pet,펫 이름 입력,확정,한 가지,,settings.appearance.pet.renamePlaceholder 외 1개
+3624,펫,설정 → 화면,Export {0},{0} 내보내기,확정,한 가지,,settings.appearance.pet.exportPet
+3625,펫,펫,Pets,펫,확정,한 가지,,commandCenter.pets.title
+3626,펫,펫,Loading petdex gallery…,petdex 갤러리 불러오는 중…,확정,한 가지,,commandCenter.pets.loading
+3627,펫,펫,Generate a pet,펫 생성,확정,한 가지,,commandCenter.generatePet.title
+3628,펫,펫,Generate,생성,확정,한 가지,,commandCenter.generatePet.generate
+3629,펫,펫,Hatch,부화,확정,한 가지,,commandCenter.generatePet.hatch
+3630,펫,펫,Spawning…,생성 중…,확정,한 가지,,commandCenter.generatePet.spawning
+3631,펫,펫,Hatching your pet…,펫 부화 중…,확정,한 가지,,commandCenter.generatePet.hatching
+3632,펫,펫,Bringing it to life…,생명을 불어넣는 중…,확정,한 가지,,commandCenter.generatePet.hatchingSub
+3633,펫,펫,Sketching frame {1} of {2}…,프레임 스케치 중 {1}/{2}…,확정,한 가지,,commandCenter.generatePet.hatchRow
+3634,펫,펫,Piecing it together…,조립하는 중…,확정,한 가지,,commandCenter.generatePet.hatchComposing
+3635,펫,펫,Remix,리믹스,확정,한 가지,,commandCenter.generatePet.remix
+3636,펫,펫,Adopt,입양,확정,한 가지,,commandCenter.generatePet.adopt
+3637,펫,펫,Start over,처음부터 다시,확정,한 가지,,commandCenter.generatePet.startOver
+3638,공통,여러 화면 공통,Apply,적용,확정,한 가지,,common.apply
+3639,공통,여러 화면 공통,Copy failed,복사 실패,확정,문맥에 따라,다른 번역: ‘복사하지 못했습니다’(‘문장’ 탭 1658번). 짧은 알림과 문장의 차이입니다.,common.copyFailed
+3640,공통,여러 화면 공통,Format JSON,JSON 서식 정리,확정,한 가지,,common.formatJson
+3641,공통,여러 화면 공통,Try “{0}”,“{0}” 검색해 보기,확정,한 가지,,common.tryHint
+3642,공통,언어 설정,Language,언어,확정,한 가지,,language.label
+3643,공통,언어 설정,Saving language…,언어 저장 중…,확정,한 가지,,language.saving
+3644,공통,언어 설정,Language update failed,언어 변경 실패,확정,한 가지,,language.saveError
+3645,공통,언어 설정,Switch language,언어 변경,확정,한 가지,,language.switchTo
+3646,공통,언어 설정,Search languages…,언어 검색…,확정,한 가지,,language.searchPlaceholder
+3647,공통,여러 화면 공통,Bottom of log,로그 맨 아래,확정,한 가지,,ui.logs.bottom
+3648,공통,여러 화면 공통,Search logs…,로그 검색…,확정,한 가지,,ui.logs.search
+3649,공통,여러 화면 공통,Top of log,로그 맨 위,확정,한 가지,,ui.logs.top
+3650,공통,여러 화면 공통,pagination,페이지 탐색,확정,한 가지,,ui.pagination.label
+3651,공통,여러 화면 공통,Prev,이전,확정,한 가지,,ui.pagination.previous
+3652,공통,여러 화면 공통,Go to previous page,이전 페이지로 이동,확정,한 가지,,ui.pagination.previousAria
+3653,공통,여러 화면 공통,Next,다음,확정,문맥에 따라,다른 번역: ‘다음 차례로 보내기’(716번). 대기 메시지 버튼과 쪽 넘김·일정의 차이입니다.,ui.pagination.next
+3654,공통,여러 화면 공통,Go to next page,다음 페이지로 이동,확정,한 가지,,ui.pagination.nextAria
+3655,공통,여러 화면 공통,Sidebar,사이드바,확정,한 가지,,ui.sidebar.title
+3656,공통,디자인 시스템(개발자용),Design system,디자인 시스템,확정,한 가지,,redesign.designSystem.title
+3657,공통,디자인 시스템(개발자용),Contents,목차,확정,한 가지,,redesign.designSystem.contents
+3658,공통,디자인 시스템(개발자용),Mode,모드,확정,한 가지,,redesign.designSystem.mode
+3659,공통,디자인 시스템(개발자용),{0} tokens,토큰 {0}개,확정,문맥에 따라,다른 번역: ‘{0} 토큰’(1232번). AI 토큰과 디자인 토큰의 차이입니다.,redesign.designSystem.tokenCount
+3660,공통,디자인 시스템(개발자용),Primitives,기본 요소,확정,한 가지,,redesign.designSystem.families.raw
+3661,공통,디자인 시스템(개발자용),Colour,색상,확정,한 가지,,redesign.designSystem.families.color
+3662,공통,디자인 시스템(개발자용),Type,타이포그래피,확정,문맥에 따라,다른 번역: ‘유형’(1911번). 유형과 글꼴(타이포그래피)의 차이입니다.,redesign.designSystem.families.type
+3663,공통,디자인 시스템(개발자용),Space and layout,간격 및 레이아웃,확정,한 가지,,redesign.designSystem.families.space
+3664,공통,디자인 시스템(개발자용),Shape,모양,확정,한 가지,,redesign.designSystem.families.shape
+3665,공통,디자인 시스템(개발자용),Motion,모션,확정,한 가지,,redesign.designSystem.families.motion
+3666,공통,디자인 시스템(개발자용),Layers,레이어,확정,한 가지,,redesign.designSystem.families.layers
+3667,공통,디자인 시스템(개발자용),Bridge,브리지,확정,한 가지,,redesign.designSystem.families.bridge
+3668,공통,디자인 시스템(개발자용),Chat sidebar,대화 사이드바,확정,한 가지,,redesign.designSystem.families.sidebar
+3669,공통,디자인 시스템(개발자용),Utilities,유틸리티,확정,한 가지,,redesign.designSystem.families.tailwind
+3670,공통,디자인 시스템(개발자용),Copy {0},{0} 복사,확정,한 가지,,redesign.designSystem.copyName
+3671,공통,디자인 시스템(개발자용),Components,컴포넌트,확정,한 가지,,redesign.designSystem.components
+3672,공통,디자인 시스템(개발자용),Inputs,입력,확정,한 가지,,redesign.designSystem.groups.inputs
+3673,공통,디자인 시스템(개발자용),Overlays,오버레이,확정,한 가지,,redesign.designSystem.groups.overlays
+3674,공통,디자인 시스템(개발자용),Feedback,피드백,확정,한 가지,,redesign.designSystem.groups.feedback
+3675,공통,디자인 시스템(개발자용),Icons,아이콘,확정,한 가지,,redesign.designSystem.groups.icons
+3676,공통,디자인 시스템(개발자용),Not shown,표시하지 않음,확정,한 가지,,redesign.designSystem.notShown
+3677,공통,디자인 시스템(개발자용),Content system,콘텐츠 시스템,확정,한 가지,,redesign.designSystem.contentSystem
+3678,공통,디자인 시스템(개발자용),Still to unify,아직 통일되지 않은 부분,확정,한 가지,,redesign.designSystem.stillToUnify

@@ -1,0 +1,330 @@
+탭,번호,분류,영어 원문,바뀌기 전,바뀐 뒤,이유,문구 이름,문구 수
+문장,2892,입력창·명령,Could not check the previous run. This chat is still paused.,(새 문구),이전 실행 상태를 확인하지 못했습니다. 이 대화는 여전히 일시 중지된 상태입니다.,새 문구 (Hermes 1.0.8),composer.workerCheckFailed,1
+문장,2893,입력창·명령,No progress saved yet.,(새 문구),저장된 진행 상황이 아직 없습니다.,새 문구 (Hermes 1.0.8),composer.workerNoProgress,1
+문장,2894,입력창·명령,Chat paused. The previous run may still be working.,(새 문구),대화가 일시 중지되었습니다. 이전 실행이 아직 진행 중일 수 있습니다.,새 문구 (Hermes 1.0.8),composer.workerPaused,1
+문장,2895,입력창·명령,Could not read saved progress.,(새 문구),저장된 진행 상황을 읽지 못했습니다.,새 문구 (Hermes 1.0.8),composer.workerReadFailed,1
+문장,2896,입력창·명령,Still paused. The previous run may still be working.,(새 문구),여전히 일시 중지된 상태입니다. 이전 실행이 아직 진행 중일 수 있습니다.,새 문구 (Hermes 1.0.8),composer.workerStillPaused,1
+문장,2897,알림·팁·단축키,Hermes Mobile app is here!,(새 문구),Hermes Mobile 앱이 출시되었습니다!,새 문구 (Hermes 1.0.8),redesign.discovery.mobileApp.title,1
+문장,2898,알림·팁·단축키,"Chat with your agents from your phone, on iOS and Android.",(새 문구),iOS와 Android 휴대폰에서 에이전트와 대화하세요.,새 문구 (Hermes 1.0.8),redesign.discovery.mobileApp.description,1
+문장,2899,알림·팁·단축키,"Chat with your agents from your phone. Your plan includes Hermes Cloud: copy your agents there and they’re always on, ready in the app.",(새 문구),휴대폰에서 에이전트와 대화하세요. 이용 중인 요금제에 Hermes Cloud가 포함되어 있습니다. 에이전트를 복사해 두면 항상 켜진 상태로 앱에서 바로 사용할 수 있습니다.,새 문구 (Hermes 1.0.8),redesign.discovery.mobileApp.cloudDescription,1
+짧은 문구,3700,입력창·명령,Check again,(새 문구),다시 확인,새 문구 (Hermes 1.0.8),composer.workerCheckAgain,1
+짧은 문구,3701,입력창·명령,Checking the previous run,(새 문구),이전 실행 상태 확인 중,새 문구 (Hermes 1.0.8),composer.workerChecking,1
+짧은 문구,3702,입력창·명령,Inspect progress,(새 문구),진행 상황 보기,새 문구 (Hermes 1.0.8),composer.workerInspect,1
+짧은 문구,3703,입력창·명령,Leave paused,(새 문구),일시 중지 유지,새 문구 (Hermes 1.0.8),composer.workerLeavePaused,1
+짧은 문구,3704,대화,Updates and sending paused,(새 문구),업데이트 및 전송 일시 중지됨,새 문구 (Hermes 1.0.8),desktop.chatUpdatesPaused,1
+짧은 문구,3705,알림·팁·단축키,Get the app,(새 문구),앱 받기,새 문구 (Hermes 1.0.8),redesign.discovery.mobileApp.action,1
+짧은 문구,3706,알림·팁·단축키,Transfer your agents to Hermes Cloud,(새 문구),에이전트를 Hermes Cloud로 이전,새 문구 (Hermes 1.0.8),redesign.discovery.mobileApp.cloudAction,1
+짧은 문구,3707,목표·작업 패널,Copy goal,(새 문구),목표 복사,새 문구 (Hermes 1.0.8),statusStack.control.copyGoal,1
+짧은 문구,3708,목표·작업 패널,Edit goal,(새 문구),목표 편집,새 문구 (Hermes 1.0.8),statusStack.control.editGoal,1
+짧은 문구,3709,목표·작업 패널,Stop goal,(새 문구),목표 중지,새 문구 (Hermes 1.0.8),statusStack.control.stopGoal,1
+문장,2900,컴퓨터·연결,Let agents run terminal and file tools on this machine over SSH.,(새 문구),에이전트가 SSH를 통해 이 컴퓨터에서 터미널과 파일 도구를 실행하도록 허용합니다.,새 문구 (숨은 런타임 키),redesign.sshAgentTools.toggleDesc,1
+짧은 문구,3710,컴퓨터·연결,Allow agent tools,(새 문구),에이전트 도구 허용,새 문구 (숨은 런타임 키),redesign.sshAgentTools.toggleTitle,1
+짧은 문구,3711,컴퓨터·연결,Agent tools,(새 문구),에이전트 도구,새 문구 (숨은 런타임 키),redesign.sshAgentTools.rowBadge,1
+문장,2261,로그인 정보·보안,"Stays unlocked until you select Lock or Hermes stops running, so scheduled jobs and chats keep access. Interactive 1Password sessions can expire sooner.",이 세션 동안 잠금 해제된 상태입니다. 30분 동안 사용하지 않거나 Hermes를 종료하면 자동으로 잠깁니다.,'잠금'을 선택하거나 Hermes가 종료될 때까지 잠금 해제 상태가 유지되어 루틴과 대화에서 계속 접근할 수 있습니다. 대화형 1Password 세션은 더 일찍 만료될 수 있습니다.,원문 뜻 변경 (Hermes 1.0.8/main),settings.vault.sources.unlockedDesc,1
+문장,2479,백업·진단·오류,"Features: built-in tools, commands and app areas used, settings changed or turned off. Daily layout: classic or redesigned interface, saved sidebar style, interface density and chat list density (including defaults)","기능: 사용한 내장 도구·명령·앱 영역, 변경하거나 끈 설정","기능: 사용한 내장 도구·명령·앱 영역, 변경하거나 끈 설정. 일별 레이아웃: 기존 또는 새 인터페이스, 저장된 사이드바 스타일, 인터페이스 밀도, 대화 목록 밀도(기본값 포함)",원문 뜻 변경 (Hermes 1.0.8/main),sharedMetrics.collectedNames,1
+문장,2547,백업·진단·오류,"Includes your Desktop layout, sidebar style and spacing, even at defaults. Sent once a day with a random ID. Turn it off anytime in Settings.",하루에 한 번 임의의 ID와 함께 전송됩니다. 설정에서 언제든 끌 수 있습니다.,"기본값인 경우에도 데스크톱 레이아웃, 사이드바 스타일, 간격 설정이 포함됩니다. 하루에 한 번 임의의 ID와 함께 전송됩니다. 설정에서 언제든 끌 수 있습니다.",원문 뜻 변경 (Hermes 1.0.8/main),redesign.usageStats.dialog.sending,1
+문장,103,설치·첫 설정,"Install Hermes on this computer, or connect to a machine already running Hermes.","이 컴퓨터에 Hermes를 설치하거나, Hermes가 이미 실행 중인 컴퓨터에 연결하세요.","이 컴퓨터의 Hermes를 사용하거나, Hermes가 이미 실행 중인 컴퓨터에 연결하세요.",코드 검증 수정 (1·2단계),install.setupChoiceDescLocal,1
+문장,364,대화,Attachments not sent,명령과 첨부 파일을 함께 보내지 않았습니다,첨부 파일을 보내지 않았습니다,코드 검증 수정 (1·2단계),desktop.slashCommandIgnoredTitle,1
+문장,365,대화,This command didn’t send your attachments. They’re still in the composer.,이 명령은 첨부 파일과 함께 보낼 수 없습니다. 첨부 파일은 입력창에 그대로 있으니 명령과 따로 보내세요.,이 명령에서는 첨부 파일이 전송되지 않았습니다. 첨부 파일은 입력창에 그대로 남아 있습니다.,코드 검증 수정 (1·2단계),desktop.slashCommandIgnoredBody,1
+문장,602,입력창·명령,opens the full panel · backspace dismisses,전체 패널 열기 · Backspace로 닫기,— 전체 패널 열기 · Backspace로 닫기,코드 검증 수정 (1·2단계),composer.helpFooter,1
+문장,607,입력창·명령,Save the current transcript to JSON,현재 대화 기록을 JSON으로 저장,대화 기록을 파일로 저장 [json|md|html] [filename] [redact],코드 검증 수정 (1·2단계),composer.commandDescs./save,1
+문장,623,입력창·명령,"Queue a prompt for the next turn, or list/edit/rm/move/clear queued prompts","다음 턴에 보낼 프롬프트를 대기열에 추가하거나, 대기 중인 프롬프트를 list/edit/rm/move/clear로 관리",다음 차례에 보낼 프롬프트를 대기열에 추가(인수 없이 실행 시 대기 개수 표시),코드 검증 수정 (1·2단계),composer.commandDescs./queue,1
+문장,633,입력창·명령,Toggle [HH:MM] timestamps on messages and /history,메시지와 /history의 [HH:MM] 타임스탬프 켜기/끄기,메시지 타임스탬프 켜기/끄기 [on|off|status],코드 검증 수정 (1·2단계),composer.commandDescs./timestamps,1
+문장,856,에이전트,Renaming updates the agent’s directory and any wrapper scripts in ~/.local/bin,이름을 변경하면 에이전트 디렉터리와 다음 위치의 래퍼 스크립트가 업데이트됩니다: ~/.local/bin,이름을 변경하면 에이전트 폴더와 ~/.local/bin 안의 래퍼 스크립트가 업데이트됩니다.,코드 검증 수정 (1·2단계),profiles.renameDescPrefix 외 1개,2
+문장,1360,커넥터·MCP,Could not start authorization for {0}.,{0} 인증을 시작하지 못했습니다.,{0} 권한 허용을 시작하지 못했습니다,코드 검증 수정 (1·2단계),connectors.connectErrorFor,1
+문장,1498,커넥터·MCP,Couldn’t disconnect {0}. Check your connection and [Try again],{0} 연결을 해제하지 못했습니다. 인터넷 연결을 확인한 뒤 [다시 시도],{0} 연결을 해제하지 못했습니다. 인터넷 연결을 확인하세요.,코드 검증 수정 (1·2단계),redesign.connections.sheet.disconnectFailed,1
+문장,1503,커넥터·MCP,Couldn’t remove “{0}”. Check your connection and [Try again],“{0}” 계정을 제거하지 못했습니다. 인터넷 연결을 확인한 뒤 [다시 시도],“{0}” 계정을 제거하지 못했습니다. 인터넷 연결을 확인하세요.,코드 검증 수정 (1·2단계),redesign.connections.sheet.removeFailed,1
+문장,1564,루틴·웹훅,This will remove [routine name] permanently. No further runs will start.,다음 루틴을 영구 삭제합니다: [루틴 이름]. 더 이상 실행되지 않습니다.,“[루틴 이름]” 루틴을 영구 삭제합니다. 더 이상 실행되지 않습니다.,코드 검증 수정 (1·2단계),cron.deleteDescPrefix 외 1개,1
+문장,1621,루틴·웹훅,"Create it without arming it, then check it before it runs","바로 켜지 않고 만들어, 실행되기 전에 확인할 수 있습니다",바로 켜지 않고 만들어 실행되기 전에 확인할 수 있습니다,코드 검증 수정 (1·2단계),redesign.routines.savePausedHint,1
+문장,1776,컴퓨터·연결,"Let remote and Cloud agents run commands, edit files, and use apps on this computer, through the same command approvals as anywhere else.","원격 에이전트와 클라우드 에이전트가 이 컴퓨터에서 명령을 실행하고, 파일을 편집하며, 앱을 사용하도록 허용합니다. 명령 승인은 다른 곳과 똑같이 적용됩니다.","이 원격·클라우드 에이전트가 이 컴퓨터에서 명령을 실행하고, 파일을 편집하며, 앱을 사용하도록 허용합니다. 명령 승인은 다른 곳과 똑같이 적용됩니다.",코드 검증 수정 (1·2단계),settings.gateway.userDevice.description,1
+문장,2004,음성,The wake model can't recognise {0}; pick a phrase in plain letters,호출어 모델이 인식할 수 없는 문구입니다: {0}. 악센트 없는 영문자로 된 문구를 선택하세요,호출어 모델이 {0} 문구를 인식할 수 없으므로 악센트 없는 영문자로 된 문구를 선택하세요,코드 검증 수정 (1·2단계),composer.wakeWordUnspellable,1
+문장,2067,화면 모양·창,Show the file browser beside the chat when a workspace is open. The titlebar toggle changes this too.,작업 공간이 열려 있을 때 대화 옆에 파일 탐색기를 표시합니다. 제목 표시줄의 토글로도 변경할 수 있습니다.,작업 공간이 열려 있을 때 대화 옆에 파일 탐색기를 표시합니다. 제목 표시줄의 버튼으로도 변경할 수 있습니다.,코드 검증 수정 (1·2단계),settings.appearance.fileBrowserDesc,1
+문장,2382,결제·요금제·사용량,This chat can't continue without signing in. Sign in or create a free Nous account to keep going.,이 대화는 로그인하지 않으면 계속할 수 없습니다. 계속하려면 로그인하거나 무료 Nous 계정을 만드세요.,로그인하지 않으면 계속할 수 없습니다. 계속하려면 로그인하거나 무료 Nous 계정을 만드세요.,코드 검증 수정 (1·2단계),freeTier.setupFailed.locked,1
+문장,2491,백업·진단·오류,No view link returned — quote upload ID {0} to support,링크 없음. 지원 문의 시 알릴 업로드 ID: {0},보기 링크 없음 — 지원 문의용 업로드 ID: {0},코드 검증 수정 (1·2단계),sendDiagnostics.uploadIdFallback,1
+문장,2522,백업·진단·오류,"{0} came over switched off on {1}. When you're ready, switch them over on the Messaging page: off here, on there.",{0} 봇은 {1}에 꺼진 상태로 옮겨졌습니다. 준비되면 메시징 페이지에서 전환하세요. 여기서는 끄고 그쪽에서 켜면 됩니다.,{0} 봇은 {1}에 꺼진 상태로 복사되었습니다. 준비되면 메시징 페이지에서 전환하세요. 여기서는 끄고 해당 환경에서 켜면 됩니다.,코드 검증 수정 (1·2단계),settings.backup.botsOff,1
+문장,2529,백업·진단·오류,{0} may be partly replaced. Undo puts it back the way it was before the transfer.,{0}에 일부만 복사되었을 수 있습니다. 실행 취소하면 복사하기 전 상태로 되돌립니다.,{0}에 이번 이전의 일부가 이미 반영되었을 수 있습니다. 실행 취소하면 이전하기 전 상태로 되돌립니다.,코드 검증 수정 (1·2단계),settings.backup.partialHelp,1
+짧은 문구,716,입력창·명령,Next,다음 차례로 보내기,중지하고 바로 보내기,코드 검증 수정 (1·2단계),composer.queueSendNext,1
+짧은 문구,831,목표·작업 패널,detached,분리됨,HEAD 분리됨,코드 검증 수정 (1·2단계),statusStack.coding.detached,1
+짧은 문구,1933,커넥터·MCP,tokens per call,호출당 토큰,토큰 / 호출,코드 검증 수정 (1·2단계),connectorsPage.dialog.tokensPerCall,1
+짧은 문구,1934,커넥터·MCP,uses in 30 days,30일간 사용 횟수,회 / 30일,코드 검증 수정 (1·2단계),connectorsPage.dialog.usesPerMonth,1
+짧은 문구,3173,업데이트,· just now,· 방금,· 확인 완료,코드 검증 수정 (1·2단계),updates.justNowSuffix,1
+짧은 문구,3712,모델·제공업체,Enabled,켜짐 (3067번에서 분리),사용,코드 검증 수정 (1·2단계),settings.model.moaEnabled,1
+짧은 문구,3713,루틴·웹훅,Failed to create,만들지 못했습니다:  (사유 비어 있을 때),웹훅을 만들지 못했습니다,코드 검증 수정 (1·2단계),webhooks.createFailed,1
+문장,297,대화,"This chat is busy: the MCP change applies once its turn finishes and MCP reloads again, or when you reopen the chat",이 대화는 작업 중입니다. 현재 턴이 끝나고 MCP를 다시 불러오거나 대화를 다시 열면 MCP 변경 사항이 적용됩니다,이 대화는 작업 중입니다. 현재 응답이 끝나고 MCP를 다시 불러오거나 대화를 다시 열면 MCP 변경 사항이 적용됩니다.,B1 (턴→응답·작업·메시지),promptNotices.mcpReloadDeferred,1
+문장,310,대화,"no active turn — queued for next: ""{0}""","진행 중인 턴이 없어 다음 턴으로 대기열에 넣었습니다: ""{0}""",진행 중인 응답이 없어 다음 차례로 대기열에 넣었습니다: “{0}”,B1 (턴→응답·작업·메시지),promptNotices.sessionCommands.steerNoActiveTurn,1
+문장,311,대화,"steer rejected — no active turn, queued for next turn",추가 지시가 거부되었습니다. 진행 중인 턴이 없어 다음 턴으로 대기열에 넣었습니다,추가 지시가 거부되었습니다. 진행 중인 응답이 없어 다음 차례로 대기열에 넣었습니다.,B1 (턴→응답·작업·메시지),promptNotices.sessionCommands.steerRejected,1
+문장,374,대화,This turn is no longer in server history (it may have been compressed away).,이 턴이 더 이상 서버 기록에 없습니다. 압축 과정에서 제거되었을 수 있습니다.,이 메시지가 더 이상 서버 기록에 없습니다. 압축 과정에서 제거되었을 수 있습니다.,B1 (턴→응답·작업·메시지),desktop.editTurnUnavailable,1
+문장,381,대화,Stop the current turn before branching this chat.,대화를 분기하기 전에 현재 턴을 중지하세요.,대화를 분기하기 전에 현재 응답을 중지하세요.,B1 (턴→응답·작업·메시지),desktop.branchStopCurrent,1
+문장,383,대화,"This turn is no longer in the chat's saved history, so there is nothing to branch from.",저장된 대화 기록에 이 턴이 더 이상 없어 분기할 수 없습니다.,저장된 대화 기록에 이 메시지가 더 이상 없어 분기할 수 없습니다.,B1 (턴→응답·작업·메시지),desktop.branchHistoryMissing,1
+문장,384,대화,"This chat is too large to load in full, so a turn from earlier history can't be branched. Branch a more recent turn instead.",이 대화는 너무 길어 전체를 불러올 수 없으므로 이전 기록의 턴에서는 분기할 수 없습니다. 더 최근 턴에서 분기하세요.,이 대화는 너무 길어 전체를 불러올 수 없으므로 이전 기록의 메시지에서는 분기할 수 없습니다. 더 최근 메시지에서 분기하세요.,B1 (턴→응답·작업·메시지),desktop.branchHistoryTooLarge,1
+문장,385,대화,"The chat's saved history couldn't be read, so this turn wasn't branched. Try again.",저장된 대화 기록을 읽지 못해 이 턴을 분기하지 못했습니다. 다시 시도하세요.,저장된 대화 기록을 읽지 못해 이 메시지에서 분기하지 못했습니다. 다시 시도하세요.,B1 (턴→응답·작업·메시지),desktop.branchHistoryUnreadable,1
+문장,439,대화 오류 안내,"The agent finished this turn, but no reply reached this window. Retry to send it again.",에이전트가 이 턴을 완료했지만 응답이 이 창에 도착하지 않았습니다. '다시 시도'를 누르면 메시지를 다시 보냅니다.,에이전트가 이 작업을 완료했지만 응답이 이 창에 도착하지 않았습니다. '다시 시도'를 누르면 메시지를 다시 보냅니다.,B1 (턴→응답·작업·메시지),assistant.thread.errorCodes.no_reply.body,1
+문장,473,대화 오류 안내,Another turn is running here and your message could not join its queue. Nothing was sent. Retry once that turn ends.,다른 턴이 실행 중이며 메시지를 대기열에 넣지 못했습니다. 아무것도 전송되지 않았습니다. 해당 턴이 끝난 뒤 다시 시도하세요.,다른 작업이 실행 중이며 메시지를 대기열에 넣지 못했습니다. 아무것도 전송되지 않았습니다. 해당 작업이 끝난 뒤 다시 시도하세요.,B1 (턴→응답·작업·메시지),assistant.thread.errorCodes.SESSION_OWNER_BUSY.body,1
+문장,486,대화 오류 안내,"Hermes did not confirm your message in time. If it was queued, it runs once the earlier turn finishes or is resolved. Check the chat before sending it again.",Hermes가 메시지를 받았다는 확인이 제시간에 오지 않았습니다. 대기열에 들어갔다면 이전 턴이 끝나거나 해결된 뒤 처리됩니다. 다시 보내기 전에 대화를 확인하세요.,Hermes가 메시지를 받았다는 확인이 제시간에 오지 않았습니다. 대기열에 들어갔다면 이전 작업이 끝나거나 해결된 뒤 처리됩니다. 다시 보내기 전에 대화를 확인하세요.,B1 (턴→응답·작업·메시지),assistant.thread.errorCodes.SESSION_OWNER_UNCONFIRMED.body,1
+문장,544,승인·질문·설치 카드,"This question didn't reach the app, so it can't be answered here. Press Stop to end the turn, then reply in chat.",이 질문이 앱에 전달되지 않아 여기서 답할 수 없습니다. '중지'를 눌러 턴을 끝낸 뒤 대화에서 답하세요.,이 질문이 앱에 전달되지 않아 여기서 답할 수 없습니다. '중지'를 눌러 응답을 끝낸 뒤 대화에서 답하세요.,B1 (턴→응답·작업·메시지),assistant.clarify.notDelivered,1
+문장,610,입력창·명령,Back up N user turns and re-prompt (default 1),사용자 턴을 N개 되돌리고 프롬프트 다시 입력(기본값 1),사용자 메시지를 N개 되돌리고 프롬프트 다시 입력(기본값 1),B1 (턴→응답·작업·메시지),composer.commandDescs./undo,1
+문장,617,입력창·명령,Stop the active turn and background processes,활성 턴과 백그라운드 프로세스 중지,진행 중인 작업과 백그라운드 프로세스 중지,B1 (턴→응답·작업·메시지),composer.commandDescs./stop,1
+문장,654,입력창·명령,send next queued turn,대기 중인 다음 턴 보내기,대기 중인 다음 메시지 보내기,B1 (턴→응답·작업·메시지),composer.hotkeyDescs.composer.sendQueued,1
+문장,657,입력창·명령,The agent will fetch the page and include it as context for this turn.,에이전트가 페이지를 가져와 이번 턴의 컨텍스트에 포함합니다.,에이전트가 페이지를 가져와 이번 응답의 컨텍스트에 포함합니다.,B1 (턴→응답·작업·메시지),composer.attachUrlDesc,1
+문장,660,입력창·명령,Editing queued turn in composer,대기 중인 턴을 입력창에서 편집 중,대기 중인 메시지를 입력창에서 편집 중,B1 (턴→응답·작업·메시지),composer.editingQueuedInComposer,1
+문장,662,입력창·명령,Steer — redirect the live turn now,지시 추가 — 현재 턴에 바로 반영,지시 추가 — 현재 작업에 바로 반영,B1 (턴→응답·작업·메시지),composer.queueSteer,1
+문장,663,입력창·명령,Turn lost during restart,다시 시작하는 중 턴이 유실되었습니다,다시 시작하는 중 작업이 유실되었습니다,B1 (턴→응답·작업·메시지),composer.queueLostNote,1
+문장,664,입력창·명령,Couldn't remove the queued turn,대기 중인 턴을 삭제하지 못했습니다,대기 중인 메시지를 제거하지 못했습니다,B1 (턴→응답·작업·메시지),composer.queueCancelFailed,1
+문장,665,입력창·명령,Hermes restarted mid-turn and cannot finish this one. Discard it so the queued turns behind it run.,턴 진행 중 Hermes가 다시 시작되어 이 턴을 완료할 수 없습니다. 뒤에 대기 중인 턴을 실행하려면 이 턴을 버리세요.,작업 진행 중 Hermes가 다시 시작되어 이 작업을 완료할 수 없습니다. 뒤에 대기 중인 메시지를 실행하려면 이 항목을 버리세요.,B1 (턴→응답·작업·메시지),composer.queueLostDiscardTip,1
+문장,666,입력창·명령,Paused by Stop — resume sending the queued turns,중지 버튼으로 일시 중지됨 — 대기 중인 턴 전송 재개,중지 버튼으로 일시 중지됨 — 대기 중인 메시지 전송 재개,B1 (턴→응답·작업·메시지),composer.queueResumeTip,1
+문장,668,입력창·명령,A queued turn kept failing to send. It is still in the queue — try sending it again.,대기 중인 턴을 계속 보내지 못했습니다. 대기열에 남아 있으니 다시 보내 보세요.,대기 중인 메시지를 계속 보내지 못했습니다. 대기열에 남아 있으니 다시 보내 보세요.,B1 (턴→응답·작업·메시지),composer.queueStuckBody,1
+문장,705,목표·작업 패널,Goal resumed — continuation queued until the current turn finishes,목표를 재개했습니다. 현재 턴이 끝나면 계속 진행합니다,목표를 재개했습니다. 현재 응답이 끝나면 계속 진행합니다.,B1 (턴→응답·작업·메시지),statusStack.control.continuationQueued,1
+문장,744,사이드바·프로젝트·라이브러리,"Stop the running turn, then move the chat",진행 중인 턴을 중지한 뒤 대화를 이동하세요,진행 중인 응답을 중지한 뒤 대화를 이동하세요,B1 (턴→응답·작업·메시지),sidebar.projects.moveBusy,1
+문장,815,에이전트,Live subagent activity for the current turn.,현재 턴의 하위 에이전트 활동을 실시간으로 표시합니다.,현재 작업의 하위 에이전트 활동을 실시간으로 표시합니다.,B1 (턴→응답·작업·메시지),agents.subtitle,1
+문장,1723,컴퓨터·연결,Hermes updates and restarts on each of these. Turns running on them stop until it is back.,각 대상에서 Hermes가 업데이트되고 다시 시작됩니다. 그곳에서 실행 중인 턴은 Hermes가 다시 켜질 때까지 중단됩니다.,각 대상에서 Hermes가 업데이트되고 다시 시작됩니다. 그곳에서 진행 중인 작업은 Hermes가 다시 켜질 때까지 중단됩니다.,B1 (턴→응답·작업·메시지),settings.connections.updateAllConfirmDesc,1
+문장,1845,컴퓨터·연결,Turns running on this machine stop. It comes back in a few seconds and reconnects on its own.,이 컴퓨터에서 실행 중인 턴이 중단됩니다. Hermes는 몇 초 안에 다시 시작되어 자동으로 연결됩니다.,이 컴퓨터에서 실행 중인 작업이 중단됩니다. Hermes는 몇 초 안에 다시 시작되어 자동으로 연결됩니다.,B1 (턴→응답·작업·메시지),shell.gatewayMenu.restartBody,1
+문장,1949,음성,"How Hermes should talk with you in every voice conversation, in your own words (language, detail, pronunciation). Sent with each spoken turn and added to the persona of every live voice; typed messages never see them.","모든 음성 대화에서 Hermes가 어떻게 말해야 하는지 직접 적어 주세요(언어, 자세한 정도, 발음). 말로 주고받는 턴마다 전달되고 모든 실시간 음성의 페르소나에 추가됩니다. 타이핑한 메시지에는 적용되지 않습니다.","모든 음성 대화에서 Hermes가 어떻게 말해야 하는지 직접 입력하세요(언어, 자세한 정도, 발음). 음성으로 말을 주고받을 때마다 전달되고 모든 실시간 음성의 페르소나에 추가됩니다. 타이핑한 메시지에는 적용되지 않습니다.",B1 (턴→응답·작업·메시지),settings.fieldDescriptions.voice.instructions,1
+문장,2103,화면 모양·창,Time since this chat was focused — not how long a turn has been running,"이 대화에 포커스가 머문 시간이며, 턴 실행 시간이 아닙니다","이 대화에 포커스가 머문 시간이며, 응답 실행 시간이 아닙니다",B1 (턴→응답·작업·메시지),shell.statusbar.focusedSinceTitle,1
+문장,2602,알림·팁·단축키,Send next queued turn,대기 중인 다음 턴 보내기,대기 중인 다음 메시지 보내기,B1 (턴→응답·작업·메시지),keybinds.actions.composer.sendQueued,1
+문장,2609,알림·팁·단축키,A turn finished while Hermes was in the background.,Hermes가 백그라운드에 있는 동안 턴이 완료되었습니다.,Hermes가 백그라운드에 있는 동안 응답이 완료되었습니다.,B1 (턴→응답·작업·메시지),settings.notifications.kinds.turnDone.description,1
+문장,2610,알림·팁·단축키,Background turn errors.,백그라운드에서 턴 오류가 발생했습니다.,백그라운드에서 응답 처리 중 오류가 발생했습니다.,B1 (턴→응답·작업·메시지),settings.notifications.kinds.turnError.description,1
+문장,2631,알림·팁·단축키,Plays when an agent turn finishes. Pick a preset and preview it here.,에이전트 턴이 완료되면 재생합니다. 여기에서 소리를 선택하고 미리 들어 보세요.,에이전트 응답이 완료되면 재생합니다. 여기에서 소리를 선택하고 미리 들어 보세요.,B1 (턴→응답·작업·메시지),settings.notifications.completionSoundDesc,1
+문장,2632,알림·팁·단축키,Adjusts how loud the turn-end completion sound plays.,턴이 끝날 때 재생되는 완료 소리의 크기를 조절합니다.,응답이 끝날 때 재생되는 완료 소리의 크기를 조절합니다.,B1 (턴→응답·작업·메시지),settings.notifications.completionSoundVolumeDesc,1
+문장,2744,설정 항목 설명,"Stop this machine from sleeping. ""While working"" holds it only while a turn is in flight, so overnight runs survive without pinning the laptop awake all week. The display can still dim.","이 컴퓨터가 절전 상태로 전환되지 않게 합니다. '작업 중일 때'는 턴이 진행되는 동안에만 절전을 막으므로, 노트북을 일주일 내내 깨워 두지 않고도 밤새 실행하는 작업을 유지할 수 있습니다. 화면은 어두워질 수 있습니다.","이 컴퓨터가 절전 상태로 전환되지 않게 합니다. '작업 중일 때'는 응답이 진행되는 동안에만 절전을 막으므로, 노트북을 일주일 내내 깨워 두지 않고도 밤새 실행하는 작업을 유지할 수 있습니다. 화면은 어두워질 수 있습니다.",B1 (턴→응답·작업·메시지),settings.config.keepAwakeDesc,1
+짧은 문구,709,입력창·명령,Attachment-only turn,첨부 파일만 있는 턴,첨부 파일만 있는 메시지,B1 (턴→응답·작업·메시지),composer.attachmentOnly,1
+짧은 문구,710,입력창·명령,Empty turn,빈 턴,빈 메시지,B1 (턴→응답·작업·메시지),composer.emptyTurn,1
+짧은 문구,849,목표·작업 패널,Last turn,마지막 턴,마지막 응답,B1 (턴→응답·작업·메시지),statusStack.coding.scopeLastTurn,1
+짧은 문구,2752,화면 모양·창,Turn timer,턴 타이머,응답 타이머,B1 (턴→응답·작업·메시지),shell.statusbar.toggleRunningTimer,1
+문장,645,입력창·명령,"Learn a reusable skill from anything you describe (dirs, URLs, this chat, notes)","설명한 것은 무엇이든(디렉터리, URL, 이 대화, 메모) 재사용 가능한 스킬로 학습","설명한 것은 무엇이든(폴더, URL, 이 대화, 메모) 재사용 가능한 스킬로 학습",B2 (디렉터리→폴더),composer.commandDescs./learn,1
+문장,757,사이드바·프로젝트·라이브러리,"Remove it from git (deletes the worktree directory; the branch stays), or just hide the lane from the sidebar and leave the worktree on disk.","git에서 제거하거나(워크트리 디렉터리 삭제, 브랜치 유지), 사이드바에서만 숨기고 디스크에 워크트리를 유지할 수 있습니다.","git에서 제거하거나(워크트리 폴더 삭제, 브랜치 유지), 사이드바에서만 숨기고 디스크에 워크트리를 유지할 수 있습니다.",B2 (디렉터리→폴더),sidebar.projects.removeWorktreeConfirm,1
+문장,850,에이전트,This will delete [agent name] and remove its [folder path] directory. This cannot be undone.,다음을 삭제합니다: [에이전트 이름]. 다음 디렉터리도 삭제합니다: [폴더 경로]. 이 작업은 되돌릴 수 없습니다.,[에이전트 이름] 에이전트와 [폴더 경로] 폴더를 삭제합니다. 이 작업은 되돌릴 수 없습니다.,B2 (디렉터리→폴더),profiles.deleteDescPrefix 외 2개,1
+문장,2711,설정 항목 설명,Folders to scan. Leave empty to scan your home directory.,탐색할 폴더입니다. 비워 두면 홈 디렉터리를 탐색합니다.,탐색할 폴더입니다. 비워 두면 홈 폴더를 탐색합니다.,B2 (디렉터리→폴더),settings.fieldDescriptions.desktop.repoScanRoots,1
+문장,2763,설정 화면 안내,New chats start in this folder unless you pick another. Leave it unset to use your home directory.,다른 폴더를 선택하지 않으면 새 대화는 이 폴더에서 시작합니다. 설정하지 않으면 홈 디렉터리를 사용합니다.,다른 폴더를 선택하지 않으면 새 대화는 이 폴더에서 시작합니다. 설정하지 않으면 홈 폴더를 사용합니다.,B2 (디렉터리→폴더),settings.sessions.defaultDirDesc,1
+문장,2764,설정 화면 안내,Default project directory updated — start a new chat ({0}) for it to take effect,기본 프로젝트 디렉터리를 변경했습니다. 새 대화({0})를 시작하면 적용됩니다,기본 프로젝트 폴더를 변경했습니다. 새 대화({0})를 시작하면 적용됩니다.,B2 (디렉터리→폴더),settings.sessions.defaultDirUpdated,1
+문장,2765,설정 화면 안내,Default project directory updated — start a new chat for it to take effect,기본 프로젝트 디렉터리를 변경했습니다. 새 대화를 시작하면 적용됩니다,기본 프로젝트 폴더를 변경했습니다. 새 대화를 시작하면 적용됩니다.,B2 (디렉터리→폴더),settings.sessions.defaultDirUpdated,1
+문장,2767,설정 화면 안내,Could not update default directory,기본 디렉터리를 변경하지 못했습니다,기본 폴더를 변경하지 못했습니다,B2 (디렉터리→폴더),settings.sessions.updateDirFailed,1
+문장,2768,설정 화면 안내,Could not clear default directory,기본 디렉터리 설정을 지우지 못했습니다,기본 폴더 설정을 지우지 못했습니다,B2 (디렉터리→폴더),settings.sessions.clearDirFailed,1
+짧은 문구,3579,설정 화면 안내,Default project directory,기본 프로젝트 디렉터리,기본 프로젝트 폴더,B2 (디렉터리→폴더),settings.sessions.defaultDirTitle,1
+문장,1153,스킬·도구,The destination changed. Close this dialog and open the install link again.,설치 위치가 바뀌었습니다. 이 대화상자를 닫고 설치 링크를 다시 여세요.,설치 위치가 바뀌었습니다. 이 창을 닫고 설치 링크를 다시 여세요.,B3·B4 (스위치·창),catalog.destinationChanged 외 1개,2
+문장,1285,플러그인,"Hermes stopped waiting for the install result, but the plugin may still be installing. Close this dialog and use Rescan in Plugins before trying Install again.",Hermes가 설치 결과 대기를 중단했지만 플러그인은 아직 설치 중일 수 있습니다. 설치를 다시 시도하기 전에 이 대화상자를 닫고 플러그인에서 '다시 검색'을 실행하세요.,Hermes가 설치 결과 대기를 중단했지만 플러그인은 아직 설치 중일 수 있습니다. 설치를 다시 시도하기 전에 이 창을 닫고 플러그인에서 '다시 검색'을 실행하세요.,B3·B4 (스위치·창),settings.plugins.installModal.installUncertain,1
+문장,1528,메모리,"MEMORY.md and USER.md are the agent’s own memory, separate from any external provider. Both load into chats by default; the memory and user profile toggles in Settings › Memory & Context turn each off. A provider adds to this layer; it never replaces it.","MEMORY.md와 USER.md는 외부 제공업체와 별개인 에이전트 자체 메모리입니다. 기본적으로 두 파일 모두 대화에 불러오며, 설정 › 메모리 및 컨텍스트에서 메모리와 사용자 프로필 토글로 각각 끌 수 있습니다. 제공업체는 이 계층에 더해질 뿐, 이 계층을 교체하지는 않습니다.","MEMORY.md와 USER.md는 외부 제공업체와 별개인 에이전트 자체 메모리입니다. 기본적으로 두 파일 모두 대화에 불러오며, 설정 › 메모리 및 컨텍스트에서 메모리와 사용자 프로필 스위치로 각각 끌 수 있습니다. 제공업체는 이 계층에 더해질 뿐, 대체하지는 않습니다.",B3·B4 (스위치·창),settings.memoryLayers.builtinDesc,1
+문장,1697,메시징,Set automatically by the toggle below. Leave alone unless you know you need it.,아래 토글에서 자동으로 설정됩니다. 필요한 경우에만 변경하세요.,아래 스위치에서 자동으로 설정됩니다. 필요한 경우에만 변경하세요.,B3·B4 (스위치·창),messaging.fieldCopy.WHATSAPP_ENABLED.help,1
+문장,282,첫 화면 인사말,"filesystem, terminal, git, browser, search. Describe the change; I return diffs and test output.","파일 시스템, 터미널, Git, 브라우저, 검색 도구를 사용할 수 있습니다. 원하는 변경을 설명하면 diff와 테스트 결과를 보여 드립니다.","파일 시스템, 터미널, Git, 브라우저, 검색 도구를 사용할 수 있습니다. 원하는 변경을 설명하면 변경 내용과 테스트 결과를 보여 드립니다.",용어 정비 (A5·G5·T1~T6·T11),intro.stock.technical,1
+문장,520,대화 오류 안내,Your {0} sign-in expired or was revoked. Sign in again to keep chatting.,{0} 로그인이 만료되었거나 해제되었습니다. 계속 대화하려면 다시 로그인하세요.,{0} 로그인이 만료되었거나 권한이 취소되었습니다. 계속 대화하려면 다시 로그인하세요.,용어 정비 (A5·G5·T1~T6·T11),assistant.thread.errorOauthExpired,1
+문장,643,입력창·명령,"Toggle or adopt a petdex mascot (/pet, /pet list, /pet boba)","petdex 마스코트 켜기/끄기 또는 입양(/pet, /pet list, /pet boba)","petdex 펫 켜기/끄기 또는 입양(/pet, /pet list, /pet boba)",용어 정비 (A5·G5·T1~T6·T11),composer.commandDescs./pet,1
+문장,935,에이전트,Shown in the agent list and chat headers.,에이전트 목록과 대화 머리글에 표시됩니다.,에이전트 목록과 대화 상단에 표시됩니다.,용어 정비 (A5·G5·T1~T6·T11),redesign.agentSettingsEditor.generalPage.nameDescription,1
+문장,1195,스킬·도구,Could not load terminal backends,터미널 백엔드를 불러오지 못했습니다,실행 백엔드를 불러오지 못했습니다,용어 정비 (A5·G5·T1~T6·T11),settings.toolsets.terminalBackend.failedLoad,1
+문장,1358,커넥터·MCP,Still waiting for authorization.,아직 인증 대기 중입니다.,아직 권한 허용 대기 중입니다.,용어 정비 (A5·G5·T1~T6·T11),connectors.timeout,1
+문장,1359,커넥터·MCP,Could not start authorization. Try again.,인증을 시작하지 못했습니다. 다시 시도하세요.,권한 허용을 시작하지 못했습니다. 다시 시도하세요.,용어 정비 (A5·G5·T1~T6·T11),connectors.connectError,1
+문장,1365,커넥터·MCP,Authorized. Tools unavailable.,인증되었지만 도구를 사용할 수 없습니다.,권한이 허용되었지만 도구를 사용할 수 없습니다.,용어 정비 (A5·G5·T1~T6·T11),connectors.authorizedToolsUnavailable,1
+문장,1399,커넥터·MCP,The entry leaves mcp.json on this computer. Nothing else is deleted.,이 컴퓨터의 mcp.json에서 항목만 삭제됩니다. 다른 것은 삭제되지 않습니다.,이 컴퓨터의 mcp.json에서 해당 항목만 제거됩니다. 다른 것은 삭제되지 않습니다.,용어 정비 (A5·G5·T1~T6·T11),connectorsPage.dialog.removeServerBody,1
+문장,2242,로그인 정보·보안,"Add a login, card or address","로그인, 카드 또는 주소 추가","로그인 정보, 카드 또는 주소 추가",용어 정비 (A5·G5·T1~T6·T11),settings.vault.addTitle,1
+문장,2385,업데이트,Stable installs published releases only. Canary tracks nightly preview builds. Every commit follows the main branch as changes land.,안정 버전은 공개된 릴리스만 설치합니다. Canary는 야간 미리보기 빌드를 따릅니다. '모든 커밋'은 main 브랜치에 변경 사항이 반영될 때마다 바로 따라갑니다.,안정 버전은 공개된 릴리스만 설치합니다. Canary는 일일 미리보기 빌드를 따릅니다. '모든 커밋'은 main 브랜치에 변경 사항이 반영될 때마다 바로 따라갑니다.,용어 정비 (A5·G5·T1~T6·T11),settings.about.channel.description,1
+문장,2392,업데이트,This package follows Stable releases. Install Canary side by side to try nightly preview builds without replacing this app.,이 패키지는 안정 버전을 따릅니다. 이 앱을 교체하지 않고 야간 미리보기 빌드를 사용해 보려면 Canary를 함께 설치하세요.,이 패키지는 안정 버전을 따릅니다. 이 앱을 교체하지 않고 일일 미리보기 빌드를 사용해 보려면 Canary를 함께 설치하세요.,용어 정비 (A5·G5·T1~T6·T11),settings.about.channel.packagedStableDescription,1
+문장,2393,업데이트,Microsoft Store manages updates for this Stable build. Canary is a separate side-by-side install for trying nightly preview builds.,이 안정 빌드의 업데이트는 Microsoft Store에서 관리합니다. Canary는 야간 미리보기 빌드를 사용해 볼 수 있도록 함께 설치하는 별도의 앱입니다.,이 안정 빌드의 업데이트는 Microsoft Store에서 관리합니다. Canary는 일일 미리보기 빌드를 사용해 볼 수 있도록 함께 설치하는 별도의 앱입니다.,용어 정비 (A5·G5·T1~T6·T11),settings.about.channel.packagedStoreDescription,1
+문장,2394,업데이트,This package follows nightly Canary preview builds. Install Stable side by side if you also want published releases.,이 패키지는 야간 Canary 미리보기 빌드를 따릅니다. 공개된 릴리스도 사용하려면 안정 버전을 함께 설치하세요.,이 패키지는 일일 Canary 미리보기 빌드를 따릅니다. 공개된 릴리스도 사용하려면 안정 버전을 함께 설치하세요.,용어 정비 (A5·G5·T1~T6·T11),settings.about.channel.packagedCanaryDescription,1
+문장,2689,알림·팁·단축키,Update available,업데이트가 있습니다,업데이트 있음,용어 정비 (A5·G5·T1~T6·T11),redesign.discovery.updateItem.title,1
+문장,2823,펫,"Adopt an animated petdex mascot that floats over the app and reacts to what the agent is doing — running while tools execute, celebrating on success, sulking on errors.","앱 위에 떠 있는 petdex 애니메이션 마스코트를 입양하세요. 도구 실행 중에는 달리고, 성공하면 기뻐하고, 오류가 나면 시무룩해집니다.","앱 위에 떠 있는 애니메이션 petdex 펫을 입양하세요. 도구 실행 중에는 달리고, 성공하면 기뻐하고, 오류가 나면 시무룩해집니다.",용어 정비 (A5·G5·T1~T6·T11),settings.appearance.pet.intro,1
+문장,2825,펫,Resize the floating mascot. Applies everywhere instantly.,떠 있는 마스코트의 크기를 조절합니다. 모든 화면에 즉시 적용됩니다.,떠 있는 펫의 크기를 조절합니다. 모든 화면에 즉시 적용됩니다.,용어 정비 (A5·G5·T1~T6·T11),settings.appearance.pet.scaleDesc,1
+짧은 문구,139,설치·첫 설정,Re-open authorization page,인증 페이지 다시 열기,권한 허용 페이지 다시 열기,용어 정비 (A5·G5·T1~T6·T11),onboarding.reopenAuthPage,1
+짧은 문구,140,설치·첫 설정,Waiting for you to authorize...,인증 대기 중...,권한 허용 대기 중…,용어 정비 (A5·G5·T1~T6·T11),onboarding.waitingAuthorize,1
+짧은 문구,162,설치·첫 설정,"For developers: terminal, files, diffs.","개발자용: 터미널, 파일, diff.","개발자용: 터미널, 파일, 변경 내용.",용어 정비 (A5·G5·T1~T6·T11),assistant.themePicker.eliteDetail,1
+짧은 문구,401,대화,Updated todos,할 일 갱신함,할 일 업데이트함,용어 정비 (A5·G5·T1~T6·T11),assistant.tool.titles.todo.done,1
+짧은 문구,402,대화,Updating todos,할 일 갱신 중,할 일 업데이트 중,용어 정비 (A5·G5·T1~T6·T11),assistant.tool.titles.todo.pending,1
+짧은 문구,403,대화,Updating,갱신 중,업데이트 중,용어 정비 (A5·G5·T1~T6·T11),assistant.tool.titles.todo.pendingAction,1
+짧은 문구,559,승인·질문·설치 카드,Authorize MCP servers,MCP 서버 인증,MCP 서버 권한 허용,용어 정비 (A5·G5·T1~T6·T11),assistant.mcpSetup.authorizeTitle,1
+짧은 문구,562,승인·질문·설치 카드,Authorize,인증,권한 허용,용어 정비 (A5·G5·T1~T6·T11),assistant.mcpSetup.authorizeAction,1
+짧은 문구,568,승인·질문·설치 카드,Authorized {0},{0} 인증됨,{0} 권한 허용됨,용어 정비 (A5·G5·T1~T6·T11),assistant.mcpSetup.authorized,1
+짧은 문구,1239,에이전트,Website logins,웹사이트 로그인,웹사이트 로그인 정보,용어 정비 (A5·G5·T1~T6·T11),redesign.agentOverview.websiteLogins,1
+짧은 문구,1524,모델·제공업체,Session expired,세션 만료됨,세션 만료,용어 정비 (A5·G5·T1~T6·T11),shell.modelMenu.sessionExpired,1
+짧은 문구,2133,루틴·웹훅,Deliver payload only,페이로드만 전달,데이터만 전달,용어 정비 (A5·G5·T1~T6·T11),webhooks.fieldDeliverOnly,1
+짧은 문구,2341,메시징,Expired,만료됨,만료,용어 정비 (A5·G5·T1~T6·T11),messaging.telegramQr.expired,1
+짧은 문구,2976,로그인 정보·보안,Login,로그인,로그인 정보,용어 정비 (A5·G5·T1~T6·T11),settings.vault.kinds.login,1
+짧은 문구,3530,설정 화면 안내,Terminal backend,터미널 백엔드,실행 백엔드,용어 정비 (A5·G5·T1~T6·T11),settings.subpages.advancedTerminal,1
+문장,301,대화,undid {0} message — the removed message is in the composer,메시지 {0}개를 되돌렸습니다. 제거한 메시지는 입력창에 있습니다,메시지 {0}개를 되돌렸습니다. 제거한 메시지는 입력창에 있습니다.,B10 (어미·마침표 통일),promptNotices.sessionCommands.undidOne,1
+문장,302,대화,undid {0} messages — the removed message is in the composer,메시지 {0}개를 되돌렸습니다. 제거한 메시지는 입력창에 있습니다,메시지 {0}개를 되돌렸습니다. 제거한 메시지는 입력창에 있습니다.,B10 (어미·마침표 통일),promptNotices.sessionCommands.undidOther,1
+문장,553,승인·질문·설치 카드,"Server saved, but reloading MCP tools failed — they load in the next chat",서버를 저장했지만 MCP 도구를 다시 불러오지 못했습니다. 다음 대화에 적용됩니다,서버를 저장했지만 MCP 도구를 다시 불러오지 못했습니다. 다음 대화에 적용됩니다.,B10 (어미·마침표 통일),assistant.mcpSetup.reloadFailed,1
+문장,706,목표·작업 패널,"Goal resumed — chat busy, stop the current reply first (Stop button or Esc) to continue",목표를 재개했습니다. 대화가 아직 작업 중입니다. 계속하려면 먼저 현재 응답을 중지하세요('중지' 버튼 또는 Esc),목표를 재개했습니다. 대화가 아직 작업 중입니다. 계속하려면 먼저 현재 응답을 중지하세요('중지' 버튼 또는 Esc).,B10 (어미·마침표 통일),statusStack.control.continuationBusy,1
+문장,711,목표·작업 패널,"Read-only view — stage, revert, and commit apply to Uncommitted","읽기 전용 보기입니다. 스테이징, 되돌리기, 커밋은 '커밋 전' 보기에서 할 수 있습니다","읽기 전용 보기입니다. 스테이징, 되돌리기, 커밋은 '커밋 전' 보기에서 할 수 있습니다.",B10 (어미·마침표 통일),statusStack.coding.readOnlyScope,1
+문장,788,사이드바·프로젝트·라이브러리,Attached folder to {0}.,{0}에 폴더를 연결했습니다.,{0}에 폴더를 연결했습니다,B10 (어미·마침표 통일),redesign.portalProjects.attachedFolderToast,1
+문장,789,사이드바·프로젝트·라이브러리,{0} deleted.,{0} 프로젝트를 삭제했습니다.,{0} 프로젝트를 삭제했습니다,B10 (어미·마침표 통일),redesign.portalProjects.deletedToast,1
+문장,790,사이드바·프로젝트·라이브러리,{0} created.,{0} 프로젝트를 만들었습니다.,{0} 프로젝트를 만들었습니다,B10 (어미·마침표 통일),redesign.portalProjects.createdToast,1
+문장,1116,로컬 모델,{0} is ready.,{0} 모델이 준비되었습니다.,{0} 모델이 준비되었습니다,B10 (어미·마침표 통일),settings.localModels.downloadDoneToast,1
+문장,1117,로컬 모델,Local runtime installed and ready.,로컬 런타임이 설치되어 준비되었습니다.,로컬 런타임이 설치되어 준비되었습니다,B10 (어미·마침표 통일),settings.localModels.installDoneToast,1
+문장,1125,로컬 모델,New chats use this model — it loads when you send your first message,새 대화에 이 모델을 사용합니다. 첫 메시지를 보내면 불러옵니다,새 대화에 이 모델을 사용합니다. 첫 메시지를 보내면 불러옵니다.,B10 (어미·마침표 통일),settings.localModels.activeDetail,1
+문장,1130,로컬 모델,Model unloaded — GPU memory freed.,모델을 메모리에서 해제하여 GPU 메모리를 확보했습니다.,모델을 메모리에서 해제하여 GPU 메모리를 확보했습니다,B10 (어미·마침표 통일),settings.localModels.ejected,1
+문장,1133,로컬 모델,Local server stopped — GPU memory freed.,로컬 서버를 중지하여 GPU 메모리를 확보했습니다.,로컬 서버를 중지하여 GPU 메모리를 확보했습니다,B10 (어미·마침표 통일),settings.localModels.serverStopped,1
+문장,1134,로컬 모델,Local server running.,로컬 서버가 실행 중입니다.,로컬 서버가 실행 중입니다,B10 (어미·마침표 통일),settings.localModels.serverStarted,1
+문장,1138,로컬 모델,New chats use {0}.,새 대화에 {0} 모델을 사용합니다.,새 대화에 {0} 모델을 사용합니다,B10 (어미·마침표 통일),settings.localModels.activateDoneToast,1
+문장,1146,로컬 모델,Added {name}.,{name} 모델을 추가했습니다.,{name} 모델을 추가했습니다,B10 (어미·마침표 통일),settings.localModels.sideloadDone,1
+문장,1272,플러그인,Loaded into this app from the package above — same for every agent,위 패키지에서 이 앱으로 불러옵니다. 모든 에이전트에 동일하게 적용됩니다,위 패키지에서 이 앱으로 불러옵니다. 모든 에이전트에 동일하게 적용됩니다.,B10 (어미·마침표 통일),settings.plugins.installModal.desktopTargetFromPackage,1
+문장,1305,플러그인,Could not toggle the {0} agent tools; the Desktop panel was left unchanged,{0} 에이전트 도구를 켜거나 끄지 못했습니다. 데스크톱 패널은 변경하지 않았습니다,{0} 에이전트 도구를 켜거나 끄지 못했습니다. 데스크톱 패널은 변경하지 않았습니다.,B10 (어미·마침표 통일),skills.plugins.toolsetToggleFailed,1
+문장,1327,플러그인,"Updated {0}, {1} need review, {2} failed",플러그인 {0}개를 업데이트했습니다. {1}개는 검토가 필요합니다. {2}개는 업데이트하지 못했습니다,플러그인 {0}개를 업데이트했습니다. {1}개는 검토가 필요합니다. {2}개는 업데이트하지 못했습니다.,B10 (어미·마침표 통일),skills.plugins.updateAllDone,1
+문장,1337,플러그인,The app kept its copy of {0}: the package's new desktop half was refused ({1}),앱이 {0}의 기존 사본을 유지했습니다. 패키지의 새 데스크톱 구성 요소가 거부되었습니다({1}),앱이 {0}의 기존 사본을 유지했습니다. 패키지의 새 데스크톱 구성 요소가 거부되었습니다({1}).,B10 (어미·마침표 통일),skills.plugins.desktopHalfRefused,1
+문장,1370,커넥터·MCP,Couldn't connect. Click to retry,연결하지 못했습니다. 클릭해 다시 시도하세요,연결하지 못했습니다. 클릭해 다시 시도하세요.,B10 (어미·마침표 통일),connectors.directory.signInFailed,1
+문장,1507,커넥터·MCP,{0} is connected.,{0}에 연결했습니다.,{0}에 연결했습니다,B10 (어미·마침표 통일),redesign.connections.toast.connected,1
+문장,1508,커넥터·MCP,{0} is disconnected.,{0} 연결을 해제했습니다.,{0} 연결을 해제했습니다,B10 (어미·마침표 통일),redesign.connections.toast.disconnected,1
+문장,1509,커넥터·MCP,{0} was removed.,{0} 연결을 제거했습니다.,{0} 연결을 제거했습니다,B10 (어미·마침표 통일),redesign.connections.toast.removed,1
+문장,1510,커넥터·MCP,Renamed to {0}.,새 이름은 {0}입니다.,새 이름은 {0}입니다,B10 (어미·마침표 통일),redesign.connections.toast.renamed,1
+문장,1511,커넥터·MCP,{0} tools turned off.,도구 {0}개를 껐습니다.,도구 {0}개를 껐습니다,B10 (어미·마침표 통일),redesign.connections.toast.toolsOff,1
+문장,1512,커넥터·MCP,{0} tools turned on.,도구 {0}개를 켰습니다.,도구 {0}개를 켰습니다,B10 (어미·마침표 통일),redesign.connections.toast.toolsOn,1
+문장,1608,루틴·웹훅,Tell the agent what to do.,에이전트가 할 일을 적어 주세요.,에이전트가 할 일을 입력하세요.,B10 (어미·마침표 통일),redesign.routines.instructionRequired,1
+문장,2024,음성,"Live voice needs a Nous account with paid access, a ChatGPT sign-in, or an OpenAI, xAI or Gemini key","실시간 음성을 쓰려면 유료 이용 권한이 있는 Nous 계정, ChatGPT 로그인, 또는 OpenAI·xAI·Gemini 키가 필요합니다","실시간 음성을 쓰려면 유료 이용 권한이 있는 Nous 계정, ChatGPT 로그인, 또는 OpenAI·xAI·Gemini 키가 필요합니다.",B10 (어미·마침표 통일),redesign.voiceKinds.menuLiveHint,1
+문장,2106,화면 모양·창,pinned by you; new chats use this instead of the Settings default,직접 고정한 모델입니다. 새 대화는 설정의 기본값 대신 이 모델을 사용합니다,직접 고정한 모델입니다. 새 대화는 설정의 기본값 대신 이 모델을 사용합니다.,B10 (어미·마침표 통일),shell.statusbar.modelPinned,1
+문장,2317,결제·요금제·사용량,Auto-refill charges {0} — reconcile on the portal,자동 충전은 {0}에서 결제됩니다. 포털에서 결제 카드를 맞추세요,자동 충전은 {0}에서 결제됩니다. 포털에서 결제 카드를 맞추세요.,B10 (어미·마침표 통일),settings.billing.state.autoRefill.distinctCardCaption,1
+문장,2322,결제·요금제·사용량,"Monthly allowance used up, credits cover the rest",월간 제공량을 모두 사용했습니다. 이후에는 크레딧을 사용합니다,월간 제공량을 모두 사용했습니다. 이후에는 크레딧을 사용합니다.,B10 (어미·마침표 통일),settings.billing.state.usage.window.captionTopTierUsedUp,1
+문장,2323,결제·요금제·사용량,"Monthly allowance used up, other included models still work",월간 제공량을 모두 사용했습니다. 다른 기본 제공 모델은 계속 사용할 수 있습니다,월간 제공량을 모두 사용했습니다. 다른 기본 제공 모델은 계속 사용할 수 있습니다.,B10 (어미·마침표 통일),settings.billing.state.usage.window.captionTopTierUsedUpKeepGoingOff,1
+문장,2348,결제·요금제·사용량,Stripe is having trouble — try again in ~{0} min,Stripe에 문제가 있습니다 — 약 {0}분 후 다시 시도하세요,Stripe에 문제가 있습니다 — 약 {0}분 후 다시 시도하세요.,B10 (어미·마침표 통일),settings.billing.errors.stripeUnavailable.message,1
+문장,2349,결제·요금제·사용량,Stripe is having trouble — try again shortly,Stripe에 문제가 있습니다 — 잠시 후 다시 시도하세요,Stripe에 문제가 있습니다 — 잠시 후 다시 시도하세요.,B10 (어미·마침표 통일),settings.billing.errors.stripeUnavailable.message,1
+문장,2351,결제·요금제·사용량,Daily plan-change limit reached — try again tomorrow,오늘 요금제 변경 한도에 도달했습니다. 내일 다시 시도하세요,오늘 요금제 변경 한도에 도달했습니다. 내일 다시 시도하세요.,B10 (어미·마침표 통일),settings.billing.errors.upgradeCapExceeded.message,1
+문장,111,설치·첫 설정,Detecting machine authentication...,컴퓨터 인증 방식 확인 중...,컴퓨터 인증 방식 확인 중…,B7·B8 (말줄임표·따옴표),install.probing,1
+문장,146,설치·첫 설정,{0} connected. Picking a default model...,{0}에 연결되었습니다. 기본 모델 선택 중...,{0}에 연결되었습니다. 기본 모델 선택 중…,B7·B8 (말줄임표·따옴표),onboarding.connectedPicking,1
+문장,309,대화,"steer queued — arrives after next tool call: ""{0}""","추가 지시가 대기 중입니다. 다음 도구 호출 후 전달됩니다: ""{0}""",추가 지시가 대기 중입니다. 다음 도구 호출 후 전달됩니다: “{0}”,B7·B8 (말줄임표·따옴표),promptNotices.sessionCommands.steerQueued,1
+문장,369,대화,"No agent named ""{0}"". Available: {1}","""{0}"" 에이전트가 없습니다. 사용 가능: {1}",“{0}” 에이전트가 없습니다. 사용 가능: {1},B7·B8 (말줄임표·따옴표),desktop.noProfileNamed,1
+문장,584,입력창·명령,"Action started, waiting for status...",작업이 시작되었습니다. 상태 확인 중...,작업이 시작되었습니다. 상태 확인 중…,B7·B8 (말줄임표·따옴표),commandCenter.actionStartedWaiting,1
+문장,689,목표·작업 패널,Enter criterion text...,기준을 입력하세요...,기준을 입력하세요…,B7·B8 (말줄임표·따옴표),statusStack.control.addCriterionPlaceholder,1
+문장,848,에이전트,Empty SOUL.md — start writing the persona...,SOUL.md가 비어 있습니다. 페르소나를 작성하세요...,SOUL.md가 비어 있습니다. 페르소나를 작성하세요…,B7·B8 (말줄임표·따옴표),profiles.emptySoul,1
+문장,857,에이전트,"Sets a display name shown across the app. The internal ID stays ""default"".","앱 전체에 표시할 이름을 설정합니다. 내부 ID는 ""default""로 유지됩니다.",앱 전체에 표시할 이름을 설정합니다. 내부 ID는 “default”로 유지됩니다.,B7·B8 (말줄임표·따옴표),profiles.displayNameDesc,1
+문장,982,모델·제공업체,Loading API keys and credentials...,API 키와 인증 정보 불러오는 중...,API 키와 인증 정보 불러오는 중…,B7·B8 (말줄임표·따옴표),settings.keys.loading,1
+문장,1057,모델·제공업체,"Disconnect {0}? This runs ""{1}"" in the terminal to clear the credential.","{0} 연결을 해제할까요? 터미널에서 ""{1}"" 명령을 실행하여 인증 정보를 지웁니다.",{0} 연결을 해제할까요? 터미널에서 “{1}” 명령을 실행하여 인증 정보를 지웁니다.,B7·B8 (말줄임표·따옴표),settings.providers.removeTerminalConfirm,1
+문장,1250,스킬·도구,"""{0}"" is already installed","""{0}"" 스킬은 이미 설치되어 있습니다",“{0}” 스킬은 이미 설치되어 있습니다,B7·B8 (말줄임표·따옴표),skills.hub.alreadyInstalled,1
+문장,1541,루틴·웹훅,"Failed to turn ""{0}"" on","""{0}"" 웹훅을 켜지 못했습니다",“{0}” 웹훅을 켜지 못했습니다,B7·B8 (말줄임표·따옴표),webhooks.toggleFailed,1
+문장,1542,루틴·웹훅,"Failed to turn ""{0}"" off","""{0}"" 웹훅을 끄지 못했습니다",“{0}” 웹훅을 끄지 못했습니다,B7·B8 (말줄임표·따옴표),webhooks.toggleFailed,1
+문장,1544,루틴·웹훅,Webhooks enabled; restarting Hermes...,웹훅을 켰습니다. Hermes 다시 시작 중...,웹훅을 켰습니다. Hermes 다시 시작 중…,B7·B8 (말줄임표·따옴표),webhooks.enabledRestarting,1
+문장,1567,루틴·웹훅,"Run a prompt automatically on a schedule. Use cron syntax or a natural phrase like ""every 15 minutes"".","프롬프트가 자동으로 실행되도록 예약하세요. cron 표현식이나 ""every 15 minutes"" 같은 쉬운 영어 문구를 사용하세요.",프롬프트가 자동으로 실행되도록 예약하세요. cron 표현식이나 “every 15 minutes” 같은 쉬운 영어 문구를 사용하세요.,B7·B8 (말줄임표·따옴표),cron.createDesc,1
+문장,1568,루틴·웹훅,Summarize my unread Slack threads and email me the top 5...,읽지 않은 Slack 스레드를 요약하고 중요한 항목 5개를 이메일로 보내줘...,읽지 않은 Slack 스레드를 요약하고 중요한 항목 5개를 이메일로 보내줘…,B7·B8 (말줄임표·따옴표),cron.promptPlaceholder,1
+문장,1571,루틴·웹훅,"Cron expression, or phrases like ""every hour"" or ""weekdays at 9am"".","cron 표현식이나 ""every hour"", ""weekdays at 9am"" 같은 구문을 사용하세요.","cron 표현식이나 “every hour”, “weekdays at 9am” 같은 구문을 사용하세요.",B7·B8 (말줄임표·따옴표),cron.customHint,1
+문장,1948,음성,"The live voice says a short hello (""Hey, what can I do?"") as soon as a call connects.","통화가 연결되는 즉시 실시간 음성이 짧게 인사합니다(예: ""Hey, what can I do?"").","통화가 연결되는 즉시 실시간 음성이 짧게 인사합니다(예: “Hey, what can I do?”).",B7·B8 (말줄임표·따옴표),settings.fieldDescriptions.voice.greeting,1
+문장,1965,음성,"Spoken language code (e.g. en, pt-BR) or ""auto"" for auto-detection.","음성 언어 코드(예: en, pt-BR)입니다. 자동 감지는 ""auto""를 사용합니다.","음성 언어 코드(예: en, pt-BR)입니다. 자동 감지는 “auto”를 사용합니다.",B7·B8 (말줄임표·따옴표),settings.fieldDescriptions.tts.xai.language,1
+문장,2003,음성,"Say ""{0}"" to start","""{0}""이라고 말하면 시작합니다",“{0}”이라고 말하면 시작합니다,B7·B8 (말줄임표·따옴표),composer.wakeWordHint,1
+문장,2007,음성,"Wake word: ""{0}"" — listening","호출어: ""{0}"" — 듣는 중",호출어: “{0}” — 듣는 중,B7·B8 (말줄임표·따옴표),composer.wakeWordListening,1
+문장,2008,음성,"Wake word: ""{0}"" — paused during voice chat","호출어: ""{0}"" — 음성 대화 중 일시 중지됨",호출어: “{0}” — 음성 대화 중 일시 중지됨,B7·B8 (말줄임표·따옴표),composer.wakeWordPausedVoice,1
+문장,2194,파일·미리보기·브라우저,The agent is restarting the server...,에이전트가 서버를 다시 시작 중...,에이전트가 서버를 다시 시작 중…,B7·B8 (말줄임표·따옴표),preview.web.restarting,1
+문장,2238,로그인 정보·보안,"Say ""log into GitHub"" and the agent signs in for you. The first time it meets a sign-in page it asks you for the login right there; after that it just works. Passwords are encrypted on this machine and filled straight into the page — the model never sees them.","""GitHub에 로그인해 줘""라고 말하면 에이전트가 대신 로그인합니다. 처음 로그인 페이지를 만나면 그 자리에서 로그인 정보를 물어보고, 그다음부터는 알아서 처리합니다. 비밀번호는 이 컴퓨터에 암호화되어 저장되고 페이지에 바로 입력되므로 모델은 비밀번호를 볼 수 없습니다.","“GitHub에 로그인해 줘”라고 말하면 에이전트가 대신 로그인합니다. 처음 로그인 페이지를 만나면 그 자리에서 로그인 정보를 물어보고, 그다음부터는 알아서 처리합니다. 비밀번호는 이 컴퓨터에 암호화되어 저장되고 페이지에 바로 입력되므로 모델은 비밀번호를 볼 수 없습니다.",B7·B8 (말줄임표·따옴표),settings.vault.blurb,1
+문장,2253,로그인 정보·보안,"The ""setup key"" the site shows when you enable 2FA. With it saved, the agent generates the codes itself.","2단계 인증을 켤 때 사이트에서 보여 주는 ""설정 키""입니다. 저장해 두면 에이전트가 직접 인증 코드를 생성합니다.",2단계 인증을 켤 때 사이트에서 보여 주는 “설정 키”입니다. 저장해 두면 에이전트가 직접 인증 코드를 생성합니다.,B7·B8 (말줄임표·따옴표),settings.vault.otpHint,1
+문장,2255,로그인 정보·보안,"""{0}"" will be removed. This cannot be undone.","""{0}"" 항목이 삭제됩니다. 이 작업은 되돌릴 수 없습니다.",“{0}” 항목이 삭제됩니다. 이 작업은 되돌릴 수 없습니다.,B7·B8 (말줄임표·따옴표),settings.vault.deleteDescription,1
+문장,2541,백업·진단·오류,{0} started — tailing log...,{0} 작업을 시작했습니다. 로그 추적 중...,{0} 작업을 시작했습니다. 로그 추적 중…,B7·B8 (말줄임표·따옴표),commandCenter.maintenance.actionStarted,1
+짧은 문구,43,설치·첫 설정,Loading the desktop app...,데스크톱 앱을 불러오는 중...,데스크톱 앱을 불러오는 중…,B7·B8 (말줄임표·따옴표),boot.loadingDesktopHeadline,1
+짧은 문구,50,설치·첫 설정,Loading the web app...,웹앱을 불러오는 중...,웹앱을 불러오는 중…,B7·B8 (말줄임표·따옴표),boot.webapp.loadingHeadline,1
+짧은 문구,107,설치·첫 설정,Fetching installer manifest...,설치 명세 가져오는 중...,설치 명세 가져오는 중…,B7·B8 (말줄임표·따옴표),install.fetchingManifest,1
+짧은 문구,111,설치·첫 설정,Cancelling...,취소 중...,취소 중…,B7·B8 (말줄임표·따옴표),install.cancelling,1
+짧은 문구,118,설치·첫 설정,Looking up providers...,제공업체 확인 중...,제공업체 확인 중…,B7·B8 (말줄임표·따옴표),onboarding.lookingUpProviders,1
+짧은 문구,134,설치·첫 설정,Starting sign-in for {0}...,{0} 로그인 시작 중...,{0} 로그인 시작 중…,B7·B8 (말줄임표·따옴표),onboarding.startingSignIn,1
+짧은 문구,135,설치·첫 설정,Verifying your code with {0}...,{0}에서 코드 확인 중...,{0}에서 코드 확인 중…,B7·B8 (말줄임표·따옴표),onboarding.verifyingCode,1
+짧은 문구,241,대화,"queued: ""{0}""","대기열에 추가했습니다: ""{0}""",대기열에 추가했습니다: “{0}”,B7·B8 (말줄임표·따옴표),promptNotices.sessionCommands.queued,1
+짧은 문구,295,대화,Preparing audio...,오디오 준비 중...,오디오 준비 중…,B7·B8 (말줄임표·따옴표),assistant.thread.preparingAudio,1
+짧은 문구,611,입력창·명령,Search the VS Code Marketplace...,VS Code Marketplace 검색...,VS Code Marketplace 검색…,B7·B8 (말줄임표·따옴표),commandCenter.installTheme.placeholder,1
+짧은 문구,612,입력창·명령,Searching the Marketplace...,Marketplace 검색 중...,Marketplace 검색 중…,B7·B8 (말줄임표·따옴표),commandCenter.installTheme.loading,1
+짧은 문구,613,입력창·명령,Installing...,설치 중...,설치 중…,B7·B8 (말줄임표·따옴표),commandCenter.installTheme.installing 외 1개,2
+짧은 문구,631,입력창·명령,Refreshing...,새로고침 중...,새로고침 중…,B7·B8 (말줄임표·따옴표),commandCenter.refreshing,1
+짧은 문구,644,입력창·명령,Loading status...,상태 불러오는 중...,상태 불러오는 중…,B7·B8 (말줄임표·따옴표),commandCenter.loadingStatus,1
+짧은 문구,651,입력창·명령,Loading usage...,사용량 불러오는 중...,사용량 불러오는 중…,B7·B8 (말줄임표·따옴표),commandCenter.loadingUsage,1
+짧은 문구,660,입력창·명령,Search log lines...,로그 줄 검색...,로그 줄 검색…,B7·B8 (말줄임표·따옴표),commandCenter.logSearchPlaceholder,1
+짧은 문구,663,입력창·명령,Starting Hermes...,Hermes 시작 중...,Hermes 시작 중…,B7·B8 (말줄임표·따옴표),composer.placeholderStarting,1
+짧은 문구,873,사이드바·프로젝트·라이브러리,Search library...,라이브러리 검색...,라이브러리 검색…,B7·B8 (말줄임표·따옴표),artifacts.search,1
+짧은 문구,1124,에이전트,Search agents...,에이전트 검색...,에이전트 검색…,B7·B8 (말줄임표·따옴표),profiles.search,1
+짧은 문구,1125,에이전트,Loading agents...,에이전트 불러오는 중...,에이전트 불러오는 중…,B7·B8 (말줄임표·따옴표),profiles.loading,1
+짧은 문구,1174,에이전트,Copying...,복사 중...,복사 중…,B7·B8 (말줄임표·따옴표),profiles.copying,1
+짧은 문구,1181,에이전트,Loading SOUL.md...,SOUL.md 불러오는 중...,SOUL.md 불러오는 중…,B7·B8 (말줄임표·따옴표),profiles.loadingSoul,1
+짧은 문구,1182,에이전트,Saving...,저장 중...,저장 중…,B7·B8 (말줄임표·따옴표),profiles.saving 외 2개,3
+짧은 문구,1187,에이전트,Creating...,만드는 중...,만드는 중…,B7·B8 (말줄임표·따옴표),profiles.creating 외 1개,2
+짧은 문구,1192,에이전트,Renaming...,이름 변경 중...,이름 변경 중…,B7·B8 (말줄임표·따옴표),profiles.renaming,1
+짧은 문구,1382,모델·제공업체,Loading model configuration...,모델 설정 불러오는 중...,모델 설정 불러오는 중…,B7·B8 (말줄임표·따옴표),settings.model.loading,1
+짧은 문구,1384,모델·제공업체,Applying...,적용 중...,적용 중…,B7·B8 (말줄임표·따옴표),settings.model.applying,1
+짧은 문구,1392,모델·제공업체,Restarting backend...,백엔드 다시 시작 중...,백엔드 다시 시작 중…,B7·B8 (말줄임표·따옴표),settings.model.restartingBackend,1
+짧은 문구,1429,모델·제공업체,Custom provider...,사용자 지정 제공업체...,사용자 지정 제공업체…,B7·B8 (말줄임표·따옴표),settings.model.subagents.customProvider,1
+짧은 문구,1469,모델·제공업체,Loading providers...,제공업체 불러오는 중...,제공업체 불러오는 중…,B7·B8 (말줄임표·따옴표),settings.providers.loading,1
+짧은 문구,1475,모델·제공업체,Filter providers and models...,제공업체 및 모델 필터링...,제공업체 및 모델 필터링…,B7·B8 (말줄임표·따옴표),modelPicker.search,1
+짧은 문구,1696,스킬·도구,Loading model catalog...,모델 카탈로그 불러오는 중...,모델 카탈로그 불러오는 중…,B7·B8 (말줄임표·따옴표),settings.toolsets.loadingModels,1
+짧은 문구,1714,스킬·도구,Search skills...,스킬 검색...,스킬 검색…,B7·B8 (말줄임표·따옴표),skills.searchSkills,1
+짧은 문구,1715,스킬·도구,Search tools...,도구 검색...,도구 검색…,B7·B8 (말줄임표·따옴표),skills.searchToolsets,1
+짧은 문구,1718,스킬·도구,Loading capabilities...,기능 불러오는 중...,기능 불러오는 중…,B7·B8 (말줄임표·따옴표),skills.loading,1
+짧은 문구,1746,스킬·도구,Searching...,검색 중...,검색 중…,B7·B8 (말줄임표·따옴표),skills.hub.searching,1
+짧은 문구,1747,스킬·도구,Connecting to skill hubs...,스킬 허브 연결 중...,스킬 허브 연결 중…,B7·B8 (말줄임표·따옴표),skills.hub.connectingHubs,1
+짧은 문구,1753,스킬·도구,Uninstalling...,제거 중...,제거 중…,B7·B8 (말줄임표·따옴표),skills.hub.uninstalling,1
+짧은 문구,1755,스킬·도구,Updating...,업데이트 중...,업데이트 중…,B7·B8 (말줄임표·따옴표),skills.hub.updating,1
+짧은 문구,1757,스킬·도구,Scanning...,검사 중...,검사 중…,B7·B8 (말줄임표·따옴표),skills.hub.scanning,1
+짧은 문구,1767,스킬·도구,Installing {0}...,{0} 설치 중...,{0} 설치 중…,B7·B8 (말줄임표·따옴표),skills.hub.installStarted,1
+짧은 문구,1768,스킬·도구,Uninstalling {0}...,{0} 제거 중...,{0} 제거 중…,B7·B8 (말줄임표·따옴표),skills.hub.uninstallStarted,1
+짧은 문구,1769,스킬·도구,Updating installed skills...,설치된 스킬 업데이트 중...,설치된 스킬 업데이트 중…,B7·B8 (말줄임표·따옴표),skills.hub.updateStarted,1
+짧은 문구,1978,커넥터·MCP,Loading MCP servers...,MCP 서버 불러오는 중...,MCP 서버 불러오는 중…,B7·B8 (말줄임표·따옴표),settings.mcp.loading,1
+짧은 문구,2108,루틴·웹훅,Search webhooks...,웹훅 검색...,웹훅 검색…,B7·B8 (말줄임표·따옴표),webhooks.search,1
+짧은 문구,2109,루틴·웹훅,Loading webhooks...,웹훅 불러오는 중...,웹훅 불러오는 중…,B7·B8 (말줄임표·따옴표),webhooks.loading,1
+짧은 문구,2113,루틴·웹훅,Enabling...,켜는 중...,켜는 중…,B7·B8 (말줄임표·따옴표),webhooks.enabling,1
+짧은 문구,2114,루틴·웹훅,"Enabled: ""{0}""","켜짐: ""{0}""",켜짐: “{0}”,B7·B8 (말줄임표·따옴표),webhooks.enabled,1
+짧은 문구,2115,루틴·웹훅,"Disabled: ""{0}""","꺼짐: ""{0}""",꺼짐: “{0}”,B7·B8 (말줄임표·따옴표),webhooks.disabled,1
+짧은 문구,2117,루틴·웹훅,Deleting...,삭제 중...,삭제 중…,B7·B8 (말줄임표·따옴표),webhooks.deleting 외 2개,3
+짧은 문구,2120,루틴·웹훅,"Failed to delete ""{0}""","""{0}"" 웹훅을 삭제하지 못했습니다",“{0}” 웹훅을 삭제하지 못했습니다,B7·B8 (말줄임표·따옴표),webhooks.deleteFailed,1
+짧은 문구,2122,루틴·웹훅,Restarting Hermes...,Hermes 다시 시작 중...,Hermes 다시 시작 중…,B7·B8 (말줄임표·따옴표),webhooks.restarting,1
+짧은 문구,2123,루틴·웹훅,Restarting...,다시 시작 중...,다시 시작 중…,B7·B8 (말줄임표·따옴표),webhooks.restartingGateway,1
+짧은 문구,2148,루틴·웹훅,Search routines...,루틴 검색...,루틴 검색…,B7·B8 (말줄임표·따옴표),cron.search,1
+짧은 문구,2149,루틴·웹훅,Loading routines...,루틴 불러오는 중...,루틴 불러오는 중…,B7·B8 (말줄임표·따옴표),cron.loading,1
+짧은 문구,2214,루틴·웹훅,Scheduling...,예약 중...,예약 중…,B7·B8 (말줄임표·따옴표),cron.blueprints.scheduling,1
+짧은 문구,2215,루틴·웹훅,Loading blueprints...,템플릿 불러오는 중...,템플릿 불러오는 중…,B7·B8 (말줄임표·따옴표),cron.blueprints.loading,1
+짧은 문구,2288,메시징,Search messaging...,메시징 검색...,메시징 검색…,B7·B8 (말줄임표·따옴표),messaging.search,1
+짧은 문구,2290,메시징,Loading messaging platforms...,메시징 플랫폼 불러오는 중...,메시징 플랫폼 불러오는 중…,B7·B8 (말줄임표·따옴표),messaging.loading,1
+짧은 문구,2316,메시징,Approving...,승인 중...,승인 중…,B7·B8 (말줄임표·따옴표),messaging.approving,1
+짧은 문구,2317,메시징,Revoking...,권한 취소 중...,권한 취소 중…,B7·B8 (말줄임표·따옴표),messaging.revoking,1
+짧은 문구,2413,컴퓨터·연결,Loading machine settings...,컴퓨터 설정 불러오는 중...,컴퓨터 설정 불러오는 중…,B7·B8 (말줄임표·따옴표),settings.gateway.loading,1
+짧은 문구,2602,음성,"Wake word ""{0}""","호출어 ""{0}""",호출어 “{0}”,B7·B8 (말줄임표·따옴표),composer.wakeWord,1
+짧은 문구,2604,음성,"Wake word: ""{0}"" — off","호출어: ""{0}"" — 꺼짐",호출어: “{0}” — 꺼짐,B7·B8 (말줄임표·따옴표),composer.wakeWordOff,1
+짧은 문구,2805,화면 모양·창,"Plugin ""{0}"" disabled","""{0}"" 플러그인 꺼짐",“{0}” 플러그인 꺼짐,B7·B8 (말줄임표·따옴표),zones.pluginDisabled,1
+짧은 문구,2903,파일·미리보기·브라우저,Opening...,여는 중...,여는 중…,B7·B8 (말줄임표·따옴표),preview.opening,1
+짧은 문구,2943,파일·미리보기·브라우저,Add a comment...,댓글 추가...,댓글 추가…,B7·B8 (말줄임표·따옴표),preview.web.commentPlaceholder,1
+짧은 문구,3243,백업·진단·오류,Sending to Nous...,Nous에 보내는 중...,Nous에 보내는 중…,B7·B8 (말줄임표·따옴표),commandCenter.maintenance.debugShareRunning,1
+짧은 문구,3262,백업·진단·오류,Running...,실행 중...,실행 중…,B7·B8 (말줄임표·따옴표),commandCenter.maintenance.running,1
+짧은 문구,3502,설정 항목 설명,Loading Hermes configuration...,Hermes 설정 불러오는 중...,Hermes 설정 불러오는 중…,B7·B8 (말줄임표·따옴표),settings.config.loading,1
+짧은 문구,3561,설정 화면 안내,Search settings...,설정 검색...,설정 검색…,B7·B8 (말줄임표·따옴표),settings.searchPlaceholder.config,1
+짧은 문구,3562,설정 화면 안내,Machine connection...,컴퓨터 연결...,컴퓨터 연결…,B7·B8 (말줄임표·따옴표),settings.searchPlaceholder.gateway,1
+짧은 문구,3563,설정 화면 안내,Search API keys...,API 키 검색...,API 키 검색…,B7·B8 (말줄임표·따옴표),settings.searchPlaceholder.keys,1
+짧은 문구,3564,설정 화면 안내,Search MCP servers...,MCP 서버 검색...,MCP 서버 검색…,B7·B8 (말줄임표·따옴표),settings.searchPlaceholder.mcp,1
+짧은 문구,3565,설정 화면 안내,Search archived chats...,보관된 대화 검색...,보관된 대화 검색…,B7·B8 (말줄임표·따옴표),settings.searchPlaceholder.sessions,1
+문장,74,설치·첫 설정,This bundled install can’t repair itself from inside the app — reinstall the app to restore its backend.,내장 설치본은 앱 안에서 스스로 복구할 수 없습니다. 앱을 다시 설치해 백엔드를 복원하세요.,내장 설치본은 앱 안에서 자체 복구할 수 없습니다. 앱을 다시 설치해 백엔드를 복원하세요.,표현·어투 다듬기,boot.failure.bundledReinstallHint,1
+문장,151,설치·첫 설정,Authorize Hermes there.,해당 페이지에서 Hermes를 인증하세요.,해당 페이지에서 Hermes 권한을 허용하세요.,표현·어투 다듬기,onboarding.authorizeThere,1
+문장,373,대화,Regenerate failed,다시 생성하지 못했습니다,다시 생성 실패,표현·어투 다듬기,desktop.regenerateFailed,1
+문장,379,대화,"Too many agents are running at once for this computer's limit. Raise the limit in Settings → Advanced, or wait for one to finish and retry.","이 컴퓨터의 한도보다 많은 에이전트가 동시에 실행 중입니다. 설정 → 고급에서 한도를 높이거나, 실행 중인 에이전트가 끝난 뒤 다시 시도하세요.","이 컴퓨터의 동시 실행 한도에 도달해 더 많은 에이전트를 실행할 수 없습니다. 설정 → 고급에서 한도를 높이거나, 실행 중인 에이전트가 끝난 뒤 다시 시도하세요.",표현·어투 다듬기,desktop.poolSlotTimeoutBody,1
+문장,404,대화,Branched from [chat title],분기 원본: [대화 제목],분기 원본:,표현·어투 다듬기,redesign.portalBranch.branchedFrom.before,1
+문장,419,대화 오류 안내,"Hermes hit an internal problem starting this reply. Send your message again; if it keeps happening, send diagnostics.","응답을 시작하는 중 Hermes 내부 문제가 발생했습니다. 메시지를 다시 보내고, 문제가 계속되면 진단 정보를 보내 주세요.","응답을 시작하는 중 Hermes 내부 문제가 발생했습니다. 메시지를 다시 보내고, 문제가 계속되면 진단 정보를 보내세요.",표현·어투 다듬기,assistant.thread.errorLayerBodies.gateway 외 1개,2
+문장,471,대화 오류 안내,"Something went wrong handling the reply. Retry; if it happens again, send diagnostics from the details.","응답을 처리하는 중 문제가 발생했습니다. 다시 시도하고, 같은 문제가 반복되면 세부 정보에서 진단 정보를 보내 주세요.","응답을 처리하는 중 문제가 발생했습니다. 다시 시도하고, 같은 문제가 반복되면 세부 정보에서 진단 정보를 보내세요.",표현·어투 다듬기,assistant.thread.errorCodes.loop_error.body,1
+문장,649,입력창·명령,Show token usage and rate limits; `reset` redeems a banked Codex limit reset,"토큰 사용량과 요청 한도 표시, `reset`은 적립된 Codex 한도 초기화 사용","토큰 사용량과 요청 한도 표시, `reset`으로 적립된 Codex 한도 초기화 적용",표현·어투 다듬기,composer.commandDescs./usage,1
+문장,658,입력창·명령,"Include the full URL, e.g. https://…",전체 URL을 입력하세요. 예: https://…,전체 URL을 입력하세요. 예:,표현·어투 다듬기,composer.urlHintPre,1
+문장,699,목표·작업 패널,due — waiting for idle,실행 시각 도달 — 대화가 쉴 때까지 대기 중,실행 시각 도달 — 진행 중인 작업이 끝날 때까지 대기 중,표현·어투 다듬기,statusStack.control.dueWaitingForIdle,1
+문장,743,사이드바·프로젝트·라이브러리,That project has no folder to move into,이 프로젝트에는 이동할 폴더가 없습니다,해당 프로젝트에는 이동할 폴더가 없습니다,표현·어투 다듬기,sidebar.projects.moveNoFolder,1
+문장,880,에이전트,"Organize agents under a heading, like Clients. After you create it, use an agent's menu to move it here.",'고객'처럼 제목을 붙여 에이전트를 묶어 정리합니다. 만든 뒤 에이전트 메뉴에서 이 섹션으로 옮기세요.,“고객”처럼 제목을 붙여 에이전트를 묶어 정리합니다. 만든 뒤 에이전트 메뉴에서 이 섹션으로 옮기세요.,표현·어투 다듬기,redesign.agentDirectory.sectionDialog.helper,1
+문장,1127,로컬 모델,Running entirely in GPU memory at this context window — full speed.,현재 컨텍스트 창에서 GPU 메모리만으로 최대 속도로 실행됩니다.,현재 컨텍스트 창에서 GPU 메모리만 사용해 최대 속도로 실행됩니다.,표현·어투 다듬기,settings.localModels.placementResidentTip,1
+문장,1186,스킬·도구,{0} sign-in did not complete,{0} 로그인이 완료되지 않았습니다,{0} 로그인을 완료하지 못했습니다,표현·어투 다듬기,settings.toolsets.oauthAuthFailed,1
+문장,1189,스킬·도구,Installed. Re-run setup only if something is broken.,설치되어 있습니다. 문제가 있을 때만 다시 설정하세요.,설치되어 있습니다. 문제가 있을 때만 설정을 다시 실행하세요.,표현·어투 다듬기,settings.toolsets.postSetupInstalledHint,1
+문장,1294,플러그인,"This package's desktop half is on the remote backend's disk, which this app cannot read. To use it here, run Install from Git with the package's repo URL and the Desktop target checked — that clones the desktop half onto this machine.",이 패키지의 데스크톱 구성 요소는 원격 백엔드의 디스크에 있어 이 앱에서 읽을 수 없습니다. 여기서 사용하려면 패키지의 저장소 URL로 Git에서 설치를 실행하고 데스크톱 대상을 선택하세요. 그러면 데스크톱 구성 요소가 이 컴퓨터에 클론됩니다.,이 패키지의 데스크톱 구성 요소는 원격 백엔드의 디스크에 있어 이 앱에서 읽을 수 없습니다. 여기서 사용하려면 패키지의 저장소 URL로 'Git에서 설치'를 실행하고 '데스크톱' 대상을 선택하세요. 그러면 데스크톱 구성 요소가 이 컴퓨터에 클론됩니다.,표현·어투 다듬기,skills.plugins.desktopHalfRemoteTip,1
+문장,1364,커넥터·MCP,Connecting is optional. Only authorize the apps you want the agent to use.,연결은 선택 사항입니다. 에이전트가 사용할 앱만 인증하세요.,연결은 선택 사항입니다. 에이전트가 사용할 앱만 권한을 허용하세요.,표현·어투 다듬기,connectors.disclaimer,1
+문장,1446,커넥터·MCP,{0} MCP failed its health check.,{0} MCP 상태를 확인하지 못했습니다.,{0} MCP가 상태 점검을 통과하지 못했습니다.,표현·어투 다듬기,notifications.mcp.errorMessage,1
+문장,1557,루틴·웹훅,What to do with runs missed while Hermes was not running.,Hermes가 실행되지 않는 동안 놓친 실행을 어떻게 처리할지 정합니다.,Hermes가 실행 중이 아닐 때 놓친 실행을 어떻게 처리할지 정합니다.,표현·어투 다듬기,cron.control.catchUpHint 외 1개,2
+문장,1582,루틴·웹훅,"Let an agent do something on its own at the times you choose, and send you the results.",정한 시간에 에이전트가 스스로 일하고 결과를 보내 주도록 하세요.,원하는 시간에 에이전트가 알아서 작업을 처리하고 결과를 보내 주도록 설정하세요.,표현·어투 다듬기,redesign.routines.emptyDescription,1
+문장,1617,루틴·웹훅,"{0} is back, but couldn’t be resumed. It’s paused.",{0} 루틴을 되살렸지만 재개하지 못했습니다. 일시 중지된 상태입니다.,{0} 루틴을 복원했지만 재개하지 못했습니다. 일시 중지된 상태입니다.,표현·어투 다듬기,redesign.routines.undoFailed,1
+문장,1769,컴퓨터·연결,Restarting Hermes to start the web app.,웹앱을 시작하도록 Hermes를 다시 시작 중입니다.,웹앱을 시작하려고 Hermes를 다시 시작 중입니다.,표현·어투 다듬기,settings.gateway.webAccess.startStages.restarting,1
+문장,1975,음성,"Show text while you speak (OpenAI, xAI, ElevenLabs). Falls back to the recording on any failure.","말하는 동안 텍스트를 표시합니다(OpenAI, xAI, ElevenLabs). 실패하면 녹음본으로 대체합니다.","말하는 동안 텍스트를 표시합니다(OpenAI, xAI, ElevenLabs). 실패하면 녹음본 변환으로 대체합니다.",표현·어투 다듬기,settings.fieldDescriptions.stt.streaming,1
+문장,1982,음성,"Live voices run on your subscription sign-in, your own API key or (GPT-Live) your Nous account. Under Auto your own sign-in goes first, then your API key, then Nous credits, each used when the one before can't take the call.","실시간 음성은 구독 로그인, 직접 발급받은 API 키 또는 Nous 계정(GPT-Live만)으로 실행됩니다. 자동에서는 구독 로그인, API 키, Nous 크레딧 순으로 쓰며, 앞의 방식으로 통화할 수 없을 때 다음으로 넘어갑니다.","실시간 음성은 구독 로그인, 직접 발급받은 API 키 또는 Nous 계정(GPT-Live 전용)으로 실행됩니다. '자동'에서는 구독 로그인, API 키, Nous 크레딧 순으로 쓰며, 앞의 방식으로 통화할 수 없을 때 다음으로 넘어갑니다.",표현·어투 다듬기,composer.voiceAccessDescription,1
+문장,1998,음성,Auto (best live voice with a key),자동(키가 있는 실시간 음성 중 가장 좋은 것),자동(키가 있는 최적의 실시간 음성),표현·어투 다듬기,composer.voiceEngineAuto,1
+문장,2108,화면 모양·창,Set by Simple mode. A change here lasts for this session; switch to Advanced to make it yours.,간단 모드가 정한 값입니다. 여기서 바꾸면 이 세션에만 적용됩니다. 계속 유지하려면 고급 모드로 전환하세요.,간단 모드에서 설정한 값입니다. 여기서 바꾸면 이 세션에만 적용됩니다. 계속 유지하려면 고급 모드로 전환하세요.,표현·어투 다듬기,interfaceMode.sessionNote,1
+문장,2333,결제·요금제·사용량,{0} Reconnect from Settings → Machines to re-authorize this device.,{0} 설정 → 컴퓨터에서 다시 연결하여 이 기기를 재인증하세요.,{0} 설정 → 컴퓨터에서 다시 연결하여 이 기기의 권한을 다시 허용하세요.,표현·어투 다듬기,settings.billing.errors.remoteSpendingReconnect,1
+문장,2430,업데이트,Hermes will close and Windows will finish the update. Hermes will reopen when it’s done — you don’t need to do anything.,Hermes가 종료되고 Windows가 업데이트를 마칩니다. 완료되면 Hermes가 다시 열리니 따로 하실 일은 없습니다.,Hermes가 종료되고 Windows가 업데이트를 마칩니다. 완료되면 Hermes가 다시 열리니 따로 할 일은 없습니다.,표현·어투 다듬기,updates.applyingBodyAppInstaller,1
+문장,2523,백업·진단·오류,"{0} routines came over paused on {1}, so each still runs only here. When you're ready, move them on the Routines page: pause here, resume there.","루틴 {0}개가 {1}에 일시 중지된 상태로 옮겨져, 지금은 여기서만 실행됩니다. 준비되면 루틴 페이지에서 옮기세요. 여기서는 일시 중지하고 그쪽에서 재개하면 됩니다.","루틴 {0}개가 {1}에 일시 중지된 상태로 복사되어, 지금은 여기서만 실행됩니다. 준비되면 루틴 페이지에서 전환하세요. 여기서는 일시 중지하고 해당 환경에서 재개하면 됩니다.",표현·어투 다듬기,settings.backup.routinesPaused,1
+문장,2559,알림·팁·단축키,Backend out of date,백엔드 업데이트가 필요합니다,백엔드 업데이트 필요,표현·어투 다듬기,notifications.backendOutOfDateTitle,1
+문장,2587,알림·팁·단축키,Approval needed,승인이 필요합니다,승인 필요,표현·어투 다듬기,notifications.native.approvalTitle,1
+문장,2590,알림·팁·단축키,Input needed,입력이 필요합니다,입력 필요,표현·어투 다듬기,notifications.native.inputTitle,1
+문장,2591,알림·팁·단축키,The agent is waiting for your response.,에이전트가 입력을 기다리고 있습니다.,에이전트가 응답을 기다리고 있습니다.,표현·어투 다듬기,notifications.native.inputBody,1
+문장,2592,알림·팁·단축키,Message complete.,메시지가 완료되었습니다.,응답이 완료되었습니다.,표현·어투 다듬기,notifications.native.turnDoneBody,1
+문장,2641,알림·팁·단축키,Starting the shortcut listener. It is not ready yet.,단축키 감지 시작 중입니다. 아직 사용할 수 없습니다.,단축키 감지를 시작 중입니다. 아직 사용할 수 없습니다.,표현·어투 다듬기,settings.screenshot.starting,1
+문장,2776,설정 화면 안내,Every agent on this device and the machines you connect. Open one to see and change its settings.,"이 기기, 그리고 연결한 컴퓨터에 있는 모든 에이전트입니다. 에이전트를 열면 설정을 보고 바꿀 수 있습니다.",이 기기와 연결한 컴퓨터에 있는 모든 에이전트입니다. 에이전트를 열면 설정을 보고 바꿀 수 있습니다.,표현·어투 다듬기,redesign.pageFrame.agentsDescription,1
+문장,2787,설정 화면 안내,"Where your agents run, and whether Hermes is running well there.",에이전트가 실행되는 곳과 그곳에서 Hermes가 잘 실행되는지 확인합니다.,에이전트가 실행되는 곳과 Hermes의 작동 상태를 확인합니다.,표현·어투 다듬기,redesign.settingsHome.sections.computers.description,1
+문장,2792,설정 화면 안내,Manage the accounts and API keys the active agent uses to access AI models.,현재 에이전트가 AI 모델에 접근할 때 쓰는 계정과 API 키를 관리합니다.,현재 에이전트가 AI 모델에 접근할 때 쓰는 계정과 API 키 관리,표현·어투 다듬기,redesign.settingsHome.rows.providers,1
+짧은 문구,155,설치·첫 설정,Add another {0} account,{0} 계정 추가,다른 {0} 계정 추가,표현·어투 다듬기,onboarding.cliSignIn.addAccount,1
+짧은 문구,1054,사이드바·프로젝트·라이브러리,Made for you,만들어 드린 항목,에이전트가 만든 항목,표현·어투 다듬기,redesign.chatItems.madeForYou,1
+짧은 문구,1212,에이전트,Extend Hermes with plugins,플러그인으로 Hermes 확장하기,플러그인으로 Hermes를 확장하세요,표현·어투 다듬기,redesign.agentCapability.plugins.bannerTitle,1
+짧은 문구,2286,메시징,{0} installed,{0} 설치됨,{0} 플러그인을 설치했습니다,표현·어투 다듬기,messaging.catalog.installed,1
+짧은 문구,3606,설정 화면 안내,Less common alerts,자주 쓰지 않는 알림,자주 발생하지 않는 알림,표현·어투 다듬기,redesign.settingsPages.notifications.advancedDesc,1
+문장,1040,모델·제공업체,A larger context window for this route only; uses more of your plan per turn.,이 라우트에만 적용되는 더 큰 컨텍스트 창입니다. 턴마다 요금제 사용량을 더 많이 씁니다.,이 라우트에만 적용되는 더 큰 컨텍스트 창입니다. 응답마다 요금제 사용량을 더 많이 씁니다.,0.4.10~0.4.11 반영,settings.model.subagents.routing.contextHint,1
+문장,1520,메모리,Not active yet: chats keep using {0} until this choice is saved.,아직 활성 상태가 아닙니다. 이 선택을 저장하기 전까지 대화에서는 기존 설정({0})을 계속 사용합니다.,아직 적용되지 않았습니다. 이 선택을 저장하기 전까지 대화에서는 기존 설정({0})을 계속 사용합니다.,0.4.10~0.4.11 반영,settings.memoryLayers.selectedDesc,1
+문장,2518,백업·진단·오류,"Messaging bots (Telegram, Discord…) come over switched off on {0}, so this computer keeps answering. Switch them over on the Messaging page when you're ready.","메시징 봇(Telegram, Discord 등)은 꺼진 상태로, 루틴은 일시 중지된 상태로 {0}에 옮겨지므로 이 컴퓨터가 계속 응답합니다. 준비되면 메시징 페이지에서 전환하세요. 로그인은 그쪽에서 다시 해야 할 수 있습니다.","메시징 봇(Telegram, Discord 등)은 꺼진 상태로, 루틴은 일시 중지된 상태로 {0}에 복사되므로 이 컴퓨터가 계속 응답합니다. 준비되면 메시징 페이지에서 전환하세요. 로그인은 해당 환경에서 다시 해야 할 수 있습니다.",0.4.10~0.4.11 반영,settings.backup.botNote,1
+문장,2879,백업·진단·오류,"You are signed in to Nous Portal. Allow this Hermes to open your Hermes Cloud machines once, and they show here.",Nous Portal에 로그인되어 있습니다. 이 Hermes가 Hermes Cloud 컴퓨터를 열 수 있도록 한 번만 허용하면 여기에 표시됩니다.,Nous Portal에 로그인되어 있습니다. Hermes가 Hermes Cloud 컴퓨터에 접근할 수 있도록 한 번만 허용하면 여기에 표시됩니다.,0.4.10~0.4.11 반영,settings.backup.allowAccessHelp,1
+문장,2882,백업·진단·오류,"Always on: your agents keep working, answering and running routines when this computer is asleep or off.","항상 실행: 이 컴퓨터가 절전 상태이거나 꺼져 있어도 에이전트가 계속 작업하고, 응답하고, 루틴을 실행합니다.",항상 실행: 이 컴퓨터가 절전 모드이거나 꺼져 있어도 에이전트가 계속 작업하고 응답하며 루틴을 실행합니다.,0.4.10~0.4.11 반영,settings.backup.pitchPoints,1
+문장,2883,백업·진단·오류,"Seamless on the mobile app: chat with the same agents, history included, from your phone.",모바일 앱에서도 그대로: 휴대폰에서 같은 에이전트와 지난 대화까지 이어서 대화할 수 있습니다.,모바일 앱에서도 그대로: 휴대폰에서도 같은 에이전트와 지난 기록을 이어서 대화할 수 있습니다.,0.4.10~0.4.11 반영,settings.backup.pitchPoints,1
+짧은 문구,1039,사이드바·프로젝트·라이브러리,Tasks completed,완료한 할 일,완료된 할 일,0.4.10~0.4.11 반영,sidebar.row.todoProgress,1
+짧은 문구,1671,스킬·도구,Failed to save {0},{0} 설정 저장 실패,{0} 설정을 저장하지 못했습니다,0.4.10~0.4.11 반영,settings.toolsets.failedSave 외 1개,2
+짧은 문구,1728,스킬·도구,Failed to update {0},{0} 설정 변경 실패,{0} 설정을 변경하지 못했습니다,0.4.10~0.4.11 반영,skills.failedToUpdate 외 1개,2
+짧은 문구,2308,메시징,{0} enabled,{0} 켜짐,{0} 플랫폼을 켰습니다,0.4.10~0.4.11 반영,messaging.platformEnabled,1
+짧은 문구,2309,메시징,{0} disabled,{0} 꺼짐,{0} 플랫폼을 껐습니다,0.4.10~0.4.11 반영,messaging.platformDisabled,1
