@@ -179,7 +179,14 @@ const RETIRED = [
   { word: /경과/, use: '지남 (elapsed)' },
   { word: /새 대화에 적용/, use: '새 대화부터 적용됩니다 (applies to new chats)' },
   { word: /(?:^|[.?!] )되돌릴 수 없습니다/m, use: '이 작업은 되돌릴 수 없습니다 (This cannot be undone)' },
-  { word: /^(?:이름|프롬프트|일정|프롬프트와 일정)[이가] 필요합니다/m, use: '이름을 입력하세요 (an empty field that is required)' }
+  { word: /^(?:이름|프롬프트|일정|프롬프트와 일정)[이가] 필요합니다/m, use: '이름을 입력하세요 (an empty field that is required)' },
+  // Replaced in 0.4.12, after the full glossary, string and real-code context audit.
+  { word: /토글/, use: '스위치, 버튼 (a UI toggle control)' },
+  { word: /대화 ?상자/, use: '창 (a dialog window)' },
+  { word: /터미널 백엔드/, use: '실행 백엔드 (execution/terminal backend)' },
+  { word: /페이로드/, use: '데이터 (webhook payload)' },
+  { word: /마스코트/, use: '펫 (petdex mascot/pet)' },
+  { word: /야간 (?:Canary )?미리보기 빌드/, use: '일일 미리보기 빌드 (nightly preview build)' }
 ];
 
 test('terms: a replaced word does not come back', () => {

@@ -4,6 +4,39 @@ Changes to hermes-lang-ko-plus by version, newest first. Installation and usage 
 
 한국어: [CHANGELOG.md](CHANGELOG.md)
 
+## 0.4.12 (2026-12-21)
+
+Updated for Hermes Agent 1.0.8 (18 new strings, 3 runtime-read SSH agent-tools strings, and 3 changed disclosures), plus a full glossary (845 lines), full catalog, and Hermes 1.0.8 UI source-code audit done with Gemini Neon(High) (22 YAML strings added, 295 revised, 1 moved to the Desktop half, 7 script updates).
+
+**Changed**
+
+- **Hermes 1.0.8 (and main `02b8f33`) additions and meaning updates**
+  - Added 18 new strings: detached-worker pause banner (`composer.worker*`, 9), `desktop.chatUpdatesPaused`, Hermes Mobile announcement (`redesign.discovery.mobileApp.*`, 5), and goal actions (`statusStack.control.{copyGoal,editGoal,stopGoal}`, 3).
+  - Added 3 runtime-read `redesign.sshAgentTools.{toggleTitle,toggleDesc,rowBadge}` strings omitted from Hermes 1.0.8's key export so the SSH connection editor and row badge appear in Korean.
+  - Updated `settings.vault.sources.unlockedDesc` for Hermes 1.0.8's unlock lifetime (stays unlocked until Lock or Hermes stops, instead of 30-minute idle timeout), and updated `redesign.usageStats.dialog.sending` and `sharedMetrics.collectedNames` for daily layout metrics disclosure.
+- **Context and runtime-join bugs found by checking Hermes 1.0.8 UI source code**
+  - `composer.queueSendNext`: "다음 차례로 보내기" → "중지하고 바로 보내기" (actual handler calls `session.interrupt` to cancel the active run immediately).
+  - `composer.commandDescs./queue`, `/save`, `/timestamps`: aligned with Desktop's actual slash-command behavior (Desktop `/queue` does not support `list/edit/rm/move/clear`).
+  - `settings.model.moaEnabled`: "켜짐" → "사용" (static label beside the switch, previously still read "on" even when switched off).
+  - Runtime joins & fragments: fixed `connectorsPage.dialog.usesPerMonth` / `tokensPerCall` ("회 / 30일", "토큰 / 호출"), `updates.justNowSuffix` (" · 확인 완료", preventing "방금 · 방금"), `redesign.connections.sheet.disconnectFailed` / `removeFailed`, added missing `profiles.renameDescSuffix`, and tidied `cron.deleteDescPrefix/Suffix` and `composer.helpFooter`.
+  - Context corrections: `desktop.slashCommandIgnoredTitle/Body`, `install.setupChoiceDescLocal`, `freeTier.setupFailed.locked`, `settings.gateway.userDevice.description`, concise `sendDiagnostics.uploadIdFallback` for its narrow truncated code slot, and `statusStack.coding.detached` ("HEAD 분리됨").
+  - `webhooks.createFailed`: moved to `desktop/plugin.js` so calling it with `''` shows "웹훅을 만들지 못했습니다" without a trailing colon.
+- **Full glossary (845 lines), terms, punctuation and style consistency**
+  - Separated technical `turn` counts/limits (10 strings kept as 턴) from general chat progress/queue wording (40 strings aligned to 응답/작업/메시지); unified general UI `directory` to 폴더 (10 strings, keeping 작업 디렉터리 for CLI `cwd`).
+  - Unified 토글 → 스위치 (or 버튼 where the titlebar uses an icon button), 대화상자 → 창, 터미널 백엔드 → 실행 백엔드, 페이로드 → 데이터, 마스코트 → 펫, 야간 미리보기 빌드 → 일일 미리보기 빌드, 대화 머리글 → 대화 상단, 할 일 갱신 중 → 할 일 업데이트 중, saved vault `Login` → 로그인 정보, and `Authorize / Revoke` → 권한 허용 / 권한 취소.
+  - Standardized ellipsis `...` → `…` (83 strings, keeping CLI `[name...]`), ASCII `"` → curly `“”` (21 YAML + 2 script strings), imperative tone `~하세요`, and trailing periods between single-line toasts/tooltips and multi-sentence descriptions.
+- **Tests and docs**: added retired-term guards to `tests/terms.test.mjs`, expanded the glossary in `README.md`, and updated `docs/UPDATING.md` and AI attribution (`Gemini Neon(High)`).
+
+**Checked**
+
+- `node tools/nbsp.mjs`, `node --test` (all 27 tests pass), `node tools/check.mjs` (77 intentional English keys left against Hermes 1.0.8), and `hermes plugins validate .` (Hermes 1.0.8, security scan `safe`) all pass.
+- Loaded through the language registry of Hermes 1.0.7, 1.0.8 and main (`02b8f33`): 7,493, 7,541 and 7,541 YAML strings show in Korean with 0 wrong.
+- **Hermes Desktop 1.0.8 screens** (Windows 11, separate test profile): verified the new Hermes Mobile tray notice (3 strings), routines empty state, Settings home descriptions, and "일일 미리보기 빌드" on Settings → About.
+
+**Not checked**
+
+- Conditional screens requiring an active detached worker, queue interruption, SSH connection edit, unlocked vault, webhooks, billing, errors or cloud transfer were verified against Hermes 1.0.8 UI source code and automated tests rather than triggered live on screen.
+
 ## 0.4.11 (2026-12-19)
 
 The 267 lines that 0.4.9 had changed or added were reviewed as well, and 9 of them (11 strings) are corrected. On every Hermes out now (1.0.4 to 1.0.7); 3 of the 11 strings are for the next version.

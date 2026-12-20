@@ -273,7 +273,7 @@ const INTRO = {
       "요청을 입력하면 필요한 도구를 실행합니다. 여러 파일 수정, 테스트 실행, Git을 통한 버전 관리, 웹 자료 불러오기를 지원합니다.",
       "작업을 입력하세요. 계획을 세우고 도구를 실행한 뒤 결과를 검증합니다. 실행 기록은 화면에 표시하고, 변경 내용은 적용 전에 보여 드립니다.",
       "자연어나 정해진 형식의 명령으로 요청할 수 있습니다. 일반적인 작업 순서는 읽기 → 계획 → 수정 → 테스트 → 결과 보고입니다.",
-      "파일 시스템, 터미널, Git, 브라우저, 검색 도구를 사용할 수 있습니다. 원하는 변경을 설명하면 diff와 테스트 결과를 보여 드립니다."
+      "파일 시스템, 터미널, Git, 브라우저, 검색 도구를 사용할 수 있습니다. 원하는 변경을 설명하면 변경 내용과 테스트 결과를 보여 드립니다."
     ],
     "creative": [
       "무엇을 만들어 볼까요? 떠오른 아이디어나 미완성 함수, 막연한 구상이라도 적어 주세요. 구체적인 형태로 다듬어 보겠습니다.",
@@ -422,7 +422,7 @@ const translations = {
     hermesTalking: agent => `${agentIs(agent)} 말하는 중…`,
     switchProfileFailed: agent => `${toAgent(agent)} 전환하지 못했습니다`,
     switchingProfile: agent => `${toAgent(agent)} 전환하는 중…`,
-    wakeWordHint: phrase => `${quoted(phrase, '"', '"')} 말하면 시작합니다`,
+    wakeWordHint: phrase => `${quoted(phrase, '“', '”')} 말하면 시작합니다`,
     voiceAccessNous: held =>
       held ? 'Nous 크레딧: 사용 가능(유료 Nous 계정)' : 'Nous 크레딧: 사용할 수 없음(유료 Nous 계정 필요)',
     followUpPlaceholders: [
@@ -575,8 +575,8 @@ const translations = {
         stripeUnavailable: {
           message: mins =>
             mins > 0
-              ? `Stripe에 문제가 있습니다 — 약 ${mins}분 후 다시 시도하세요`
-              : 'Stripe에 문제가 있습니다 — 잠시 후 다시 시도하세요'
+              ? `Stripe에 문제가 있습니다 — 약 ${mins}분 후 다시 시도하세요.`
+              : 'Stripe에 문제가 있습니다 — 잠시 후 다시 시도하세요.'
         }
       },
       plan: {
@@ -628,7 +628,7 @@ const translations = {
     },
     sessions: {
       defaultDirUpdated: shortcut =>
-        `기본 프로젝트 디렉터리를 변경했습니다. 새 대화${shortcut ? `(${shortcut})` : ''}를 시작하면 적용됩니다`
+        `기본 프로젝트 폴더를 변경했습니다. 새 대화${shortcut ? `(${shortcut})` : ''}를 시작하면 적용됩니다.`
     },
     toolsets: {
       webCapabilitySelectedMessage: (provider, capability) =>
@@ -683,7 +683,7 @@ const translations = {
           ...(review ? [`${review}개는 검토가 필요합니다`] : []),
           ...(failed ? [`${failed}개는 업데이트하지 못했습니다`] : [])
         ]
-        return results.length ? `플러그인 ${results.join('. ')}` : '업데이트한 플러그인이 없습니다'
+        return results.length ? `플러그인 ${results.join('. ')}${results.length > 1 ? '.' : ''}` : '업데이트한 플러그인이 없습니다'
       }
     },
     toggleToolset: (label, enabled) => `${label} 도구 모음 ${enabled ? '켜기' : '끄기'}`
@@ -707,7 +707,8 @@ const translations = {
     }
   },
   webhooks: {
-    toggleFailed: (name, enabled) => `"${name}" 웹훅을 ${enabled ? '켜지' : '끄지'} 못했습니다`
+    createFailed: detail => (detail ? `만들지 못했습니다: ${detail}` : '웹훅을 만들지 못했습니다'),
+    toggleFailed: (name, enabled) => `“${name}” 웹훅을 ${enabled ? '켜지' : '끄지'} 못했습니다`
   }
 }
 

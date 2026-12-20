@@ -174,7 +174,7 @@ test('Desktop half: branches follow the English conditions', () => {
   assert.equal(said('install.testSucceeded')('http://h', ''), 'http://h에 연결했습니다.');
   const updated = said('skills.plugins.updateAllDone');
   assert.equal(updated(2, 0, 0), '플러그인 2개를 업데이트했습니다');
-  assert.equal(updated(2, 1, 3), '플러그인 2개를 업데이트했습니다. 1개는 검토가 필요합니다. 3개는 업데이트하지 못했습니다');
+  assert.equal(updated(2, 1, 3), '플러그인 2개를 업데이트했습니다. 1개는 검토가 필요합니다. 3개는 업데이트하지 못했습니다.');
   assert.equal(updated(0, 1, 0), '플러그인 1개는 검토가 필요합니다');
   assert.equal(updated(0, 0, 0), '업데이트한 플러그인이 없습니다');
   const tools = said('connectorsPage.tools.footerDirty');
@@ -190,8 +190,10 @@ test('Desktop half: branches follow the English conditions', () => {
   assert.equal(said('statusStack.control.gateLastExit')(0), '종료 코드: 0');
   assert.equal(said('skills.hub.resultCount')(3, null), '결과 3개');
   assert.equal(said('skills.hub.resultCount')(3, 12), '결과 3개(12ms)');
-  assert.equal(said('settings.sessions.defaultDirUpdated')(''), '기본 프로젝트 디렉터리를 변경했습니다. 새 대화를 시작하면 적용됩니다');
+  assert.equal(said('settings.sessions.defaultDirUpdated')(''), '기본 프로젝트 폴더를 변경했습니다. 새 대화를 시작하면 적용됩니다.');
   assert.ok(said('settings.sessions.defaultDirUpdated')('Ctrl+N').includes('새 대화(Ctrl+N)를'));
+  assert.equal(said('webhooks.createFailed')(''), '웹훅을 만들지 못했습니다');
+  assert.equal(said('webhooks.createFailed')('중복 이름'), '만들지 못했습니다: 중복 이름');
   assert.ok(said('connectorsPage.tools.conflictBody')(0, 0).startsWith('내 편집 내용'));
   assert.ok(said('connectorsPage.tools.conflictBody')(2, 0).includes('도구 2개를 껐습니다'));
   assert.ok(said('settings.plugins.installModal.serverNotConnected')('s', '').endsWith('않았습니다.'));
@@ -344,17 +346,17 @@ test('Desktop half: the English words that Hermes puts into a sentence are shown
 test('Desktop half: a phrase to say aloud takes 라고 or 이라고 by its sound', () => {
   const wake = said('composer.wakeWordHint');
   const stop = said('notifications.voice.sayStopToEnd');
-  assert.equal(wake('Hey Hermes'), '"Hey Hermes"라고 말하면 시작합니다');
-  assert.equal(wake('헤이 헤르메스'), '"헤이 헤르메스"라고 말하면 시작합니다');
-  assert.equal(wake('안녕'), '"안녕"이라고 말하면 시작합니다');
+  assert.equal(wake('Hey Hermes'), '“Hey Hermes”라고 말하면 시작합니다');
+  assert.equal(wake('헤이 헤르메스'), '“헤이 헤르메스”라고 말하면 시작합니다');
+  assert.equal(wake('안녕'), '“안녕”이라고 말하면 시작합니다');
   assert.equal(stop('stop'), '음성 대화를 끝내려면 “stop”이라고 말하세요.');
   assert.equal(stop('그만'), '음성 대화를 끝내려면 “그만”이라고 말하세요.');
   assert.equal(stop('종료'), '음성 대화를 끝내려면 “종료”라고 말하세요.');
   assert.equal(stop('that is all'), '음성 대화를 끝내려면 “that is all”이라고 말하세요.');
-  assert.equal(wake('hey bob'), '"hey bob"이라고 말하면 시작합니다');
+  assert.equal(wake('hey bob'), '“hey bob”이라고 말하면 시작합니다');
   assert.equal(stop('end chat'), '음성 대화를 끝내려면 “end chat”이라고 말하세요.');
   // Nothing to read by: 하고 follows any phrase.
-  assert.equal(wake('🤖'), '"🤖" 하고 말하면 시작합니다');
+  assert.equal(wake('🤖'), '“🤖” 하고 말하면 시작합니다');
   assert.equal(stop('田中'), '음성 대화를 끝내려면 “田中” 하고 말하세요.');
 });
 
