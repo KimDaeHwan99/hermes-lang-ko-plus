@@ -4,6 +4,47 @@ Changes to hermes-lang-ko-plus by version, newest first. Installation and usage 
 
 한국어: [CHANGELOG.md](CHANGELOG.md)
 
+## 0.4.13 (2026-12-22)
+
+Every string of the YAML was compared with its English source again, and doubtful ones were checked in the code of Hermes 1.0.8. 82 strings are corrected (78 changed, 4 added), among them 8 security notices that did not match what Hermes does. The review and the corrections were done with AI (Claude).
+
+**Changed**
+
+- **Eight security notices that did not match what Hermes does**
+  - The sudo password: "비밀번호는 명령을 실행하는 에이전트에 전송되며 이 대화 동안 캐시됩니다." (sent to the agent that runs the command) → "비밀번호는 모델이 아니라 sudo에 전달되며, 이 대화 동안 메모리에 보관됩니다. 명령의 출력은 모델에 전달됩니다." (goes to sudo, not to the model, and stays in memory for the chat; the command's output goes to the model)
+  - Saved logins and master passwords (5 strings): "이 컴퓨터" (this computer) → "Hermes를 실행 중인 컴퓨터" (the computer that runs Hermes). When the app is connected to Hermes on another computer, the password is stored on or handed to that computer, not the one the app is open on.
+  - Allowing tools on a computer connected over SSH: "SSH를 통해 이 컴퓨터에서" (on this computer over SSH) → "SSH로 연결한 컴퓨터에서" (on the computer connected over SSH)
+  - The HTTP headers of a connection: "값은 암호화하여 저장합니다." (values are stored encrypted) → "값은 '운영체제 키체인으로 비밀 정보 암호화'를 켠 경우에만 암호화하여 저장합니다." (only when "Encrypt saved secrets with the OS keychain" is on). That setting is off by default, while the English only says that values are stored encrypted.
+- **31 notices that said "이 컴퓨터" (this computer) where it can be another, connected one**: they now say "해당 컴퓨터" (that computer), "연결된 컴퓨터" (the connected computer) or similar, so they are not read as the computer the app is open on.
+  - The question before Hermes restarts: "이 컴퓨터에서 Hermes를 다시 시작할까요?" → "해당 컴퓨터에서 Hermes를 다시 시작할까요?"
+  - Importing chats from another app: "이 컴퓨터의 Claude Code 및 Codex 대화가 여기에 표시됩니다." → "연결된 컴퓨터의 Claude Code 및 Codex 대화가 여기에 표시됩니다."
+  - Also 10 cloud machine errors, 5 sign-in notices of remote connections, the question before a computer is updated, the notices on the Routines page and others
+- **24 strings that did not match a name or a behaviour on screen**
+  - The button that generates an answer again: "새로고침" (refresh) → "다시 생성" (generate again)
+  - The buttons and the shortcut of the subagent tree, the status bar and the description of `/agents` (7 strings): "에이전트 열기" (open agents) → "하위 에이전트 트리 열기" (open the subagent tree), "하위 에이전트 3개" (3 subagents) → "3개 실행 중" (3 running) and others
+  - The error notices about voice input and API keys (4 strings): "설정 → 키" → "설정 → 도구 및 키" (Settings → Tools & Keys)
+  - The hint for a personality's name (2 strings): "영문자, 숫자, - 또는 _" (English letters) → "글자(한글 가능), 숫자, - 또는 _" (letters, Korean included)
+  - Live voice: "'자동'에서는" (under Auto, a name the screen does not show) → "아래에서 '구독 먼저…'를 선택하면" (the option as it is shown)
+  - A kind of work that an update waits for: "예약 작업" (scheduled job) → "루틴" (routine)
+  - Also "상위 폴더 열기" → "파일 관리자에서 보기" (show in the file manager), "인증 정보 보관함 설정 열기" → "비밀번호 및 로그인 설정 열기" (open the Passwords & Logins settings), "메인 모델 사용" → "메인 모델로 지정" (set as the main model) and others
+- **Four strings that stayed in English**: added "브라우저" (Browser) in Settings and the descriptions of `/config`, `/history` and `/skills`. The app reads them, but Hermes's key export leaves them out, so the keys that `hermes plugins validate` lists as not in the English catalog go from 27 to 31. This does not affect installing or using the pack.
+- **Seven strings that read wrong once joined with a value or another string**: the range in the library "250개 중 1-100 파일" → "250개 중 1-100번째 파일", the length of a chat to import "12 메시지" → "12 개의 메시지", a sign-in error "…로그인 창이 닫혔습니다.: timeout" → "…로그인 창이 닫혔습니다: timeout" (no period before the colon) and others
+- **Eight unclear or awkward strings**: "알림으로 이동" (go to notifications) → "알림으로 옮기기" (move to notifications) on the usage-stats card, where an agent runs "homelab에서 실행" → "실행 위치: homelab", "연결한 뒤에도 변경할 수 있습니다." (also after connecting) → "연결한 뒤에 변경할 수 있습니다." (after connecting) and others
+- **`tools/invisible.mjs`, which could break Excel files**: this tool takes hidden characters out of the files, and it read and rewrote Excel files as text too. When a workbook happened to contain the same bytes as a hidden character, the test failed, and running the tool as the test advises broke the workbook. It now skips files that are not text, such as Excel and PDF, and one more test checks this. The workbooks in this repository were never broken.
+- **Kept**: the glossary and the review sheets in `docs/lqa/` are those of 0.4.12, so they do not have the strings changed here.
+
+**Checked**
+
+- `node --test` (all 28 tests pass), `node tools/check.mjs`, `node tools/nbsp.mjs --check`, `node tools/invisible.mjs --check` and `hermes plugins validate .` (Hermes 1.0.8, security scan `safe`) all pass.
+- Loaded through the language registry of Hermes 1.0.4, 1.0.7, 1.0.8 and main (`d02acbd`): 7,390, 7,493, 7,541 and 7,531 YAML strings show in Korean, with 0 wrong.
+- All 82 strings come out with the new wording from the lookup code that the screens of Hermes 1.0.8 use. The English of the 77 that are in the key export is the same in all four versions above.
+- 88 lines, the changed strings with names filled in, were measured at 211 widths from 160px to 1000px: no line broke inside a word and none overflowed. Other than at a space, a line breaks only next to a bracket or a quotation mark, or after the hyphen of an English name, as before.
+- A workbook that the old tool breaks stays byte for byte the same with the corrected one.
+
+**Not checked**
+
+- The changed strings were not seen on the screens of the app, only in its source code and through its lookup code.
+
 ## 0.4.12 (2026-12-21)
 
 Updated for Hermes Agent 1.0.8 (18 new strings, 3 runtime-read SSH agent-tools strings, and 3 changed disclosures), plus a full glossary (845 lines), full catalog, and Hermes 1.0.8 UI source-code audit done with Gemini Neon(High) (22 YAML strings added, 295 revised, 1 moved to the Desktop half, 7 script updates).

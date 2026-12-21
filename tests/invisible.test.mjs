@@ -1,5 +1,8 @@
 // Run with: node --test
 import assert from 'node:assert/strict';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { test } from 'node:test';
 import { INVISIBLE, findInvisible, stripInvisible } from '../tools/invisible.mjs';
 
@@ -15,4 +18,14 @@ test('files: the list is the one Hermes 1.0.7 scans for, and the no-break space 
 
 test('files: taking them out leaves everything else as it was', () => {
   assert.equal(stripInvisible('\ufeff한\u2060국\u2060어\u00a0팩\u200b입니다\n둘째 줄'), '한국어\u00a0팩입니다\n둘째 줄');
+});
+
+test('files: pictures and Excel sheets are not read as text, so chance bytes in them are not reported', () => {
+  const folder = mkdtempSync(join(tmpdir(), 'invisible-'));
+  try {
+    for (const name of ['note.md', 'cover.jpg', 'sheet.xlsx']) writeFileSync(join(folder, name), '한\u200b국어');
+    assert.deepEqual(findInvisible(folder).map(f => f.file), ['note.md']);
+  } finally {
+    rmSync(folder, { recursive: true });
+  }
 });

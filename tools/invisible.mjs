@@ -1,6 +1,6 @@
 // Keeps out the invisible characters that Hermes's install scan reports as hidden text.
 //
-//   node tools/invisible.mjs           take them out of every file of the plugin
+//   node tools/invisible.mjs           take them out of every text file of the plugin
 //   node tools/invisible.mjs --check   only list the lines that have them (the tests check this too)
 //
 // Hermes scans a plugin before it installs it. A line with a zero-width or text-direction character is a high
@@ -30,19 +30,20 @@ export const INVISIBLE = new Map([
 const ANY = new RegExp(`[${[...INVISIBLE.keys()].join('')}]`, 'u');
 const EVERY = new RegExp(ANY.source, 'gu');
 const SKIP_FOLDERS = new Set(['.git', 'node_modules']);
-const PICTURES = new Set(['.png', '.jpg', '.jpeg', '.gif', '.webp', '.ico']);
+/** Pictures, and documents such as the Excel sheets in docs/lqa. Read and written back as text, they would break. */
+const NOT_TEXT = new Set(['.png', '.jpg', '.jpeg', '.gif', '.webp', '.ico', '.xlsx', '.docx', '.pptx', '.pdf', '.zip']);
 
 /** The text without those characters. */
 export const stripInvisible = text => text.replace(EVERY, '');
 
-/** Every file of the plugin except pictures, as full paths. */
+/** Every text file of the plugin, as full paths. */
 function files(folder = root) {
   const out = [];
   for (const entry of readdirSync(folder, { withFileTypes: true })) {
     const path = join(folder, entry.name);
     if (entry.isDirectory()) {
       if (!SKIP_FOLDERS.has(entry.name)) out.push(...files(path));
-    } else if (entry.isFile() && !PICTURES.has(extname(entry.name).toLowerCase())) {
+    } else if (entry.isFile() && !NOT_TEXT.has(extname(entry.name).toLowerCase())) {
       out.push(path);
     }
   }
@@ -50,13 +51,13 @@ function files(folder = root) {
 }
 
 /** One { file, line, names } for each line that has one of those characters; file is relative to the plugin. */
-export function findInvisible() {
+export function findInvisible(folder = root) {
   const found = [];
-  for (const path of files()) {
+  for (const path of files(folder)) {
     readFileSync(path, 'utf8').split('\n').forEach((line, i) => {
       if (!ANY.test(line)) return;
       const names = [...new Set([...line].filter(c => INVISIBLE.has(c)).map(c => INVISIBLE.get(c)))];
-      found.push({ file: relative(root, path).replaceAll('\\', '/'), line: i + 1, names });
+      found.push({ file: relative(folder, path).replaceAll('\\', '/'), line: i + 1, names });
     });
   }
   return found;
@@ -72,7 +73,13 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   } else {
     for (const [file, lines] of byFile) {
       const path = join(root, file);
-      writeFileSync(path, stripInvisible(readFileSync(path, 'utf8')));
+      const bytes = readFileSync(path);
+      const text = bytes.toString('utf8');
+      if (!Buffer.from(text, 'utf8').equals(bytes)) {
+        console.log(`${file}: not UTF-8 text, left as it is (if it is not a text file, add its extension to NOT_TEXT)`);
+        continue;
+      }
+      writeFileSync(path, stripInvisible(text));
       console.log(`${file}: ${lines.length} lines fixed`);
     }
     if (!byFile.size) console.log('nothing to fix');
