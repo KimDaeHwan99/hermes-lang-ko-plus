@@ -5,19 +5,20 @@ Korean (한국어) language pack for [Hermes Desktop](https://github.com/NousRes
 - Every string was translated against the Hermes English text (up to 1.0.8).
 - Lengths of time that Hermes writes in English show in Korean too: "12s" is "12초".
 - Korean lines break between words instead of in the middle of one.
-- Text plus one style rule: no network requests, nothing stored, no access to chats or files. MIT licensed.
+- On Windows, the small labels that Hermes shows in the old GulimChe font appear in Malgun Gothic.
+- Text plus two style rules: no network requests, nothing stored, no access to chats or files. MIT licensed.
 
 한국어 안내: [README.md](README.md)
 
 ![Settings in Korean](docs/screenshots/settings-home.jpg)
 
-**Contents**: [Install](#install) · [Choose Korean](#choose-korean) · [Verify](#verify) · [Update and remove](#update-and-remove) · [Coverage](#coverage) · [Line breaking](#line-breaking) · [LQA sheets](docs/lqa/README.md) · [How it was made and reviewed](#how-it-was-made-and-reviewed) · [Recent changes](#recent-changes) · [For contributors](#for-contributors)
+**Contents**: [Install](#install) · [Choose Korean](#choose-korean) · [Verify](#verify) · [Update and remove](#update-and-remove) · [Coverage](#coverage) · [Line breaking](#line-breaking) · [Font of small labels](#font-of-small-labels) · [LQA sheets](docs/lqa/README.md) · [How it was made and reviewed](#how-it-was-made-and-reviewed) · [Recent changes](#recent-changes) · [For contributors](#for-contributors)
 
 ## At a glance
 
 - **Two halves, installed as one plugin**:
-  - `locales/ko.desktop.yaml`: 7,572 plain-text strings, 1,264 of them `redesign.*` keys for the redesigned interface's own screens.
-  - `desktop/plugin.js`: 99 entries that a YAML pack cannot express (sentences with optional parts, on/off wording, wording that depends on a count, rotating placeholders, the particle after a name, times and words that arrive in English), the chat intro lines for all 15 personalities, and one style rule for Korean line breaking.
+  - `locales/ko.desktop.yaml`: 7,575 plain-text strings, 1,264 of them `redesign.*` keys for the redesigned interface's own screens.
+  - `desktop/plugin.js`: 99 entries that a YAML pack cannot express (sentences with optional parts, on/off wording, wording that depends on a count, rotating placeholders, the particle after a name, times and words that arrive in English), the chat intro lines for all 15 personalities, and two style rules: one for Korean line breaking, one for the Korean font of small labels.
 - **Requirements**: Hermes Agent 0.21.6 or later (the first release with language packs); 1.0.3 or later is recommended. The strings follow Hermes 1.0; keys that the installed Hermes does not know are ignored.
 - **Catalog**: listed in the Hermes plugin catalog since 2026-12-11 ([NousResearch/hermes-agent#167827](https://github.com/NousResearch/hermes-agent/pull/167827)), so it installs by name or from Hermes Market.
 - **Origin**: derived from [dandacompany/hermes-lang-ko](https://github.com/dandacompany/hermes-lang-ko) 0.2.4. See [How it was made and reviewed](#how-it-was-made-and-reviewed).
@@ -49,17 +50,17 @@ hermes config set display.language ko
 The first command installs the commit the catalog pins (a reviewed one) and enables it. The second sets the display language to Korean.
 
 - To get the latest commit of this repository instead, use `KimDaeHwan99/hermes-lang-ko-plus` in place of the name.
-- Plugins are per profile: install the pack in the profile your Desktop backend runs, or pass `-p <profile>`.
+- One copy of the pack per computer is enough: by default one gateway serves all agents (profiles) of a computer. The display language, however, is stored per agent: see [Choose Korean](#choose-korean).
 - Restart Desktop (and any running gateway) so it reloads the language list.
 
 > [!IMPORTANT]
-> **After a command-line install, turn on the Desktop half.** Desktop copies `desktop/plugin.js` into place but leaves it switched off, as it does for every package's Desktop half. Until you switch it on, the strings that live there (chat intro lines, the composer placeholder, sentences with optional parts) stay English, and Korean lines still break in the middle of a word.
+> **After a command-line install, turn on the Desktop half.** Desktop copies `desktop/plugin.js` into place but leaves it switched off, as it does for every package's Desktop half. Until you switch it on, the strings that live there (chat intro lines, the composer placeholder, sentences with optional parts) stay English, Korean lines still break in the middle of a word, and small labels stay in GulimChe on Windows.
 >
 > 1. In Desktop, open **Agents** and select your agent.
 > 2. Open **Plugins** (플러그인).
 > 3. Under **Runs in the app** (앱에서 실행), turn on the switch of **한국어 언어 팩 (hermes-lang-ko-plus)**. Up to 0.3.0 it is called **Korean language pack (plus)**.
 >
-> It takes effect at once and the choice is remembered. (Seen on Hermes Desktop 1.0.0 and 1.0.4, new interface.)
+> It takes effect at once and the choice is remembered. (Seen on Hermes Desktop 1.0.0, 1.0.4 and 1.0.8, new interface.)
 
 ![The pack's switch under Runs in the app](docs/screenshots/desktop-half-switch.jpg)
 
@@ -71,10 +72,17 @@ In Desktop, open **Settings** and choose **한국어** under **Language**, or ru
 
 If 한국어 is not in the list, quit Desktop completely and start it again.
 
+**The whole interface turns English when you select another agent or computer?** That is not a fault: Hermes stores the display language per agent, and one that has no language set shows English.
+
+- **Another agent on the same computer**: while it is selected, choose 한국어 under Language, or run `hermes -p <agent name> config set display.language ko` (`hermes profile list` shows the names). The pack does not have to be installed again.
+- **Another computer you are connected to**: it needs the pack as well. Run the two commands [above](#from-the-command-line) in a terminal on that computer, then `hermes gateway restart`.
+
+In the new interface, selecting another agent on the same computer keeps Korean; in the classic interface it does not (seen in Hermes 1.0.8).
+
 ## Verify
 
 - The sidebar reads 대화 / 에이전트 / 연결 / 라이브러리 / 루틴 / 설정 (Hermes Market keeps its name).
-- A new chat's composer shows a Korean placeholder. It comes from the Desktop half: if it is English, or a line breaks inside a word, the [Desktop half](#from-the-command-line) is switched off.
+- A new chat's composer shows a Korean placeholder. It comes from the Desktop half: if it is English, or a line breaks inside a word, check that the [Desktop half](#from-the-command-line) is switched on. In the classic interface the chat that is open when the app starts can show an English placeholder even so, whatever the language: Hermes picks it before the language is loaded. It turns Korean once you open another chat or the settings and come back.
 - Long descriptions wrap between words.
 
 ![Composer placeholder in Korean](docs/screenshots/composer-placeholder.jpg)
@@ -109,7 +117,7 @@ Measured against the Desktop key export of Hermes Agent 1.0.8 (7,716 text entrie
 
 - **Intro lines**: 5 for each of the 15 personalities, and 5 for custom personalities.
 - **Identical on purpose**: brand names, URLs, units and format-only patterns such as `${a} · ${b}`.
-- **Other Hermes versions**: the pack also keeps 26 strings for older Hermes versions (24 in the YAML, 2 in the script) and 7 runtime-read strings omitted from Hermes 1.0.8's key export: 3 `redesign.sshAgentTools.*`, the descriptions of `/config`, `/history` and `/skills`, and the name of the Browser section in Settings. About 1,500 of the 7,716 entries do not exist in Hermes 1.0.2 and earlier, where they are ignored.
+- **Other Hermes versions**: the pack also keeps 26 strings for older Hermes versions (24 in the YAML, 2 in the script) and 10 runtime-read strings omitted from Hermes 1.0.8's key export: 3 `redesign.sshAgentTools.*`, the descriptions of `/autoprune`, `/backup`, `/billing`, `/config`, `/history` and `/skills`, and the name of the Browser section in Settings. About 1,500 of the 7,716 entries do not exist in Hermes 1.0.2 and earlier, where they are ignored.
 - **Next version**: the updated usage-stats disclosure strings follow Hermes main at `02b8f33` (2026-12-20).
 - **One wording for every version**: where the English of a key differs between Hermes versions, the Korean is worded to be true in each of them. Checked by loading the pack through the language registry of 1.0.7, 1.0.8 and `02b8f33`: no string has the wrong type in any of them.
 - **Not in this pack**: core, CLI and TUI messages. They use the Korean catalogs bundled with Hermes.
@@ -146,10 +154,20 @@ Things to know:
 - The command palette and the settings search look for each typed word on its own, so they find strings with a no-break space either way. The search box of the shortcut list looks for the typed phrase as a whole, so shortcut names (`keybinds.*`) keep normal spaces.
 - Text copied from the interface carries the no-break spaces with it.
 
+## Font of small labels
+
+The new interface draws its small labels (the status bar, tags, captions) in a monospace font without Korean letters. On Windows the browser then takes its own monospace font for Korean, GulimChe (굴림체), which looks jagged at small sizes. Since 0.4.14 the pack puts Malgun Gothic (맑은 고딕) into the font list of these labels:
+
+- **One style rule**, added and removed together with the one above. It sets a single variable on the root element, `--portal-font-signal`, which Hermes keeps for these labels, and only in the Korean interface. It names no element of the app.
+- **Two font faces** (regular and bold) point to the Malgun Gothic of the computer with `local()`, for Korean letters and spaces only. Nothing is downloaded. Their height is set to that of JetBrains Mono, the font Hermes uses there, so no line gets taller and no text moves up or down.
+- Where Malgun Gothic is missing (a Mac, Linux) the labels look as before, and a font chosen in Settings still comes first.
+
+Measured in Hermes 1.0.8, with every label filled with Korean letters, against Hermes's own value: 33 pages of the new interface at 1280x800, 11 at 900x700 and its design-system page (403 labels). No element got taller or wider, and none was cut off. The rule has no effect in the classic interface: on 12 of its pages every font, size and position is the same with it and without it. In the Hermes Desktop 1.0.8 window the Korean text of these labels is drawn in Malgun Gothic, none of it in GulimChe.
+
 ## What this plugin does and does not do
 
 - `locales/` is text only.
-- `desktop/plugin.js` makes one SDK call, `ctx.i18n.registerAppLocale('ko', …)`, with functions that build Korean sentences from their arguments, and adds one `<style>` element that holds the single rule shown under [Line breaking](#line-breaking); `ctx.onDispose` removes it. That is all it does to the page: it reads and changes no element of the app. It has no imports, makes no network requests, stores nothing and patches nothing.
+- `desktop/plugin.js` makes one SDK call, `ctx.i18n.registerAppLocale('ko', …)`, with functions that build Korean sentences from their arguments, and adds one `<style>` element that holds the two rules described under [Line breaking](#line-breaking) and [Font of small labels](#font-of-small-labels); `ctx.onDispose` removes it. That is all it does to the page: it reads and changes no element of the app. It has no imports, makes no network requests, stores nothing and patches nothing.
 - `__init__.py` holds only a `register()` that returns immediately. It exists because Desktop's *Install from Git* check expects it beside `plugin.yaml`.
 - No key is defined in both halves, so the two never compete. `tools/check.mjs` and the tests enforce this.
 - Registering the pack never changes `display.language`. You opt in by choosing 한국어.
@@ -163,9 +181,9 @@ Things to know:
 - **Checks**:
   - The first release was loaded through Hermes Desktop's own language registry (v1.0.0 sources): every entry has the type Hermes expects, and the result is the same whichever half loads first.
   - Each later release is loaded through the registry of the Hermes versions it targets, and changed strings are laid out at many widths to measure line breaks.
-  - 0.4.7 was installed with Install from Git on Hermes Desktop 1.0.7 (Windows 11), and its changed strings were checked on screen. For 0.4.8 over 60 of the changed strings, and for 0.4.9 nearly 50, were seen on the same version, in the new and the classic interface. The notices changed in 0.4.10 and some of the sentences changed in 0.4.11 were seen there too. The strings changed in 0.4.13 were checked only in the code of Hermes 1.0.8, not on screen.
+  - 0.4.7 was installed with Install from Git on Hermes Desktop 1.0.7 (Windows 11), and its changed strings were checked on screen. For 0.4.8 over 60 of the changed strings, and for 0.4.9 nearly 50, were seen on the same version, in the new and the classic interface. The notices changed in 0.4.10 and some of the sentences changed in 0.4.11 were seen there too. All 82 strings changed in 0.4.13 were seen on screen while 0.4.14 was prepared, in the browser version of Hermes 1.0.8 (`hermes webapp`, the same interface code as the app): 38 were shown by the app itself and 44 with test data. The font rule of 0.4.14 was checked there and in the Hermes Desktop 1.0.8 window.
   - What each release checked, and what it could not, is in [CHANGELOG.en.md](CHANGELOG.en.md).
-- **AI assistance**: the translation and the reviews were done with AI. Up to 0.4.11, Claude translated the strings and compared them with the English, and Gemini Neon reviewed the glossary (0.4.8) and every string (0.4.9). For 0.4.12, Gemini Neon(High) translated the Hermes 1.0.8 strings, re-audited the full glossary and catalog, and verified strings against Hermes Desktop's UI source code. For 0.4.13, Claude reviewed every string again and made the corrections. The maintainer, a native Korean speaker, set the direction and rules.
+- **AI assistance**: the translation and the reviews were done with AI. Up to 0.4.11, Claude translated the strings and compared them with the English, and Gemini Neon reviewed the glossary (0.4.8) and every string (0.4.9). For 0.4.12, Gemini Neon(High) translated the Hermes 1.0.8 strings, re-audited the full glossary and catalog, and verified strings against Hermes Desktop's UI source code. For 0.4.13, Claude reviewed every string again and made the corrections, and it has done the work since. The maintainer, a native Korean speaker, set the direction and rules.
 
 Mistakes are still possible in 7,500 strings: please [open an issue](https://github.com/KimDaeHwan99/hermes-lang-ko-plus/issues/new/choose) with the screen and the wording you expected.
 
@@ -173,10 +191,10 @@ Mistakes are still possible in 7,500 strings: please [open an issue](https://git
 
 The full history is in [CHANGELOG.en.md](CHANGELOG.en.md).
 
+- **0.4.14** (2026-12-22): the descriptions of three slash commands (`/autoprune`, `/backup`, `/billing`) no longer stay in English, and on Windows the small labels appear in Malgun Gothic instead of GulimChe. The README now explains why the interface turns English when you select another agent or computer, and what to do ([Choose Korean](#choose-korean)).
 - **0.4.13** (2026-12-22): every string was compared with the English again, doubtful ones were checked in the code of Hermes 1.0.8, and 82 are corrected. Among them are 8 security notices that did not match what Hermes does (the sudo password goes to sudo, not to the agent), 31 notices that said "이 컴퓨터" (this computer) where it can be another, connected one, and 24 strings that did not match the screen (the button that generates an answer again: "새로고침", refresh → "다시 생성", generate again).
 - **0.4.12** (2026-12-21): added 18 new Hermes 1.0.8 strings plus 3 runtime-read SSH agent-tools strings, updated the vault-unlock and usage-stats disclosures, and applied a full glossary/catalog and UI source-code audit (fixing context and join bugs such as `queueSendNext`, MoA `Enabled` label, `usesPerMonth`/`tokensPerCall`, and `justNowSuffix`, and unifying terms, ellipsis, quotes and punctuation).
 - **0.4.11** (2026-12-19): the 267 lines that 0.4.9 had changed or added were reviewed as well, and 9 of them are corrected (the question before an agent is deleted, and "when the current turn ends" 현재 턴이 끝나면 → 현재 응답이 끝나면).
-- **0.4.10** (2026-12-19): the notices for turning a messaging platform on or off, and for settings that could not be saved or changed, now end like the other notices ("Telegram 켜짐" → "Telegram을 켰습니다").
 
 ## For contributors
 

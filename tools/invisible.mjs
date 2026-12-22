@@ -37,12 +37,12 @@ const NOT_TEXT = new Set(['.png', '.jpg', '.jpeg', '.gif', '.webp', '.ico', '.xl
 export const stripInvisible = text => text.replace(EVERY, '');
 
 /** Every text file of the plugin, as full paths. */
-function files(folder = root) {
+export function textFiles(folder = root) {
   const out = [];
   for (const entry of readdirSync(folder, { withFileTypes: true })) {
     const path = join(folder, entry.name);
     if (entry.isDirectory()) {
-      if (!SKIP_FOLDERS.has(entry.name)) out.push(...files(path));
+      if (!SKIP_FOLDERS.has(entry.name)) out.push(...textFiles(path));
     } else if (entry.isFile() && !NOT_TEXT.has(extname(entry.name).toLowerCase())) {
       out.push(path);
     }
@@ -53,7 +53,7 @@ function files(folder = root) {
 /** One { file, line, names } for each line that has one of those characters; file is relative to the plugin. */
 export function findInvisible(folder = root) {
   const found = [];
-  for (const path of files(folder)) {
+  for (const path of textFiles(folder)) {
     readFileSync(path, 'utf8').split('\n').forEach((line, i) => {
       if (!ANY.test(line)) return;
       const names = [...new Set([...line].filter(c => INVISIBLE.has(c)).map(c => INVISIBLE.get(c)))];

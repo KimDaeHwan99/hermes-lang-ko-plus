@@ -8,9 +8,9 @@
 
 - **일주일에 한 번** 새 문구가 있는지 확인합니다. Hermes 정식 버전은 며칠에 한 번꼴로 나옵니다.
 - 새 문구나 뜻이 바뀐 문구가 **있을 때만** 새 버전을 올립니다. 없으면 아무것도 하지 않습니다.
-- 공식 목록 PR이 열려 있는 동안에는 **그 PR을 고치지 않습니다.** 그 사이의 새 버전은 이 저장소에만 올립니다.
-  - 고칠 때마다 Hermes 관리자가 자동 검사를 다시 승인하고, 늘어난 변경을 다시 읽어야 하기 때문입니다.
-  - 관리자가 수정을 요청했거나 PR에 올린 버전에 문제가 있을 때만 고칩니다.
+- 공식 목록 PR이 이미 열려 있으면 **새 PR을 만들지 않습니다.** 그 PR을 고칠지는 관리자의 검토가 시작됐는지에 따라 정합니다.
+  - **검토가 시작되기 전**이면 그 PR을 최신 버전으로 고칩니다. 오래된 버전이 먼저 검토되는 것을 막고, 사용자도 새 버전을 더 일찍 받습니다. 여러 버전을 이어서 낼 때는 마지막 버전까지 이 저장소에 올린 뒤 한 번만 고칩니다.
+  - **검토가 시작된 뒤**에는 고치지 않고 병합을 기다립니다. 고칠 때마다 관리자가 자동 검사를 다시 승인하고 늘어난 변경을 다시 읽어야 하기 때문입니다. 관리자가 수정을 요청했거나 PR에 올린 버전에 문제가 있을 때만 고칩니다.
 - **새 PR은 병합 직후에 올리지 않고, Hermes 정식 버전이 새로 나왔을 때 필요하면 올립니다.**
   - 새 정식 버전에서 공식 목록에 올라간 버전으로는 영어로 남거나 뜻이 맞지 않는 문구가 생기면, 그때까지 쌓인 변경을 모아 **새 PR 하나**로 올립니다(Hermes 목록 규칙 4: 버전 갱신은 새 PR로 합니다). 확인 방법은 [6번](#6-공식-목록에-반영하기)의 2단계에 있습니다.
   - 다음 버전용 문구만 더한 버전(예: 0.4.3)은 지금 나와 있는 Hermes의 화면을 바꾸지 않습니다. 그래서 기다려도 사용자에게 손해가 없고, PR을 올리는 횟수와 기다리는 시간이 줄어듭니다.
@@ -27,14 +27,16 @@
 
 ## 1. 소스 받기
 
-`locales/ko.desktop.yaml` 맨 위에 이 팩이 마지막으로 맞춘 Hermes 버전과 커밋이 적혀 있습니다. 그 버전을 `old`로, 맞출 버전(보통 `main`)을 `new`로 받습니다.
+`locales/ko.desktop.yaml` 맨 위에 이 팩이 마지막으로 맞춘 Hermes 버전과 커밋이 적혀 있습니다. 그 버전을 `OLD`로, 맞출 버전(보통 `main`)을 `NEW`로 받습니다. 아래의 명령은 모두 이 두 이름을 씁니다.
 
 ```bash
 export MSYS_NO_PATHCONV=1
 git clone https://github.com/KimDaeHwan99/hermes-lang-ko-plus.git
-for v in v1.0.7 main; do
+OLD=$(grep -om1 'v[0-9][0-9.]*[0-9]' hermes-lang-ko-plus/locales/ko.desktop.yaml) # 예: v1.0.8
+NEW=main
+for v in $OLD $NEW; do
   git clone -c core.longpaths=true --depth 1 --filter=blob:none --sparse --branch $v https://github.com/NousResearch/hermes-agent.git hermes-$v
-  git -C hermes-$v sparse-checkout set --no-cone /apps/desktop/src/ /apps/desktop/electron/ /apps/desktop/package.json /apps/shared/ /packages/ /locales/ /scripts/validate_plugin_catalog.py
+  git -C hermes-$v sparse-checkout set --no-cone /apps/desktop/src/ /apps/desktop/electron/ /apps/desktop/package.json /apps/shared/ /packages/ /locales/ /hermes_cli/commands.py /scripts/validate_plugin_catalog.py
 done
 ```
 
@@ -58,7 +60,7 @@ MODS="$(cygpath -m "$LOCALAPPDATA")/hermes/hermes-agent"
 mkdir -p mods/apps/desktop && cd mods/apps/desktop
 npm init -y
 npm install esbuild react react-dom nanostores @nanostores/react @assistant-ui/core @assistant-ui/react @assistant-ui/react-streamdown @tanstack/react-query react-router clsx tailwind-merge dompurify lucide-react @tabler/icons-react @icons-pack/react-simple-icons pixelarticons
-mkdir -p node_modules/@hermes && cp -r ../../../hermes-main/apps/shared node_modules/@hermes/shared
+mkdir -p node_modules/@hermes && cp -r ../../../hermes-$NEW/apps/shared node_modules/@hermes/shared
 cd ../../.. && MODS="$(cygpath -m "$PWD")/mods"
 ```
 
@@ -68,7 +70,7 @@ cd ../../.. && MODS="$(cygpath -m "$PWD")/mods"
 
 ```bash
 cd hermes-lang-ko-plus
-node tools/upstream.mjs --old ../hermes-v1.0.7 --new ../hermes-main --modules "$MODS" > ../report.txt
+node tools/upstream.mjs --old ../hermes-$OLD --new ../hermes-$NEW --modules "$MODS" > ../report.txt
 ```
 
 결과는 다음 순서로 나옵니다.
@@ -79,14 +81,19 @@ node tools/upstream.mjs --old ../hermes-v1.0.7 --new ../hermes-main --modules "$
 | `English changed under the same key` | 지금 한국어(`KO`)가 새 뜻에도 맞는지 확인합니다. |
 | `Only the code around the sentence changed` | 대부분 영어 단수·복수 처리라 고칠 것이 없습니다. `[desktop/plugin.js]`가 붙은 것은 분기가 달라졌는지 봅니다. |
 | `Removed` | 지우지 않습니다. 이전 버전 사용자를 위해 남겨 둡니다. |
+| `Other values than the English` | `{0}`, `{1}` 같은 자리 표시자가 영어와 다른 문구입니다. 두 버전 모두 0이어야 합니다. 일부러 뺀 문구는 도구의 `VALUE_LEFT_OUT`에 이유와 함께 적습니다. |
+| `Slash commands without a Korean description` | 입력창에 `/`를 치면 나오는 명령 가운데 설명이 영어로 남는 것입니다. `composer.commandDescs./<명령>` 키로 번역을 더합니다. |
 | `The pack in each version` | `wrong`은 두 버전 모두 0이어야 합니다. |
 
 `(not plain text, read the source)`로 나오는 항목은 Hermes 소스에서 직접 확인합니다.
+
+**슬래시 명령의 설명은 Hermes의 문구 목록에 없습니다.** `hermes_cli/commands.py`에 따로 있어서 새 명령이 생겨도 `New`에 나오지 않습니다. 0.4.13까지 `/autoprune`, `/backup`, `/billing`의 설명이 영어로 남은 이유입니다. 그래서 도구가 이 파일을 따로 읽어 확인합니다. 설명을 옮길 때는 그 명령이 데스크톱에서 실제로 무엇을 하는지도 봅니다(`apps/desktop/src/lib/desktop-slash-commands.ts`). 터미널에서만 되는 기능이 섞여 있을 수 있습니다.
 
 ## 3. 번역 규칙
 
 - 용어는 [README의 주요 용어](../README.md#주요-용어)를 따르고, 같은 화면의 기존 번역을 먼저 찾아 맞춥니다.
 - **같은 기능을 가리키는 영어는 늘 같은 한국어로 옮깁니다.** 문장에 따라 형태는 바뀌어도 낱말은 바꾸지 않습니다. 영어 낱말 하나가 다른 것을 가리킬 때만 다르게 옮기고, README의 표와 `tests/terms.test.mjs`에 함께 적습니다. 낱말을 바꾸면 바꾸기 전의 낱말을 이 테스트의 `RETIRED`에 넣어 다시 쓰이지 않게 합니다.
+- **한국어 사용자가 다른 프로그램에서 늘 보는 말을 고릅니다.** Bug는 '오류'가 아니라 '버그', Download는 '내려받기'가 아니라 '다운로드'입니다. 순화한 말이나 사전의 첫 번째 뜻보다 널리 쓰이는 말이 먼저입니다. 어느 쪽이 더 쓰이는지 확실하지 않으면 많이 쓰는 앱의 한국어 화면에서 같은 버튼이나 메뉴를 무엇이라고 하는지 확인합니다.
 - **직역이어도 뜻이 통하면 괜찮지만, 그 화면이 실제로 하는 일과 맞는 뜻으로 옮깁니다.** 예를 들어 작업 트리를 만들 때 고르는 기준 브랜치 목록의 "branch off"는 대화의 '분기'가 아니라 git의 '새 브랜치'입니다.
 - **뜻이 통해도 한국어 화면에서 쓰지 않는 번역투는 피합니다.** 예를 들어 프로그램이 파일을 붙잡고 있는 것은 '점유'가 아니라 '사용 중'이고, "does not exist"는 '존재하지 않습니다'가 아니라 '없습니다'나 '찾을 수 없습니다'입니다. "these tasks"를 '이 작업들'로 옮기지 않고, '팝오버', '온보딩'처럼 일반 사용자에게 낯선 개발자 용어는 쉬운 말로 옮깁니다. 이런 표현도 `RETIRED`에 있어 다시 쓰면 테스트가 실패합니다. 자연스럽게 고쳐 쓸 때도 "~할 수 있다"(can, may)처럼 원문에 있는 뜻은 빼지 않습니다.
 - **고친 뒤에는 한 문장씩 읽어 흐름을 봅니다.** 영어 어순을 따라 길게 이어진 문장은 한국어 어순으로 고치고, 이유와 결과가 한 문장에 이어지면 나눠 씁니다(예: "이 대화는 저장된 기록이라 Hermes가 보여 줄 수는 있지만 이어갈 수는 없습니다. 그래서 메시지가 처리되지 않았습니다."). 사용자를 '당신'이라고 부르지 않습니다.
@@ -113,9 +120,12 @@ node tools/upstream.mjs --old ../hermes-v1.0.7 --new ../hermes-main --modules "$
   - 단어 뒤 괄호는 붙여 쓰고(`전환(무료)`), 문장 끝(`?`, `.`) 뒤 보충 괄호(`…인가요? (선택 사항)`)는 한 칸 띄울 수 있습니다.
   - 행동 지시 어미는 `~하세요`로 통일하고(대기·부탁·예시 프롬프트만 `~해 주세요` 허용), 한 문장 토스트 알림·짧은 1줄 툴팁은 마침표를 생략하고 2문장 이상 안내와 설명 본문은 마침표를 포함합니다.
   - `Authorize` / `Revoke`는 '권한 허용' / '권한 취소'로 통일합니다(OAuth `authorization code`만 '인증 코드' 유지).
+- **'이 컴퓨터'는 앱을 연 컴퓨터를 가리킬 때만 씁니다.** Hermes는 다른 컴퓨터에 연결해서도 쓰므로, 그때 '이 컴퓨터'라고 하면 비밀번호가 저장되는 곳이나 다시 시작되는 컴퓨터를 잘못 알리게 됩니다. 영어에 this machine, host, gateway, backend가 나오면 화면 코드에서 어느 컴퓨터인지 확인하고, Hermes가 실행되는 쪽이면 '해당 컴퓨터', '연결된 컴퓨터', 'Hermes를 실행 중인 컴퓨터' 가운데 맞는 말을 씁니다. 0.4.13에서 이런 문구 38개를 고쳤고, 그 화면들에 '이 컴퓨터'가 다시 들어가면 테스트가 실패합니다.
 - 문구만 보고 옮기지 말고, 그 키가 쓰이는 화면 코드를 찾아 무엇이 `{0}`에 들어가는지, 토스트·버튼·본문·결합 문구 중 어디에 쓰이는지 확인합니다.
 - **같은 키의 뜻이 버전마다 다르면 두 버전에서 모두 맞는 문장으로 씁니다.** 팩은 Hermes 버전을 구분할 수 없습니다. 개인정보, 삭제, 결제 안내는 어느 버전에서도 틀린 말이 되면 안 됩니다.
-- `{0}` 같은 자리 표시자는 빠뜨리지 않습니다.
+- `{0}` 같은 자리 표시자는 빠뜨리지 않습니다. [2번](#2-달라진-문구-찾기)의 비교 도구가 영어와 다른 문구를 알려 줍니다.
+- 한국어 낱말 뒤의 조사(은, 을·를, 와, 으로·로)가 그 낱말의 끝소리와 맞지 않으면 테스트가 실패합니다. 낱말을 바꿀 때 뒤의 조사를 그대로 두는 실수를 잡기 위해서입니다. '더 나은'의 '나은'처럼 조사가 아닌데 걸리는 낱말은 `tests/pack.test.mjs`의 `NOT_A_PARTICLE`에 더합니다.
+- 빈 문구나 한글이 하나도 없는 문구가 새로 생겨도 테스트가 실패합니다. 이름이나 파일 형식처럼 일부러 그렇게 두는 것은 `tests/pack.test.mjs`의 `IN_LATIN`이나 `EMPTY`에 더합니다.
 - **실행 중에 들어오는 이름 뒤에 `을(를)`, `(으)로`처럼 조사를 둘씩 적지 않습니다.** 이름은 대부분 영문이라 번역 파일에서는 조사를 고를 수 없습니다. 아래 셋 가운데 문장에 맞는 것을 씁니다. 번역 파일이나 스크립트 함수의 결과에 이런 표기가 있으면 테스트가 실패합니다.
   1. 이름 뒤에 그 이름이 가리키는 것을 적습니다: `{0} 모델을`, `{0} 계정으로`, `“{0}” 스킬을`. 화면 코드에서 그 자리에 무엇이 들어오는지 확인하고, 들어올 수 있는 모든 값에 맞는 말을 고릅니다. 같은 화면의 다른 문구가 그것을 무엇이라고 부르는지도 맞춥니다.
   2. 형태가 하나뿐인 말을 씁니다: `{0}에서`, `{0}의`, `{0}에`, `{0}만`, `{0}입니다`.
@@ -123,7 +133,6 @@ node tools/upstream.mjs --old ../hermes-v1.0.7 --new ../hermes-main --modules "$
 - 발음 규칙(`desktop/plugin.js`의 `wordSound`, `lastSound`)을 고칠 때는 같은 기능에서 이름마다 문장 모양이 달라지지 않도록, 읽는 법이 갈리는 이름도 가장 흔한 읽기 하나로 정합니다. 끝 철자 규칙과 다르게 읽히는 단어는 `WORD_SOUNDS`에 넣습니다. 숫자는 한국어로 읽습니다(일, 이, 삼). 고친 뒤에는 테스트에 예시를 더합니다.
 - **Hermes가 시간이나 낱말을 영어로 만들어 넣는 문장도 `desktop/plugin.js`의 함수로 옮깁니다.** 화면 코드에서 `{0}`에 무엇이 들어오는지 확인합니다. "12s", "1:05", "2d 3h" 같은 시간은 `koreanTime`, "about 5 minutes"는 `koreanWait`으로 바꾸고, "tools", "search" 같은 낱말은 `WORDS`에 더해 `koreanWord`로 바꿉니다. 음성 대화에서 승인을 묻는 내용은 `koreanRequest`가 바꿉니다. 처음 보는 값은 들어온 그대로 보여 줍니다. 새 모양이 생기면 테스트에 예시를 더합니다.
 - "could not"은 "하지 못했습니다", "cannot"은 "할 수 없습니다"로 구분합니다.
-- 괄호는 앞말에 붙여 씁니다: `전환(무료)`.
 - 번역문에는 보통 공백만 입력합니다. 다 고친 뒤 `node tools/nbsp.mjs`를 실행하면 "할 수", "실행 중", "한 번", "메시지 수"처럼 뒷말만 다음 줄로 넘어가면 어색한 자리의 공백이 줄이 바뀌지 않는 공백(U+00A0)으로 바뀝니다. 직접 입력하지 않습니다. 단축키 이름(`keybinds.*`)은 도구가 건너뜁니다. 단축키 목록의 검색이 입력한 문구를 통째로 찾기 때문입니다.
 - 분기나 배열이 필요한 항목은 `desktop/plugin.js`에 넣고 YAML에는 넣지 않습니다. 스크립트의 문장도 위의 조사 규칙을 따릅니다(`${model} 모델을`). 함수가 새로운 모양의 인수를 받으면 `tests/terms.test.mjs`의 `SAMPLES`에 그 모양을 더합니다. 그래야 인수에 따라 갈리는 문장을 빠짐없이 검사합니다.
 - `redesign.<영역>.*` 키는 새 인터페이스 화면이 자체적으로 가진 문구입니다(Hermes 1.0.3부터, 영어 원문은 각 화면의 `*-copy.ts`). 문자열만 받으므로 영어가 함수인 항목도 YAML의 `{0}`, `{1}` 문장으로만 바꿀 수 있고 `desktop/plugin.js`의 함수는 쓰이지 않습니다. 인수에 따라 갈리는 문장은 어느 경우에도 맞는 한 문장으로 적습니다.
@@ -136,26 +145,65 @@ node tools/upstream.mjs --old ../hermes-v1.0.7 --new ../hermes-main --modules "$
 ```bash
 node tools/nbsp.mjs
 node --test
-node tools/check.mjs --keys ../hermes-main/locales/_keys.desktop.json --missing ../missing.txt
-node tools/upstream.mjs --old ../hermes-v1.0.7 --new ../hermes-main --modules "$MODS" | tail -4
+node tools/check.mjs --keys ../hermes-$NEW/locales/_keys.desktop.json --missing ../missing.txt
+node tools/upstream.mjs --old ../hermes-$OLD --new ../hermes-$NEW --modules "$MODS" | sed -n '/^## Other values/,$p'
 hermes plugins validate .
 ```
 
 - `missing.txt`에는 일부러 영어로 둔 77개만 남아야 합니다.
 - `hermes plugins validate`가 "key(s) not in the English desktop catalog"라고 경고하는 것은 이전·다음 버전용 문구 때문이며 정상입니다.
 - `hermes plugins validate`의 보안 검사(security scan) 결과는 `safe`여야 합니다. `caution`이면 Hermes Desktop의 'Git에서 설치'가 막히고, 명령어 설치는 `--force`를 요구합니다.
-- 가능하면 이 팩을 설치한 Hermes Desktop에서 바뀐 화면을 직접 엽니다. 파일을 손으로 바꿨다면 `hermes gateway restart`를 하고 앱을 다시 켜야 보입니다.
-- `desktop/plugin.js`가 화면에 더하는 것은 줄바꿈 스타일 규칙 하나(`LINE_BREAKS`)뿐이어야 합니다. 앱의 요소를 지목하는 선택자를 쓰거나 화면의 요소를 읽고 바꾸면 공식 목록의 규칙(8번, SDK 범위)에 어긋납니다. 테스트가 이 규칙 하나만 있는지 확인합니다.
+- 바뀐 문구는 화면에 띄워 봅니다. 방법은 [아래](#화면에서-확인하기)에 있습니다.
+- **`desktop/plugin.js`가 화면에 더하는 스타일 규칙은 줄바꿈(`LINE_BREAKS`)과 작은 글씨의 한글 글꼴(`LABEL_FONT`) 둘뿐입니다.** 테스트가 이 둘만 있는지 확인합니다. 규칙을 더하거나 바꿀 때는 다음을 지킵니다.
+  - 문구를 고쳐서는 풀 수 없는 문제일 때만 더하고, 한국어 화면(`:root:lang(ko)`)에만 적용합니다.
+  - 앱의 요소를 지목하는 선택자를 쓰거나 화면의 요소를 읽고 바꾸지 않습니다. 공식 목록의 규칙(8번, SDK 범위)에 어긋납니다. 글꼴이나 이미지를 인터넷에서 받아 오지도 않습니다.
+  - README의 "안전한가요?"에 무엇을 더하는지 적고, 다음 공식 목록 PR에도 적습니다.
+  - `LABEL_FONT`는 Hermes의 `--portal-font-signal` 값(`apps/desktop/src/app/redesign/tokens/type.css`)에 한글 글꼴을 끼워 넣은 것입니다. 새 버전에서 이 값이 달라졌으면 맞춰 고치고, Hermes가 한글 글꼴을 직접 넣으면 규칙을 지웁니다. 아래 명령으로 달라진 곳을 봅니다.
+    ```bash
+    git diff --no-index ../hermes-$OLD/apps/desktop/src/app/redesign/tokens/type.css ../hermes-$NEW/apps/desktop/src/app/redesign/tokens/type.css
+    ```
+  - 이 규칙의 글꼴 높이(`ascent-override` 102%, `descent-override` 30%)는 Hermes가 작은 글씨에 쓰는 JetBrains Mono의 값입니다. 그래서 한글이 들어가도 줄이 높아지거나 글자가 위아래로 움직이지 않습니다. Hermes가 작은 글씨의 글꼴을 바꾸면 이 값도 새 글꼴에 맞춥니다.
+  - 이 규칙의 마지막 값은 `--dt-font-mono`가 아니라 `--portal-font-mono`입니다. 두 값은 같지만 `--portal-font-mono`는 새 인터페이스에만 있습니다. 그래서 기존 인터페이스에서는 규칙 전체가 무시되고 글꼴이 원래대로 남습니다. `--dt-font-mono`로 줄여 쓰면 기존 인터페이스의 음성 설정에 있는 글씨까지 바뀝니다.
+
+### 화면에서 확인하기
+
+코드만 보고 고친 문구는 화면에서 어색하거나 자리에 들어가지 않을 수 있으므로, 바뀐 문구는 실제 화면에 띄워 봅니다. 평소 쓰는 Hermes를 건드리지 않게 설정 폴더(`HERMES_HOME`)를 따로 만들어 시험합니다. 아래는 Windows의 Hermes 1.0.8에서 확인한 방법이고, 이 저장소 폴더에서 실행합니다.
+
+```bash
+export HERMES_HOME="$(cygpath -m "$PWD/..")/hermes-test"
+mkdir -p "$HERMES_HOME/plugins/hermes-lang-ko-plus"
+cp -r plugin.yaml __init__.py locales desktop "$HERMES_HOME/plugins/hermes-lang-ko-plus/"
+hermes plugins enable hermes-lang-ko-plus
+hermes config set display.language ko
+hermes config set webapp.enabled true
+hermes config set webapp.port 9377
+hermes gateway run --listen 127.0.0.1:9377
+```
+
+마지막 명령은 끝나지 않고 계속 돕니다. 다른 창에서 `HERMES_HOME`을 똑같이 정하고 `hermes webapp --no-open --skip-build`를 실행하면 60초 동안 쓸 수 있는 주소가 나옵니다. 그 주소를 브라우저에서 열면 Hermes Desktop과 같은 화면이 나옵니다.
+
+- **앱에서 실행** 스위치는 처음에 꺼져 있습니다. **에이전트 → Hermes → 플러그인**에서 켜야 `desktop/plugin.js`의 문구와 스타일 규칙이 적용됩니다.
+- 파일을 고친 뒤에는 다시 복사하고 `hermes gateway run`을 다시 시작합니다. `desktop/plugin.js`는 `$HERMES_HOME/desktop-plugins/hermes-lang-ko-plus/`에도 복사합니다.
+- 주소의 `#` 앞에 `?shell=classic`을 넣으면 기존 인터페이스, `?shell=redesign`을 넣으면 새 인터페이스가 열립니다. 언어 팩의 문구는 두 인터페이스에 모두 나오므로 둘 다 봅니다.
+- 글꼴, 창 모양, 앱이 켜지는 동안의 문구처럼 브라우저에서 확인할 수 없는 것은 **Hermes Desktop 창**에서 봅니다.
+  - 환경 변수 `HERMES_DESKTOP_USER_DATA_DIR`에 시험용 폴더를 정하고 앱을 실행하면 평소 쓰는 설정과 분리된 창이 열립니다. 이 창은 그 폴더 아래의 `hermes-home`을 설정 폴더로 쓰므로, 위와 같은 방법으로 그곳에 팩과 언어 설정을 먼저 넣습니다.
+  - 이때 `HERMES_HOME`은 비워 둡니다. `HERMES_DESKTOP_SKIP_PROTOCOL_REGISTRATION=1`도 정합니다. 정하지 않으면 `hermes://` 링크를 여는 앱이 시험용 창으로 바뀔 수 있습니다.
+- 앱이 스스로 띄우지 않는 문구(오류, 권한 확인 등)는 화면 코드에서 조건을 찾아 시험 자료로 띄웁니다. 띄우지 못한 문구는 `CHANGELOG.md`의 **확인하지 못한 것**에 적습니다.
+- 끝나면 시작한 프로그램을 모두 끄고 시험 폴더를 지웁니다.
 
 ## 5. 이 저장소에 올리기
 
 1. `plugin.yaml`의 `version`을 올립니다.
 2. `CHANGELOG.md`와 `CHANGELOG.en.md` 맨 위에 새 버전을 적습니다. 한 줄 요약 다음에 **바뀐 것**, **확인한 것**, **확인하지 못한 것**으로 나눕니다. 확인하지 않은 것은 확인했다고 쓰지 않습니다.
-3. `README.md`와 `README.en.md`의 개수와 기준 버전을 고치고, "바뀐 점"(최근 네 버전의 한 줄 요약)에 새 버전을 더합니다.
+3. `README.md`와 `README.en.md`의 개수와 기준 버전을 고치고, "바뀐 점"(최근 네 버전의 한 줄 요약)에 새 버전을 더합니다. 버전, 날짜, 전체 개수가 파일마다 다르거나 문서 안의 링크가 끊기면 테스트가 알려 줍니다. 번역 범위 표의 개수는 비교 도구와 `check.mjs`의 결과를 보고 직접 고칩니다.
 4. 화면이 달라졌으면 `docs/`의 이미지를 새로 찍습니다. 대화 내용이나 계정 정보가 보이지 않게 합니다. 대표 이미지는 1200x600입니다.
 5. 보이지 않는 문자(U+2060 단어 연결 문자, U+200B 폭 없는 공백, 글자 방향 기호 등)가 들어가지 않았는지 봅니다. `node --test`가 찾아 주고, `node tools/invisible.mjs`가 빼 줍니다.
    - 0.4.4~0.4.6은 GitHub 화면에서 한국어 낱말이 줄 끝에서 나뉘지 않도록 문서의 낱말 글자 사이에 U+2060을 넣었습니다. 그런데 Hermes의 설치 보안 검사가 이 문자가 있는 줄을 숨은 명령일 수 있다며 '높음'으로 보고해 'Git에서 설치'가 막혔습니다. 그래서 0.4.7에서 뺐고, GitHub에서는 낱말이 줄 끝에서 나뉘어 보일 수 있습니다.
-6. `main`에 올립니다.
+6. 새 브랜치에 커밋하고 이 저장소에 PR을 엽니다. 저장소 주소로 설치하고 자동 업데이트를 켠 사용자는 `main`에 올라간 것을 하루 안에 받으므로, `main`에 바로 커밋하지 않습니다.
+   - 커밋의 이메일은 GitHub의 noreply 주소로 합니다(`git log -1 --format=%ae`로 확인). 저장소가 공개되어 있어 커밋에 적힌 이메일은 누구나 볼 수 있습니다.
+   - 공개하기 전에 바뀐 내용 전체를, 고친 사람이 아닌 다른 사람이나 AI가 한 번 더 검토합니다.
+7. 검사를 마친 커밋을 그대로 `main`에 올립니다. `git push origin <커밋>:refs/heads/main`을 쓰면 PR은 저절로 병합된 것으로 바뀌고, 검사한 커밋과 `main`의 커밋이 같습니다. GitHub의 병합 버튼은 새 커밋을 만듭니다.
+8. `main`을 새 폴더에 받아 `node --test`가 통과하는지 확인합니다.
 
 ## 6. 공식 목록에 반영하기
 
@@ -165,7 +213,12 @@ Hermes Market은 `NousResearch/hermes-agent`의 `plugin-catalog/hermes-lang-ko-p
    ```bash
    gh pr list --repo NousResearch/hermes-agent --author KimDaeHwan99 --state open
    ```
-   있으면 [주기](#주기)의 규칙대로 그 PR은 두고 병합을 기다립니다. 관리자가 수정을 요청했거나 PR에 올린 버전에 문제가 있을 때만 그 PR의 브랜치를 고칩니다.
+   있으면 새 PR을 만들지 않고, [주기](#주기)의 규칙에 따라 그 PR의 브랜치를 고치거나 그대로 두고 기다립니다. 관리자의 검토가 시작됐는지는 아래 명령으로 봅니다.
+   ```bash
+   gh pr view <번호> --repo NousResearch/hermes-agent --json mergeStateStatus,reviewDecision,reviews,comments,statusCheckRollup
+   ```
+   - 의견이나 검토를 남긴 사람의 `authorAssociation`이 `OWNER`, `MEMBER`, `COLLABORATOR`이거나 자동 검사 결과(`statusCheckRollup`)가 있으면 시작된 것입니다. `CONTRIBUTOR`의 의견은 관리자의 검토가 아니지만, 지적한 내용은 확인합니다.
+   - PR을 고칠 때는 항목 파일뿐 아니라 PR의 제목과 본문도 새 버전에 맞추고, 무엇이 달라졌는지 본문에 적습니다. 방법은 아래 3번부터 5번까지와 같습니다.
 2. 열린 PR이 없으면 새 PR을 올릴 때인지 확인합니다. 최신 Hermes 정식 버전의 소스를 받고([1번](#1-소스-받기)), 공식 목록에 올라간 버전(항목 파일의 `sha`)과 이 저장소의 최신 버전을 그 정식 버전의 키 목록으로 각각 검사합니다.
    ```bash
    git worktree add ../catalog-pin <항목 파일의 sha>
@@ -178,7 +231,7 @@ Hermes Market은 `NousResearch/hermes-agent`의 `plugin-catalog/hermes-lang-ko-p
    - 둘 다 아니면 아직 올리지 않습니다. 사용자 눈에 띄는 문제를 고친 버전은 [주기](#주기)대로 기다리지 않고 올립니다.
 
    올릴 때가 되면 최신 `main`에서 새 브랜치를 만들어 새 PR을 엽니다.
-3. 항목 파일에서 `sha`, `version`, `image`와 `screenshots` 주소 속 커밋을 모두 새 커밋으로 바꿉니다. `description`에 적힌 Hermes 버전도 확인합니다. 표지(`docs/catalog-cover.jpg`)와 스크린샷에 예전 문구가 남아 있으면 먼저 새로 찍어 이 저장소에 올리고, 그 커밋을 적습니다. 플러그인이 하는 일이 달라졌으면 `description`과 PR 본문에 그대로 적습니다(0.4.0부터 화면에 스타일 규칙 하나를 더합니다).
+3. 항목 파일에서 `sha`, `version`, `image`와 `screenshots` 주소 속 커밋을 모두 새 커밋으로 바꿉니다. `description`에 적힌 Hermes 버전도 확인합니다. 표지(`docs/catalog-cover.jpg`)와 스크린샷에 예전 문구가 남아 있으면 먼저 새로 찍어 이 저장소에 올리고, 그 커밋을 적습니다. 플러그인이 하는 일이 달라졌으면 `description`과 PR 본문에 그대로 적습니다(0.4.0부터 줄바꿈 스타일 규칙을, 0.4.14부터 작은 글씨의 한글 글꼴 규칙을 화면에 더합니다).
 4. 검사합니다. 첫 번째 명령에는 `ruamel.yaml`이 설치된 Python이 필요합니다.
    ```bash
    python scripts/validate_plugin_catalog.py plugin-catalog/hermes-lang-ko-plus.yaml

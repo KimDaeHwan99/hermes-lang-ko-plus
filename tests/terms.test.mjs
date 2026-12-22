@@ -186,7 +186,9 @@ const RETIRED = [
   { word: /터미널 백엔드/, use: '실행 백엔드 (execution/terminal backend)' },
   { word: /페이로드/, use: '데이터 (webhook payload)' },
   { word: /마스코트/, use: '펫 (petdex mascot/pet)' },
-  { word: /야간 (?:Canary )?미리보기 빌드/, use: '일일 미리보기 빌드 (nightly preview build)' }
+  { word: /야간 (?:Canary )?미리보기 빌드/, use: '일일 미리보기 빌드 (nightly preview build)' },
+  // Never used here, and not to be: other programs say 다운로드.
+  { word: /내려 ?받/, use: '다운로드 (download)' }
 ];
 
 test('terms: a replaced word does not come back', () => {
@@ -201,6 +203,7 @@ test('terms: a replaced word does not come back', () => {
 /**
  * Keys whose names fix the feature, and the word of that feature. A key set "aside" belongs to the feature but
  * does not name the thing (a button such as "open"), so only the other feature's word is ruled out there.
+ * An entry without `must` only rules a word out.
  */
 const FEATURES = [
   {
@@ -331,6 +334,12 @@ const FEATURES = [
     must: /할 일/
   },
   {
+    // Found in the code of these screens for 0.4.13: it is the computer that runs Hermes, not the one with the app.
+    name: 'a computer that can be another, connected one is not 이 컴퓨터',
+    keys: /^(redesign\.(cloudMachines\.errors|machineVersions|overviewActions|routines\.banner)\.\w+|redesign\.(connections\.provider\.disconnectBody|newSession\.blankHint|sshAgentTools\.toggleDesc)|settings\.(vault\.(\w+\.)*\w+|connections\.\w+|gateway\.(auth\w+|probing)|toolsets\.postSetupHint)|shell\.gatewayMenu\.\w+|prompts\.vault\w+|sessionImport\.emptyHelp|firstRun\.guide\.upgradeRequired|profiles\.fleet\.allOnGateway|promptNotices\.desktopCommands\.saveLegacyRefused)$/,
+    never: /이 컴퓨터/
+  },
+  {
     name: 'the Disabled state is 꺼짐',
     keys: /(^|\.)(disabled|platformDisabled|pluginDisabled|curatorDisabled|disabledTitle)$/,
     must: /꺼짐|껐|꺼져/,
@@ -343,7 +352,7 @@ test('terms: each feature keeps its own word', () => {
     const matched = [...strings].filter(([key]) => keys.test(key));
     assert.ok(matched.length >= 2, `${name}: the keys were renamed, update the pattern`);
     for (const [key, value] of matched) {
-      if (!(key in aside)) assert.match(value, must, `${name}: ${key}`);
+      if (must && !(key in aside)) assert.match(value, must, `${name}: ${key}`);
       if (never) assert.doesNotMatch(value, never, `${name}: ${key}`);
     }
     for (const key of Object.keys(aside)) assert.ok(strings.has(key), `${name}: ${key} is gone, drop it from the list`);

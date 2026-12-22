@@ -34,6 +34,43 @@ test('catalog: values are Korean text with sane placeholders', () => {
   }
 });
 
+/** What may stand without any Korean: names, file formats, and an example that has to be typed in English. */
+const IN_LATIN = new Set([
+  'Hermes', 'Hermes Agent', 'Hermes Cloud', 'Hermes Cloud · {0}', 'Google', 'Google Workspace', 'ElevenLabs', 'Karborn',
+  'Word(.docx)', 'Markdown(.md)', 'PDF(.pdf)', 'URL', 'RAM {0}', 'v{0}', 'every 2 hours'
+]);
+/** Pieces of a sentence that stay empty, because in Korean nothing comes before the name. */
+const EMPTY = new Set(['composer.themeTryPre', 'profiles.deleteDescPrefix', 'webhooks.deleteDescPrefix']);
+
+test('catalog: no string is empty or left in English', () => {
+  for (const [key, value] of entries) {
+    assert.equal(value.trim() === '', EMPTY.has(key), `${key} is empty, or no longer needs its exception`);
+    if (/[A-Za-z]/.test(value) && !/[가-힣]/.test(value)) assert.ok(IN_LATIN.has(value), `${key} has no Korean: ${value}`);
+  }
+});
+
+/** Whole words that only end like a particle ("더 나은", "이름 지을 때"). */
+const NOT_A_PARTICLE = new Set(['경로', '통로', '진로', '나은', '지은', '지을', '이은', '이을', '마을', '가을']);
+
+test('catalog: a particle after a Korean word fits the sound before it', () => {
+  // 은, 을 and 으로 follow a consonant, 를, 와 and 로 a vowel, and after ㄹ it is 로. The other particles are left
+  // out, because many words end in the same letters.
+  const misfits = value =>
+    [...value.matchAll(/[가-힣]*?([가-힣])(으로|로|은|을|를|와)(?![가-힣])/g)]
+      .filter(([word, before, particle]) => {
+        if (NOT_A_PARTICLE.has(word)) return false;
+        const final = (before.charCodeAt(0) - 0xac00) % 28; // 0 is no final consonant, 8 is ㄹ
+        if (particle === '으로') return final === 0 || final === 8;
+        if (particle === '로') return final !== 0 && final !== 8;
+        return ['은', '을'].includes(particle) === (final === 0);
+      })
+      .map(([word]) => word);
+  for (const [key, value] of entries) assert.deepEqual(misfits(value), [], `${key}: ${value}`);
+  const wrong = ['설정를', '도구은', '메시지은', '모델와', '폴더으로', '파일으로', '화면로', '환경로'];
+  assert.deepEqual(misfits(wrong.join(' ')), wrong);
+  assert.deepEqual(misfits('설정을 파일로 도구는 모델과 폴더로 화면으로 앞으로 더 나은 경로 이름 지을 때'), []);
+});
+
 test('catalog: no string offers both forms of a particle', () => {
   // A string in the catalog puts a noun after the name ("{0} 모델을") or uses a particle that has one form
   // ("{0}에서"). A sentence that needs the particle right after the name is a function in desktop/plugin.js.
@@ -67,16 +104,24 @@ test('Desktop half: no imports, network or storage, and one style is all it adds
   assert.deepEqual(source.match(/document\..*/g), ["document.createElement('style')", 'document.head.append(style)']);
 });
 
-test('line breaks: the style keeps words whole in the Korean interface only and goes away with the plugin', () => {
+test('style: line breaks and the font of small labels, in the Korean interface only, gone with the plugin', () => {
   assert.deepEqual(styles.map(style => style.tag), ['style']);
-  const css = styles[0].textContent;
-  // One rule on the root element, for Korean only: it names no element of the app.
-  assert.equal(css.replace(/\s+/g, ' ').trim(), ':root:lang(ko) { word-break: keep-all; overflow-wrap: break-word; }');
+  const rules = [...styles[0].textContent.replace(/\s+/g, ' ').matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(([, name, body]) => [name.trim(), body.trim()]);
+  // Two rules on the root element, for Korean only: they name no element of the app (docs/UPDATING.md, section 4).
+  // The two font faces use fonts of the computer, for Korean letters and spaces only, at the height of Hermes's own font.
+  const face = (weight, font) =>
+    `font-family: 'hermes-lang-ko-plus'; font-weight: ${weight}; src: local('${font}'); ascent-override: 102%; descent-override: 30%; line-gap-override: 0%; unicode-range: U+0020, U+00A0, U+1100-11FF, U+3130-318F, U+A960-A97F, U+AC00-D7FF;`;
+  assert.deepEqual(rules, [
+    [':root:lang(ko)', 'word-break: keep-all; overflow-wrap: break-word;'],
+    ['@font-face', face('100 500', 'Malgun Gothic')],
+    ['@font-face', face('600 900', 'Malgun Gothic Bold')],
+    [':root:root:lang(ko)', "--portal-font-signal: var(--dt-font-chosen, 'hermes-lang-ko-plus'), 'hermes-lang-ko-plus', var(--portal-font-mono);"]
+  ]);
   dispose();
   assert.equal(styles.length, 0);
 });
 
-test('line breaks: a page that cannot take the style still gets the translations', () => {
+test('style: a page that cannot take it still gets the translations', () => {
   // Hermes unloads a plugin whose register() throws, and that would take the translations with it.
   // There is no `document` here (the stand-in exists only inside readCompanion), so adding the style fails.
   assert.equal(typeof document, 'undefined');

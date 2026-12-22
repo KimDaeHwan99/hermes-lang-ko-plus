@@ -1,7 +1,7 @@
 # 0.4.12 용어집·문장 검수 시트 (LQA Sheets)
 
 > 한국어 언어 팩 **0.4.12** (Hermes Desktop **1.0.8** 기준 · `locales/ko.desktop.yaml` 7,568개 + `desktop/plugin.js` 115개)의 전체 용어집과 문장 검수 시트입니다.  
-> 유지 관리자가 번역 방향과 기준을 정하고, **Gemini Neon(High)**이 전체 용어집 845줄·문구 7,683개 전수 검수 및 실제 Hermes 1.0.8 화면 코드(`.tsx`/`.ts`) 대조 검증을 수행했습니다.
+> 유지 관리자가 번역 방향과 기준을 정하고, **Gemini Neon**(High)이 전체 용어집 845줄·문구 7,683개 전수 검수 및 실제 Hermes 1.0.8 화면 코드(`.tsx`/`.ts`) 대조 검증을 수행했습니다.
 
 ---
 
@@ -32,7 +32,7 @@
 
 ## 3. 의견 보내기
 
-어색한 번역이나 오역을 발견하셨다면 [이슈](https://github.com/KimDaeHwan99/hermes-lang-ko-plus/issues)에 **문구 번호** 또는 **문구 이름(키)**과 함께 알려 주세요.
+어색한 번역이나 오역을 발견하셨다면 [이슈](https://github.com/KimDaeHwan99/hermes-lang-ko-plus/issues)에 **문구 번호** 또는 **문구 이름**(키)과 함께 알려 주세요.
 
 ---
 

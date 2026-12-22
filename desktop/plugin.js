@@ -10,9 +10,10 @@
  * This file registers exactly those entries for `ko` and nothing else: no key
  * here is also in the YAML, so the two halves never compete.
  *
- * It also adds one style element with one rule, so that Korean lines break
- * between words (LINE_BREAKS below). Nothing else: no network, no storage, no
- * imports, and no other access to the page.
+ * It also adds one style element with two rules for the Korean interface: lines
+ * break between words (LINE_BREAKS below), and small labels get a Korean font
+ * (LABEL_FONT below). Nothing else: no network, no storage, no imports, and no
+ * other access to the page.
  */
 
 /**
@@ -30,6 +31,53 @@ const LINE_BREAKS = `
 :root:lang(ko) {
   word-break: keep-all;
   overflow-wrap: break-word;
+}
+`
+
+/**
+ * The Korean font of the new interface's small labels: the status bar, tags and
+ * captions. Hermes draws them in monospace fonts that have no Korean letters, so
+ * on Windows the browser takes its own monospace font for Korean, 굴림체. These
+ * labels are read, not lined up like code, so their Korean letters and the spaces
+ * between the words get 맑은 고딕.
+ *
+ * The font face covers Korean letters and spaces only and downloads nothing:
+ * `local()` names a font of the computer. Where that font is missing (a Mac,
+ * Linux), the labels look as before. The three `-override` lines give the face the
+ * height of JetBrains Mono, the font Hermes uses here, so that no label gets taller
+ * and no text moves up or down.
+ *
+ * The rule sets one variable on the root element, the one Hermes keeps for these
+ * labels (app/redesign/tokens/type.css), and names no element of the app. A font
+ * chosen in the settings still comes first. `:root` is there twice so that this
+ * value wins over the one Hermes sets, whichever style is loaded last.
+ *
+ * The list ends with `--portal-font-mono`, not with the `--dt-font-mono` it stands
+ * for, because Hermes defines the first one only in the new interface. In the classic
+ * interface the whole value is invalid for that reason, and its labels keep the font
+ * of the text around them, as they do without this rule.
+ */
+const LABEL_FONT = `
+@font-face {
+  font-family: 'hermes-lang-ko-plus';
+  font-weight: 100 500;
+  src: local('Malgun Gothic');
+  ascent-override: 102%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+  unicode-range: U+0020, U+00A0, U+1100-11FF, U+3130-318F, U+A960-A97F, U+AC00-D7FF;
+}
+@font-face {
+  font-family: 'hermes-lang-ko-plus';
+  font-weight: 600 900;
+  src: local('Malgun Gothic Bold');
+  ascent-override: 102%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+  unicode-range: U+0020, U+00A0, U+1100-11FF, U+3130-318F, U+A960-A97F, U+AC00-D7FF;
+}
+:root:root:lang(ko) {
+  --portal-font-signal: var(--dt-font-chosen, 'hermes-lang-ko-plus'), 'hermes-lang-ko-plus', var(--portal-font-mono);
 }
 `
 
@@ -723,16 +771,16 @@ export default {
       translations
     })
 
-    // The style only changes where lines break. Hermes unloads everything a plugin registered when
-    // its register() throws, so a page that cannot take the style must not cost the translations above.
+    // The style only changes where lines break and one font. Hermes unloads everything a plugin registered
+    // when its register() throws, so a page that cannot take the style must not cost the translations above.
     try {
       const style = document.createElement('style')
-      style.textContent = LINE_BREAKS
+      style.textContent = LINE_BREAKS + LABEL_FONT
       document.head.append(style)
       // Runs when the plugin is turned off, updated or reloaded.
       ctx.onDispose?.(() => style.remove())
     } catch (error) {
-      console.warn('[hermes-lang-ko-plus] The line-break style was not added.', error)
+      console.warn('[hermes-lang-ko-plus] The style was not added.', error)
     }
   }
 }

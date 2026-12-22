@@ -4,6 +4,47 @@ Changes to hermes-lang-ko-plus by version, newest first. Installation and usage 
 
 한국어: [CHANGELOG.md](CHANGELOG.md)
 
+## 0.4.14 (2026-12-22)
+
+The descriptions of three slash commands that stayed in English are now Korean, and on Windows the small labels appear in Malgun Gothic instead of GulimChe. The README explains why the interface turns English when you select another agent or computer, and what to do. All 82 strings changed in 0.4.13 have now been seen on screen. The work was done with AI (Claude).
+
+**Changed**
+
+- **Three slash-command descriptions that stayed in English**: in the list that opens when you type `/`, only these three were not Korean. They are missing from Hermes's string catalog and stand only in its command code, so they had gone unnoticed.
+  - `/autoprune`: "Turn automatic pruning of old sessions on or off" → "오래된 대화 자동 삭제 켜기/끄기"
+  - `/backup`: "State snapshots and shareable profile archives (snapshot, export, import)" → "상태 스냅샷과 공유용 에이전트 아카이브 관리(snapshot, export, import)"
+  - `/billing`: "Your Nous balance and plan; `topup` adds credits, `upgrade` changes your plan" → "Nous 잔액과 요금제 표시, `topup`으로 크레딧 충전, `upgrade`로 요금제 변경"
+  - The keys that `hermes plugins validate` lists as not in the English catalog go from 31 to 34. This does not affect installing or using the pack.
+- **Small labels that appeared in GulimChe on Windows**: the font of the new interface's status bar, tags and captions has no Korean letters, so Windows drew the Korean ones in GulimChe (굴림체). Korean letters and spaces there are now drawn in Malgun Gothic (맑은 고딕).
+  - `desktop/plugin.js` now adds two style rules instead of one: line breaking and the Korean font. The new one takes effect only in Korean and only in the new interface, and changes a single value, the one Hermes keeps for the font of these labels (`--portal-font-signal`). It names no element of the app and downloads no font.
+  - The letters have the height of the original font, so no line gets taller and nothing moves. A font chosen in Settings still comes first, and computers without Malgun Gothic (a Mac, Linux) look as before.
+- **README**
+  - [Choose Korean](README.en.md#choose-korean) explains why the interface turns English when you select another agent or computer: Hermes stores the display language per agent. It is not a fault.
+  - Corrected: an English placeholder in the composer does not always mean that the Desktop half is switched off. In the classic interface the chat that is open when the app starts can show one even with the switch on.
+  - A new section on the [font of small labels](README.en.md#font-of-small-labels), and both style rules are listed under what the plugin does.
+- **Issue forms**: a field for the version of the pack, and where to look first when the whole interface has turned English.
+- **Checks and rules for those who edit the translation**
+  - `tools/upstream.mjs` lists slash commands without a Korean description, and strings whose placeholders such as `{0}` differ from the English.
+  - Six more tests find empty strings and strings left in English, particles that do not fit the word before them, versions, dates and counts that differ between files, bold text that GitHub would not show as bold, and broken links inside the documents.
+  - [docs/UPDATING.md](docs/UPDATING.md) (Korean) now says how to choose the word that people commonly use, when to write "이 컴퓨터" (this computer), how to look at strings on screen, that someone else reviews a release before it is published, and what to do with a catalog PR that is already open.
+
+**Checked**
+
+- `node --test` (all 34 tests pass), `node tools/check.mjs`, `node tools/nbsp.mjs --check`, `node tools/invisible.mjs --check` and `hermes plugins validate .` (Hermes 1.0.8, security scan `safe`) all pass.
+- Loaded through the language registry of Hermes 1.0.4, 1.0.7, 1.0.8 and main (`d02acbd`): 7,390, 7,493, 7,541 and 7,531 YAML strings show in Korean, with 0 of a wrong type and 0 with other placeholders. The three descriptions are not part of these numbers.
+- **All 82 strings changed in 0.4.13** were shown in the browser version of Hermes 1.0.8 (`hermes webapp`, the same interface code as the app): 38 by the app itself, 44 with test data or faked answers.
+- The slash-command list with its 55 commands was opened on screen: every description is Korean, these three included.
+- **The font rule**
+  - The fonts really used were measured in the Hermes Desktop 1.0.8 window: with the rule, the Korean text of small labels is all in Malgun Gothic and none in GulimChe. With the rule off, the same labels are in GulimChe again.
+  - Every small label was filled with Korean letters and compared with Hermes's own value on 33 pages of the new interface (1280x800), 11 pages at 900x700 and the design-system page (403 labels): nothing got taller or wider, and nothing was cut off. On 12 pages of the classic interface every font, size and position is the same with the rule and without it.
+  - In 126 combinations (7 sizes, 2 weights, 3 line heights; Latin, Korean and mixed text) the height of the line and the vertical position of the text are the same as before. With Malgun Gothic missing (simulated) the layout does not change at all, and the rule does not apply to the English or the Japanese interface.
+- What the README says about the language of other agents and computers, about setting it on screen and by command, and about the placeholder at the start of the app was checked in Hermes 1.0.8, in the browser and in the app window.
+
+**Not checked**
+
+- Not seen on a Mac or on Linux.
+- 44 of the strings changed in 0.4.13 were shown with test data, not in the situation they are meant for.
+
 ## 0.4.13 (2026-12-22)
 
 Every string of the YAML was compared with its English source again, and doubtful ones were checked in the code of Hermes 1.0.8. 82 strings are corrected (78 changed, 4 added), among them 8 security notices that did not match what Hermes does. The review and the corrections were done with AI (Claude).

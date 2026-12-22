@@ -7,8 +7,10 @@
 // --modules  a Hermes folder with its node_modules installed, for esbuild and the app's own imports
 //
 // It prints the strings that are new, removed, or whose English changed under the same key (with the
-// pack's Korean beside them), then how many pack strings each version shows in Korean. docs/UPDATING.md
-// has the whole procedure. It only prints: the pack and the Hermes folders are never written to.
+// pack's Korean beside them), the strings whose values ({0}, {1}) are not those of the English, the slash
+// commands without a Korean description, then how many pack strings each version shows in Korean.
+// docs/UPDATING.md has the whole procedure. It only prints: the pack and the Hermes folders are never
+// written to.
 import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
@@ -55,6 +57,36 @@ async function load(name) {
   return { english: bundle.english(), exported, result: bundle.show(entries, exported) };
 }
 
+/** The values a sentence shows, each once: "{0} {1}". */
+const values = text => [...new Set(text.match(/\{\d\}/g) ?? [])].sort().join(' ');
+/** Leaves a value out on purpose: a redesign.* string cannot branch, and this one has to read well for one agent too. */
+const VALUE_LEFT_OUT = new Set(['redesign.agentOverview.needsSetupSummary']);
+
+/** Pack strings that show other values than the English of this version, in either interface. */
+function otherValues(english) {
+  return entries.filter(([key, text]) => {
+    const wordings = [english[key]?.text, english[key]?.classic].filter(wording => wording != null);
+    return !VALUE_LEFT_OUT.has(key) && wordings.length > 0 && !wordings.some(wording => values(wording) === values(text));
+  });
+}
+
+/**
+ * The slash commands the chat box offers, as [name, English description]. Hermes keeps them in Python, outside
+ * its list of interface strings, so a new one would stay in English without showing up as a new string.
+ * null: the file is not in the checkout, or it is written in a way this does not read.
+ */
+function slashCommands(source) {
+  const path = join(source, 'hermes_cli', 'commands.py');
+  if (!existsSync(path)) return null;
+  // One "    CommandDef(...)" per command; a blank line ends the group it stands in.
+  const parts = readFileSync(path, 'utf8').replaceAll('\r', '').split(/^ {4}CommandDef\(/m).slice(1);
+  const commands = parts.map(part => part.split('\n\n')[0]);
+  const read = commands.map(command => [command, ...(command.match(/^\s*"([^"]+)",\s*"((?:[^"\\]|\\.)*)"/) ?? []).slice(1)]);
+  if (!read.length || read.some(([, name]) => !name)) return null;
+  // Hermes Desktop does not offer the commands of messaging apps, nor those with a `desktop` note (hidden, terminal …).
+  return read.filter(([command]) => !/\b(gateway_only=True|desktop=")/.test(command)).map(([, name, english]) => [name, english]);
+}
+
 const oneLine = text => (text == null ? '(not plain text, read the source)' : text.replace(/\n/g, '\\n'));
 const where = key => (overlaps(key, leaves) ? ' [desktop/plugin.js]' : korean.has(key) ? ' [in the pack]' : '');
 
@@ -86,6 +118,17 @@ try {
   }
   console.log(`\n## Removed: ${removed.length}`);
   for (const key of removed) console.log(key + where(key));
+
+  for (const [name, { english }] of [['old', before], ['new', after]]) {
+    const other = otherValues(english);
+    console.log(`\n## Other values than the English (${name} version): ${other.length}`);
+    for (const [key, text] of other) console.log(`${key}\n  EN ${oneLine(english[key].text)}\n  KO ${text}`);
+  }
+
+  const commands = slashCommands(folders.new);
+  const undescribed = (commands ?? []).filter(([name]) => !korean.has(`composer.commandDescs./${name}`));
+  console.log(`\n## Slash commands without a Korean description: ${commands ? `${undescribed.length} of ${commands.length}` : 'not checked, read hermes_cli/commands.py'}`);
+  for (const [name, english] of undescribed) console.log(`composer.commandDescs./${name}\n  EN ${english}`);
 
   console.log('\n## The pack in each version');
   let wrong = 0;
