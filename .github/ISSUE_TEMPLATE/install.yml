@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        먼저 README의 [잘 설치됐는지 확인](https://github.com/KimDaeHwan99/hermes-lang-ko-plus#잘-설치됐는지-확인)과 [자주 묻는 질문](https://github.com/KimDaeHwan99/hermes-lang-ko-plus#자주-묻는-질문)을 봐 주세요. 언어를 한국어로 고르거나 화면용 스위치를 켜면 해결되는 경우가 많습니다.
+        먼저 README의 [잘 설치됐는지 확인](https://github.com/KimDaeHwan99/hermes-lang-ko-plus#잘-설치됐는지-확인)과 [자주 묻는 질문](https://github.com/KimDaeHwan99/hermes-lang-ko-plus#자주-묻는-질문)을 봐 주세요. Hermes Desktop을 완전히 껐다 켜거나, 언어를 한국어로 고르거나, 화면용 스위치를 켜면 해결되는 경우가 많습니다.
         스크린샷이나 오류 문구에 대화 내용, 개인 정보, API 키가 보이지 않는지 올리기 전에 확인해 주세요.
   - type: dropdown
     id: how

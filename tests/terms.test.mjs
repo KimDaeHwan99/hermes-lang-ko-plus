@@ -1,6 +1,6 @@
 // Run with: node --test
 //
-// One English term keeps one Korean word wherever it names the same thing (README, "주요 용어"). The grammar may
+// One English term keeps one Korean word wherever it names the same thing (docs/TERMS.md). The grammar may
 // change the form of the word, never the word. The English is not in this repo, so these checks read the
 // Korean: a word that was replaced must not come back, and a key whose name fixes the feature must use that
 // feature's word. Where another word is right, the key is listed with the reason.
@@ -386,7 +386,7 @@ const FEATURES = [
     never: /(?<![가-힣])이 (컴퓨터|기기)/
   },
   {
-    // Found in the code of Hermes 1.0.4 to 1.0.8 for 0.4.19 (docs/UPDATING.md, section 3): the English says it is encrypted.
+    // Found in the code of Hermes 1.0.4 to 1.0.8 for 0.4.19 (docs/UPDATING.md, section 2): the English says it is encrypted.
     name: 'the extra headers of a saved machine are not encrypted',
     keys: /^settings\.connections\.headersDesc$/,
     must: /값은 암호화하지 않고 현재 사용자 계정만 읽을 수 있는 일반 파일에 저장합니다\./,
