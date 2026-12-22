@@ -2,7 +2,7 @@
 
 > 한국어 언어 팩 **0.4.12** (Hermes Desktop **1.0.8** 기준 · `locales/ko.desktop.yaml` 7,568개 + `desktop/plugin.js` 115개)의 전체 용어집과 문장 검수 시트입니다.  
 > 유지 관리자가 번역 방향과 기준을 정하고, **Gemini Neon**(High)이 전체 용어집 845줄·문구 7,683개 전수 검수 및 실제 Hermes 1.0.8 화면 코드(`.tsx`/`.ts`) 대조 검증을 수행했습니다.  
-> 그 뒤 버전에서 바뀐 용어와 문구는 이 시트에 없습니다(예: 0.4.15의 "도구 모음" → "도구 집합"). 지금 쓰는 용어는 [README의 주요 용어](../../README.md#주요-용어), 바뀐 문구는 [CHANGELOG.md](../../CHANGELOG.md)에 있습니다.  
+> 그 뒤 버전에서 바뀐 용어와 문구는 이 시트에 없습니다(예: 0.4.15의 "키링" → "키체인"). 지금 쓰는 용어는 [README의 주요 용어](../../README.md#주요-용어), 바뀐 문구는 [CHANGELOG.md](../../CHANGELOG.md)에 있습니다.  
 > 시트 파일(2.4MB)은 언어 팩을 설치할 때 함께 다운로드되지 않도록 저장소에서 뺐습니다. Excel 파일은 [0.4.12 릴리스](https://github.com/KimDaeHwan99/hermes-lang-ko-plus/releases/tag/v0.4.12)에 첨부했고, CSV 표는 0.4.12 때의 저장소(태그 `v0.4.12`)에서 열립니다.
 
 ---

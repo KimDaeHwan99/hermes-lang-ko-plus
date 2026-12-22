@@ -607,10 +607,10 @@ const translations = {
   settings: {
     backup: {
       pitchPoints: [
-        '항상 실행: 이 컴퓨터가 절전 모드이거나 꺼져 있어도 에이전트가 계속 작업하고 응답하며 루틴을 실행합니다.',
+        '항상 실행: 컴퓨터가 절전 모드이거나 꺼져 있어도 에이전트가 계속 작업하고 응답하며 루틴을 실행합니다.',
         '모바일 앱에서도 그대로: 휴대폰에서도 같은 에이전트와 지난 기록을 이어서 대화할 수 있습니다.',
         '어디서나 같은 에이전트: 데스크톱, 웹, 모바일이 모두 한곳에 연결됩니다.',
-        '이 컴퓨터는 그대로: 에이전트를 옮기지 않고 복사합니다.'
+        '지금 쓰는 에이전트는 그대로: 옮기지 않고 복사합니다.'
       ],
       keeps: ['Nous Portal 로그인', '모델 및 제공업체', 'Hermes Cloud 도구', '스케줄러 설정'],
       replaces: ['메모리', '페르소나', '스킬', '대화', '루틴', '설정', 'API 키 및 로그인 정보']
@@ -740,7 +740,7 @@ const translations = {
         return results.length ? `플러그인 ${results.join('. ')}${results.length > 1 ? '.' : ''}` : '업데이트한 플러그인이 없습니다'
       }
     },
-    toggleToolset: (label, enabled) => `${label} 도구 집합 ${enabled ? '켜기' : '끄기'}`
+    toggleToolset: (label, enabled) => `${label} 도구 모음 ${enabled ? '켜기' : '끄기'}`
   },
   statusStack: {
     control: {

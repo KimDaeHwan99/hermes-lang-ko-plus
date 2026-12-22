@@ -4,6 +4,73 @@ Changes to hermes-lang-ko-plus by version, newest first. Installation and usage 
 
 한국어: [CHANGELOG.md](CHANGELOG.md)
 
+## 0.4.19 (2026-12-23)
+
+72 strings are corrected. "이 컴퓨터" (this computer) and "이 기기" (this device) were wrong when the app is connected to Hermes on another computer or the web app is open on a phone, and two notices about encryption did not match what Hermes does. A toolset, "도구 집합" since 0.4.15, is "도구 모음" again. The review and the corrections were done with AI (Claude).
+
+**Changed**
+
+- **Two notices about encryption that did not match what Hermes does**: the tokens, HTTP headers and sign-ins that are saved when another computer is added are not encrypted, even with '운영체제 키체인으로 비밀 정보 암호화' (encrypt secrets with the OS keychain) on. The English says that they are, and so did this pack. 0.4.13 had corrected the notice about headers to say that they are encrypted only when this setting is on, which was wrong as well.
+
+| Where | Before | After |
+| --- | --- | --- |
+| Settings → 컴퓨터 (machines), below '추가 연결 헤더' (extra headers) while adding a computer | 해당 컴퓨터에 보내는 모든 HTTP 및 WebSocket 요청에 포함됩니다. Cloudflare Access(CF-Access-Client-Id / CF-Access-Client-Secret) 같은 접근 프록시에 사용합니다. 값은 '운영체제 키체인으로 비밀 정보 암호화'를 켠 경우에만 암호화하여 저장합니다. Hermes가 관리하는 헤더(Authorization, Cookie, Host 등)는 무시됩니다. | 해당 컴퓨터에 보내는 모든 HTTP 및 WebSocket 요청에 포함됩니다. Cloudflare Access(CF-Access-Client-Id / CF-Access-Client-Secret) 같은 접근 프록시에 사용합니다. 값은 암호화하지 않고 현재 사용자 계정만 읽을 수 있는 일반 파일에 저장합니다. Hermes가 관리하는 헤더(Authorization, Cookie, Host 등)는 무시됩니다. |
+| Settings → 컴퓨터 → 고급 (advanced), below '운영체제 키체인으로 비밀 정보 암호화' | 기본값은 꺼짐입니다. 켜면 액세스 토큰과 로그인 인증 정보를 시스템 키체인(키체인 접근, GNOME Keyring 또는 Windows DPAPI)으로 암호화하며, 시스템이 권한이나 비밀번호를 요청할 수 있습니다. 끄면 현재 사용자 계정만 읽을 수 있는 일반 파일로 저장합니다. | 기본값은 꺼짐입니다. 켜면 앱의 연결 설정 파일에 저장된 액세스 토큰을 시스템 키체인(키체인 접근, GNOME Keyring 또는 Windows DPAPI)으로 암호화하며, 시스템이 권한이나 비밀번호를 요청할 수 있습니다. 등록한 컴퓨터의 토큰과 로그인 인증 정보는 이 설정과 관계없이 현재 사용자 계정만 읽을 수 있는 일반 파일에 저장합니다. |
+
+- **41 strings that said "이 컴퓨터" or "이 기기" where that can be wrong**: Hermes Desktop can be connected to Hermes on another computer, and the web app can be opened on a phone. The computer that runs the model or keeps the sign-in is then not the device in front of the user, so the strings are worded to be true in every case. One example for each screen:
+
+| Where | Before | After |
+| --- | --- | --- |
+| The settings of local models (10) | 이 컴퓨터에 너무 큼 | 실행하기에 너무 큼 |
+| The connections page (9) | 로그인 정보는 이 컴퓨터에만 남으며 외부로 나가지 않습니다. | 로그인 정보는 Hermes를 실행 중인 컴퓨터에만 남으며 외부로 나가지 않습니다. |
+| Settings → 백업 및 이전 (backup and move) (5) | 에이전트를 Hermes Cloud로 복사합니다. 이 컴퓨터에서는 아무것도 바뀌지 않습니다. | 에이전트를 Hermes Cloud로 복사합니다. 지금 쓰는 에이전트는 바뀌지 않습니다. |
+| Settings → 컴퓨터 (4) | 이 컴퓨터에서 실행되는 Hermes입니다. | 컴퓨터에 설치해서 쓰는 Hermes입니다. |
+| Cloud machines (3) | 이 기기 | 현재 컴퓨터 |
+| The accounts of providers (3) | 이 기기에서 로그아웃 | 이 Hermes에서 로그아웃 |
+| Other screens (7) | 이 컴퓨터에서 Hermes가 잘 실행되는지 확인 및 문제 해결 | Hermes가 잘 실행되는지 확인 및 문제 해결 |
+
+- **Toolset: "도구 집합" → "도구 모음" (16)**: this takes back a change of 0.4.15. Other programs use "도구 모음" for a toolbar too, but no string of Hermes is about a toolbar, and it is the more familiar word. A switch, for example, is now named "Browser Automation 도구 모음 켜기" instead of "Browser Automation 도구 집합 켜기".
+- **2 strings without the loanword "마운트" (mount)**: they are in the approval card of the next Hermes version.
+  - "마운트된 폴더 없음" → "실행 환경에 연결된 폴더 없음"
+  - "마운트된 파일에 영향을 줄 수 있습니다." → "이 환경에서 접근할 수 있는 폴더와 파일에 영향을 줄 수 있습니다."
+- **11 strings that were not exact or were spelled in two ways**
+
+| Where | Before | After |
+| --- | --- | --- |
+| The window that asks for the sudo password | sudo 비밀번호를 입력하기 전에 명령을 검토하세요. 비밀번호는 모델이 아니라 sudo에 전달되며, 이 대화 동안 메모리에 보관됩니다. 명령의 출력은 모델에 전달됩니다. | sudo 비밀번호를 입력하기 전에 명령을 검토하세요. 비밀번호는 모델이 아니라 sudo에 전달되며, 이 대화에서 나중에 실행하는 sudo 명령에도 쓰이도록 임시로 보관됩니다. 명령의 출력은 모델에 전달됩니다. |
+| What to do when a local model cannot be reached | Hermes Desktop 앱에서 런타임이 없으면 '런타임 설치'를, 설치되어 있으면 '켜기'를 선택하세요. 터미널에서 `hermes model`을 실행하거나 다른 모델로 전환할 수도 있습니다. | Hermes Desktop 앱의 로컬 모델 설정에서 런타임이 없으면 '런타임 설치'를, 설치되어 있으면 '켜기'를 선택하세요. 터미널에서 `hermes model`을 실행하거나 다른 모델로 전환할 수도 있습니다. |
+| Settings → 모델 (model), a button of the auxiliary models | 메인 모델로 지정 | 메인 모델로 변경 |
+| The description of the `/skills` command | 승인 대기 중인 스킬 변경 검토 및 승인 모드 설정 | 승인 대기 중인 스킬 변경 검토 / 승인 단계 켜기/끄기 |
+| Voice settings, below the GPT-Live model (next version) | OpenAI 실시간 음성 모델입니다. 비워 두면 Nous 크레딧을 쓸 때는 gpt-live-1.2를, OpenAI API 키를 쓸 때는 gpt-live-1.1을 사용합니다. ChatGPT 로그인을 쓸 때는 항상 ChatGPT의 자체 모델을 사용합니다. gpt-live-1은 지원이 중단된 모델입니다. | OpenAI 실시간 음성 모델입니다. 비워 두면 Nous 크레딧을 쓸 때는 gpt-live-1.2를, OpenAI API 키를 쓸 때는 gpt-live-1.1을 사용합니다. ChatGPT 로그인을 쓸 때는 항상 ChatGPT의 자체 모델을 사용합니다. gpt-live-1은 지원 종료가 예정된 모델입니다. |
+| The notice that an added instruction went out as a message of its own (next version) | 진행 중이던 작업에 지시를 추가하기 전에 연결이 끊겨, 대기열에서 별도 메시지로 실행했습니다. 이미 전달되었으므로 다시 보내지 않습니다. 응답은 대화에 있습니다. | 진행 중이던 작업에 지시를 추가하기 전에 연결이 끊겨, 대기열에서 별도 메시지로 보냈습니다. 이미 전달되었으므로 다시 보내지 않습니다. 응답은 대화에 있습니다. |
+| The same notice when that message failed (next version) | 진행 중이던 작업에 지시를 추가하기 전에 연결이 끊겨, 대기열에서 별도 메시지로 실행했지만 오류가 발생했습니다. 이미 전달되었으므로 다시 보내지 않습니다. 오류는 대화에서 확인하세요. | 진행 중이던 작업에 지시를 추가하기 전에 연결이 끊겨, 대기열에서 별도 메시지로 보냈지만 처리 중 오류가 발생했습니다. 이미 전달되었으므로 다시 보내지 않습니다. 오류는 대화에서 확인하세요. |
+| The review before a skill is installed (next version) | 검토가 완료되지 않았거나 이 출처의 정책에서 허용하지 않아 진행할 수 없습니다. | 검토 내용이 완전하지 않거나 이 출처의 정책에서 허용하지 않아 진행할 수 없습니다. |
+| The card and the notification that ask how Hermes is going (2) | 잘 맞는 방식을 이어 가거나 새로운 것을 시도해 보세요. | 잘 맞는 방식을 이어가거나 새로운 것을 시도해 보세요. |
+| The window that sends diagnostics to Nous, the size of the logs | 각 최대 512 KB | 각 최대 512KB |
+
+- **Rules and checks for those who edit the translation**
+  - [docs/UPDATING.md](docs/UPDATING.md) (Korean) has a new rule: a notice about privacy, deletion or payment follows what Hermes really does, even where the English is wrong. The rule about "이 컴퓨터" now covers the web app on a phone as well.
+  - A test fails if "이 컴퓨터" or "이 기기" comes back to one of these screens, if "도구 집합" or "마운트" is used again, or if the sentences that say what is not encrypted are missing from the two notices about encryption or have changed.
+
+**Checked**
+
+- Of the 72 strings, 59 were checked on screen. 3 of them are read only by screen readers and cannot be seen, so their text was read from the page itself.
+  - 58 were seen in the screens of the next version, built from Hermes's code in development (`5cb1d70`). Those that the app does not show by itself were shown by the interface code that draws them, with test data. 15 of the 58 were seen in the browser version of 1.0.8 (`hermes webapp`), the current release, as well.
+  - The other one ("켜진 도구 모음", on the tools page of an agent) was seen in the browser version of 1.0.8.
+- What the notices about encryption say was checked in the code of Hermes 1.0.4, 1.0.7, 1.0.8 and in the code in development. In the files that a test copy of Hermes Desktop 1.0.8 saved with the encryption on, the token and the header of an added computer were not encrypted either.
+- OpenAI has [announced](https://developers.openai.com/api/docs/deprecations) that `gpt-live-1` shuts down on 2027-06-01.
+- `node --test` (all 51 tests pass), `node tools/check.mjs`, `node tools/nbsp.mjs --check`, `node tools/invisible.mjs --check` and `hermes plugins validate .` (Hermes 1.0.8, security scan `safe`) all pass.
+- Loaded through the language registry of Hermes 1.0.4, 1.0.7, 1.0.8 and of the code in development (`9d3cb1c`), as many strings show in Korean as in 0.4.18, with 0 of a wrong type and 0 with other placeholders.
+
+**Not checked**
+
+- 13 strings were not seen on screen. 12 of them say "도구 모음" again, word for word as they did up to 0.4.14. The other one ("로컬에서 모델 실행", in the settings of local models) is used on no screen from Hermes 1.0.4 to the code in development.
+- The strings shown with test data were not seen while something really failed or an agent was really copied to another computer.
+- That the sign-ins are not encrypted was checked in the code only.
+- The changed strings were not seen in the Hermes Desktop window.
+- Strings and screens can change again before the next version is released.
+- Nothing was run on a Mac or on Linux.
+
 ## 0.4.18 (2026-12-22)
 
 120 strings of the next Hermes version are translated ahead of its release, and 11 strings that were there already are corrected. In Hermes 1.0.8 only those 11 look different; the new ones appear once Hermes is updated, without installing the pack again. The translation and the review were done with AI (Claude).

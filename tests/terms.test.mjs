@@ -189,7 +189,6 @@ const RETIRED = [
   { word: /야간 (?:Canary )?미리보기 빌드/, use: '일일 미리보기 빌드 (nightly preview build)' },
   // Replaced in 0.4.15: words that mean something else in other programs, that people do not meet there, or that
   // were a second name for one thing.
-  { word: /도구 ?모음/, use: '도구 집합 (a toolset; 도구 모음 is the usual name of a toolbar)' },
   { word: /전이중/, use: '동시에 듣고 말하기 (full-duplex voice)' },
   { word: /묶음/, use: '디버그 정보, 진단 정보 (a debug bundle)' },
   {
@@ -205,6 +204,9 @@ const RETIRED = [
     use: '화면, 색상 모드, 꾸미기 (appearance, look)',
     keep: { 'redesign.designSystem.families.shape': 'a real shape: the corners and edges of the interface' }
   },
+  // Decided in 0.4.19, after the review of the 0.4.18 glossary. 도구 집합 was the word from 0.4.15 to 0.4.18.
+  { word: /도구 ?집합/, use: '도구 모음 (a toolset)' },
+  { word: /마운트/, use: '실행 환경에 연결된 폴더 (folders mounted into a container)' },
   // Never used here, and not to be: other programs say 다운로드.
   { word: /내려 ?받/, use: '다운로드 (download)' }
 ];
@@ -375,12 +377,32 @@ const FEATURES = [
     // Found in the code of these screens for 0.4.13: it is the computer that runs Hermes, not the one with the app.
     name: 'a computer that can be another, connected one is not 이 컴퓨터',
     keys: /^(redesign\.(cloudMachines\.errors|machineVersions|overviewActions|routines\.banner)\.\w+|redesign\.(connections\.provider\.disconnectBody|newSession\.blankHint|sshAgentTools\.toggleDesc)|settings\.(vault\.(\w+\.)*\w+|connections\.\w+|gateway\.(auth\w+|probing)|toolsets\.postSetupHint)|shell\.gatewayMenu\.\w+|prompts\.vault\w+|sessionImport\.emptyHelp|firstRun\.guide\.upgradeRequired|profiles\.fleet\.allOnGateway|promptNotices\.desktopCommands\.saveLegacyRefused)$/,
-    never: /이 컴퓨터/
+    never: /(?<![가-힣])이 컴퓨터/
   },
   {
-    name: 'a toolset is 도구 집합',
+    // Found in the code of these screens for 0.4.19: they also describe a connected computer, or the one that serves the web app.
+    name: 'a screen that can describe a connected computer says neither 이 컴퓨터 nor 이 기기',
+    keys: /^(settings\.localModels\..+|connectorsPage\..+|onboarding\.(localModelsPitch|cliSignIn\.\w+)|settings\.providers\.(signOutLocal|disconnectConfirm)|settings\.backup\..+|settings\.gateway\.(localDesc|webapp\w+)|settings\.connections\.intro|skills\.plugins\.uninstallDesktopConfirmBody|commandCenter\.sharedGatewayRestart\w+|pageDescriptions\.\w+|preview\.reportExport\..+|redesign\.(settingsHome\.rows\.system|settingsPages\.gateway\.thisHost|pageFrame\.agentsDescription|cloudMachines\.(page\.thisDevice|disconnect\w+)))$/,
+    never: /(?<![가-힣])이 (컴퓨터|기기)/
+  },
+  {
+    // Found in the code of Hermes 1.0.4 to 1.0.8 for 0.4.19 (docs/UPDATING.md, section 3): the English says it is encrypted.
+    name: 'the extra headers of a saved machine are not encrypted',
+    keys: /^settings\.connections\.headersDesc$/,
+    must: /값은 암호화하지 않고 현재 사용자 계정만 읽을 수 있는 일반 파일에 저장합니다\./,
+    least: 1
+  },
+  {
+    // The same check as above. Both sentences are needed: what the setting encrypts, and what it leaves as it is.
+    name: 'the encryption setting leaves out the tokens and sign-ins of saved machines',
+    keys: /^settings\.gateway\.keychainEncryptionDesc$/,
+    must: /켜면 앱의 연결 설정 파일에 저장된 액세스 토큰을 시스템 키체인.+암호화하며.+등록한 컴퓨터의 토큰과 로그인 인증 정보는 이 설정과 관계없이 현재 사용자 계정만 읽을 수 있는 일반 파일에 저장합니다\./,
+    least: 1
+  },
+  {
+    name: 'a toolset is 도구 모음',
     keys: /^(catalog\.toolsets\.mostUsed(Blurb)?|redesign\.agentCapability\.tools\.(bannerTitle|onDesc|summary)|redesign\.agentSettingsLayout\.summaries\.tools|settings\.(config\.toolsetsWipeConfirm|fieldLabels\.toolsets|toolsets\.noProvider(s|Options))|skills\.(noToolsetsTitle|toggleToolset|toolset(Disabled|Enabled|sEnabled|sRefreshFailed)))$/,
-    must: /도구 집합/
+    must: /도구 모음/
   },
   {
     name: 'the settings page Appearance is 화면',
