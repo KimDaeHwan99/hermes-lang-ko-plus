@@ -94,7 +94,7 @@ hermes plugins list                  # hermes-lang-ko-plus, enabled
 hermes config get display.language   # ko
 ```
 
-The two settings pages were taken on Hermes Desktop 1.0.7 with the 0.4.9 strings, the plugin switch on 1.0.4 and the composer on 1.0.0 (all on Windows, new interface, with this pack installed).
+The two settings pages were taken on Hermes Desktop 1.0.8 with the 0.4.17 strings, the plugin switch on 1.0.4 and the composer on 1.0.0 (all on Windows, new interface, with this pack installed).
 
 ## Update and remove
 
@@ -181,7 +181,7 @@ Measured in Hermes 1.0.8, with every label filled with Korean letters, against H
 - **Checks**:
   - The first release was loaded through Hermes Desktop's own language registry (v1.0.0 sources): every entry has the type Hermes expects, and the result is the same whichever half loads first.
   - Each later release is loaded through the registry of the Hermes versions it targets, and changed strings are laid out at many widths to measure line breaks.
-  - 0.4.7 was installed with Install from Git on Hermes Desktop 1.0.7 (Windows 11), and its changed strings were checked on screen. For 0.4.8 over 60 of the changed strings, and for 0.4.9 nearly 50, were seen on the same version, in the new and the classic interface. The notices changed in 0.4.10 and some of the sentences changed in 0.4.11 were seen there too. All 82 strings changed in 0.4.13 were seen on screen while 0.4.14 was prepared, in the browser version of Hermes 1.0.8 (`hermes webapp`, the same interface code as the app): 38 were shown by the app itself and 44 with test data. The font rule of 0.4.14 was checked there and in the Hermes Desktop 1.0.8 window. Of the 30 strings changed in 0.4.15, the 22 that Hermes shows were all seen in the browser version, and 10 of them in the Hermes Desktop 1.0.8 window too; the other 8 appear on no screen.
+  - 0.4.7 was installed with Install from Git on Hermes Desktop 1.0.7 (Windows 11), and its changed strings were checked on screen. For 0.4.8 over 60 of the changed strings, and for 0.4.9 nearly 50, were seen on the same version, in the new and the classic interface. The notices changed in 0.4.10 and some of the sentences changed in 0.4.11 were seen there too. All 82 strings changed in 0.4.13 were seen on screen while 0.4.14 was prepared, in the browser version of Hermes 1.0.8 (`hermes webapp`, the same interface code as the app): 38 were shown by the app itself and 44 with test data. The font rule of 0.4.14 was checked there and in the Hermes Desktop 1.0.8 window. Of the 30 strings changed in 0.4.15, the 22 that Hermes shows were all seen in the browser version, and 10 of them in the Hermes Desktop 1.0.8 window too; the other 8 appear on no screen. The `/backup` description changed in 0.4.16 was seen in the browser version. The 6 strings changed in 0.4.17 were all seen there, and 4 of them in the Hermes Desktop 1.0.8 window too.
   - What each release checked, and what it could not, is in [CHANGELOG.en.md](CHANGELOG.en.md).
 - **AI assistance**: the translation and the reviews were done with AI. Up to 0.4.11, Claude translated the strings and compared them with the English, and Gemini Neon reviewed the glossary (0.4.8) and every string (0.4.9). For 0.4.12, Gemini Neon(High) translated the Hermes 1.0.8 strings, re-audited the full glossary and catalog, and verified strings against Hermes Desktop's UI source code. For 0.4.13, Claude reviewed every string again and made the corrections, and it has done the work since. The maintainer, a native Korean speaker, set the direction and rules.
 
@@ -191,10 +191,10 @@ Mistakes are still possible in 7,500 strings: please [open an issue](https://git
 
 The full history is in [CHANGELOG.en.md](CHANGELOG.en.md).
 
+- **0.4.17** (2026-12-22): 6 strings changed, most of them because "모양" (shape, look) sounded unnatural for "appearance": in the settings "모양 및 동작" is now "화면 및 알림" (display and notifications), the menu of a chat or a project says "꾸미기" (customize), and the choice of light or dark is titled "색상 모드" (color mode).
 - **0.4.16** (2026-12-22): the description of the `/backup` command now names only what works in the Desktop app (`export` and `import`).
 - **0.4.15** (2026-12-22): 30 strings changed because of terms that Korean users do not meet in other programs, that mean something else there, or that were a second name for one thing. Among them: a toolset is now "도구 집합" ("도구 모음" is the name of a toolbar), full-duplex voice is "동시에 듣고 말하기" (listening and speaking at the same time) instead of "전이중", and a debug bundle is "디버그 정보" or "진단 정보" instead of "디버그 묶음".
 - **0.4.14** (2026-12-22): the descriptions of three slash commands (`/autoprune`, `/backup`, `/billing`) no longer stay in English, and on Windows the small labels appear in Malgun Gothic instead of GulimChe. The README now explains why the interface turns English when you select another agent or computer, and what to do ([Choose Korean](#choose-korean)).
-- **0.4.13** (2026-12-22): every string was compared with the English again, doubtful ones were checked in the code of Hermes 1.0.8, and 82 are corrected. Among them are 8 security notices that did not match what Hermes does (the sudo password goes to sudo, not to the agent), 31 notices that said "이 컴퓨터" (this computer) where it can be another, connected one, and 24 strings that did not match the screen (the button that generates an answer again: "새로고침", refresh → "다시 생성", generate again).
 
 ## For contributors
 

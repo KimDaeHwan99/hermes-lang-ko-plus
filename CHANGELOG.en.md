@@ -4,6 +4,38 @@ Changes to hermes-lang-ko-plus by version, newest first. Installation and usage 
 
 한국어: [CHANGELOG.md](CHANGELOG.md)
 
+## 0.4.17 (2026-12-22)
+
+"모양" (shape, look) sounded unnatural in 4 strings about appearance and is replaced by words that fit each place. The 2 titles where light or dark is chosen or changed now say "색상 모드" (color mode), as the settings do. The settings page keeps its name "화면" (display). The review and the corrections were done with AI (Claude).
+
+**Changed**
+
+| Where | Before | After |
+| --- | --- | --- |
+| Settings, the title of a group on the first page | 모양 및 동작 | 화면 및 알림 (display and notifications) |
+| The description below it | Hermes의 모양과 알림 방식. | Hermes의 화면과 알림 방식을 정합니다. |
+| Settings → 화면, the introduction | Hermes의 모양을 선택하세요. 기본 설정은 아래에 있고, 나머지는 '고급'에 있습니다. | Hermes 화면을 원하는 대로 바꿔 보세요. 기본 설정은 아래에 있고, 나머지는 '고급'에 있습니다. |
+| The first-run setup, above the choice of light or dark | 화면 | 색상 모드 (color mode) |
+| The card that stays in the chat after the agent switched to light or dark | 화면 | 색상 모드 (color mode) |
+| The menu for the color of a chat, or the color and icon of a project | 모양 | 꾸미기 (customize) |
+
+- **Two README pictures**: the first settings page and the display page were taken again in Hermes Desktop 1.0.8. The caption in the English README no longer names the old version (1.0.7).
+- **Rules and checks for those who edit the translation**
+  - Appearance is in the [term table](README.md#주요-용어) of the Korean README. A test fails if "모양" comes back or if a name in that row changes.
+  - [docs/UPDATING.md](docs/UPDATING.md) (Korean) has three more rules: look at Korean-made apps as well as translated ones when choosing a word, set the address for commits right after cloning, and correct the caption in the English README when a picture is taken again.
+
+**Checked**
+
+- All 6 strings were seen in the browser version of Hermes 1.0.8 (`hermes webapp`). The card in the chat and the menu of a chat or a project were seen in the new and in the classic interface; the other four places exist only in the new one.
+- The two strings of the first settings page, the introduction of the display page and the title in the first-run setup were seen in the Hermes Desktop 1.0.8 window as well.
+- `node --test` (all 34 tests pass), `node tools/check.mjs`, `node tools/nbsp.mjs --check`, `node tools/invisible.mjs --check` and `hermes plugins validate .` (Hermes 1.0.8, security scan `safe`) all pass.
+- Loaded through the language registry of Hermes 1.0.4, 1.0.7, 1.0.8 and main (`d02acbd`), as many strings show in Korean as in 0.4.16, with 0 of a wrong type and 0 with other placeholders.
+
+**Not checked**
+
+- Nothing was run on a Mac or on Linux.
+- The card in the chat and the menu of a chat or a project were not seen in the Hermes Desktop window.
+
 ## 0.4.16 (2026-12-22)
 
 The description of the `/backup` command now matches what works in the Desktop app. The review and the correction were done with AI (Claude).

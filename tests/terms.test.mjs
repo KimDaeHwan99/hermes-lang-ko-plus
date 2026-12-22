@@ -74,7 +74,7 @@ const RETIRED = [
   { word: /(?:^|\s)이 [가-힣]+들(?:이|은|을|의)\s/, use: '이 작업이, 이 폴더의, 이 창이 (no English plural 들 after 이)' },
   // Found in 0.4.7 by reading every string: Korean screens do not call the user 당신, and "look and feel" is not 느낌.
   { word: /당신/, use: '(leave it out: Korean screens do not call the user 당신)' },
-  { word: /모양과 느낌/, use: '모양 및 동작 (Look and feel, the settings section)' },
+  { word: /모양과 느낌/, use: '화면 및 알림 (Look and feel, the settings section)' },
   // Replaced in 0.4.8, after the review of the glossary.
   // Words that only people who build software use:
   { word: /전사/, use: '텍스트 변환 (transcription)' },
@@ -199,6 +199,12 @@ const RETIRED = [
   },
   { word: /블루프린트/, use: '템플릿 (a blueprint)' },
   { word: /(?<![가-힣])키링/, use: '키체인 (the keychain or keyring of the operating system)' },
+  // Replaced in 0.4.17. Appearance is 화면 (the settings page), 색상 모드 (light or dark) or 꾸미기 (a chat, a project).
+  {
+    word: /모양/,
+    use: '화면, 색상 모드, 꾸미기 (appearance, look)',
+    keep: { 'redesign.designSystem.families.shape': 'a real shape: the corners and edges of the interface' }
+  },
   // Never used here, and not to be: other programs say 다운로드.
   { word: /내려 ?받/, use: '다운로드 (download)' }
 ];
@@ -357,6 +363,22 @@ const FEATURES = [
     must: /도구 집합/
   },
   {
+    name: 'the settings page Appearance is 화면',
+    keys: /^(settings\.(sections\.appearance|appearance\.title)|commandCenter\.appearance)$/,
+    must: /^화면$/
+  },
+  {
+    name: 'the choice of light or dark is 색상 모드',
+    keys: /^(assistant\.themePicker\.mode|commandCenter\.changeColorMode|firstRun\.guide\.appearance|redesign\.appearanceTheme\.colorMode\.0|settings\.appearance\.colorMode)$/,
+    must: /색상 모드/
+  },
+  {
+    name: 'the menu for the color of a chat, or the color and icon of a project, is 꾸미기',
+    keys: /^sidebar\.projects\.menuAppearance$/,
+    must: /^꾸미기$/,
+    least: 1
+  },
+  {
     name: 'the Disabled state is 꺼짐',
     keys: /(^|\.)(disabled|platformDisabled|pluginDisabled|curatorDisabled|disabledTitle)$/,
     must: /꺼짐|껐|꺼져/,
@@ -365,9 +387,9 @@ const FEATURES = [
 ];
 
 test('terms: each feature keeps its own word', () => {
-  for (const { name, keys, must, never, aside = {} } of FEATURES) {
+  for (const { name, keys, must, never, aside = {}, least = 2 } of FEATURES) {
     const matched = [...strings].filter(([key]) => keys.test(key));
-    assert.ok(matched.length >= 2, `${name}: the keys were renamed, update the pattern`);
+    assert.ok(matched.length >= least, `${name}: the keys were renamed, update the pattern`);
     for (const [key, value] of matched) {
       if (must && !(key in aside)) assert.match(value, must, `${name}: ${key}`);
       if (never) assert.doesNotMatch(value, never, `${name}: ${key}`);
