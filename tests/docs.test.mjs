@@ -94,9 +94,18 @@ test('documents: every link inside the repository leads somewhere', () => {
 });
 
 test('documents: addresses used outside the repository still lead somewhere', () => {
-  // The text of a published release stays as it is: renaming a heading it links to would break that link.
-  for (const target of links(releaseNotes('0.4.17'))) follow(target, 'the text of a release');
-  follow(`${REPOSITORY}/blob/main/docs/lqa/README.md`, 'the release of 0.4.12');
+  // The texts of published releases stay as they are: renaming one of these headings would break their links.
+  for (const address of ['#설치', '#업데이트는-어떻게-하나요', '/blob/main/README.en.md#install', '/blob/main/README.en.md#update-and-remove',
+    '/blob/main/docs/lqa/README.md']) assert.equal(follow(REPOSITORY + address, 'the text of a published release'), 1);
+  for (const target of links(releaseNotes('0.4.17'))) follow(target, 'the text of the next release');
+});
+
+test('documents: the short table of terms in README.md agrees with docs/TERMS.md', () => {
+  const terms = name => [...read(name).matchAll(/^\| ([^|]+) \| \*\*([^*|]+)\*\*/gm)].map(([, english, korean]) => `${english}: ${korean}`);
+  const short = terms('README.md');
+  assert.ok(short.length >= 8, `only ${short.length} terms found`);
+  const all = new Set(terms('docs/TERMS.md'));
+  assert.deepEqual(short.filter(term => !all.has(term)), []);
 });
 
 test('documents: README.md can be read on the page of Hermes Market too', () => {

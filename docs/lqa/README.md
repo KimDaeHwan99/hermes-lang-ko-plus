@@ -9,17 +9,15 @@
 
 ## 1. GitHub 웹에서 바로 보기 (다운로드 없이 검색·열람)
 
-아래 CSV 표는 GitHub 브라우저에서 바로 검색·열람할 수 있습니다.
+아래 CSV 표는 GitHub에서 바로 열어 검색할 수 있습니다.
 
-| 자료 | 내용 | 줄 수 | 바로 보기 |
-| --- | --- | ---: | --- |
-| **전체 용어집** | 26개 분류 전체 용어, 통일 여부, 참고 설명, 예문 | 846줄 | [glossary-0.4.12.csv](https://github.com/KimDaeHwan99/hermes-lang-ko-plus/blob/v0.4.12/docs/lqa/glossary-0.4.12.csv) |
-| **0.4.12 바뀐 용어** | 0.4.12에서 바뀐·합쳐진·새로 추가된 용어 요약 | 28줄 | [glossary-changes-0.4.12.csv](https://github.com/KimDaeHwan99/hermes-lang-ko-plus/blob/v0.4.12/docs/lqa/glossary-changes-0.4.12.csv) |
-| **0.4.12 바뀐 문구** | 0.4.9 검수본 이후 변경·추가된 모든 문구와 이유 | 329줄 (341문구) | [sentence-changes-0.4.12.csv](https://github.com/KimDaeHwan99/hermes-lang-ko-plus/blob/v0.4.12/docs/lqa/sentence-changes-0.4.12.csv) |
-| **전체 문장 (1/2)** | 번역 기준 14줄을 포함한 1~1,575행 | 1,575줄 | [sentences-0.4.12-part1.csv](https://github.com/KimDaeHwan99/hermes-lang-ko-plus/blob/v0.4.12/docs/lqa/sentences-0.4.12-part1.csv) |
-| **전체 문장 (2/2)** | 1,576~2,898행 | 1,323줄 | [sentences-0.4.12-part2.csv](https://github.com/KimDaeHwan99/hermes-lang-ko-plus/blob/v0.4.12/docs/lqa/sentences-0.4.12-part2.csv) |
-| **짧은 문구 (1/2)** | 버튼·메뉴·라벨 1~3,059행 | 3,059줄 | [short-labels-0.4.12-part1.csv](https://github.com/KimDaeHwan99/hermes-lang-ko-plus/blob/v0.4.12/docs/lqa/short-labels-0.4.12-part1.csv) |
-| **짧은 문구 (2/2)** | 버튼·메뉴·라벨 3,060~3,712행 | 653줄 | [short-labels-0.4.12-part2.csv](https://github.com/KimDaeHwan99/hermes-lang-ko-plus/blob/v0.4.12/docs/lqa/short-labels-0.4.12-part2.csv) |
+- **[전체 용어집](https://github.com/KimDaeHwan99/hermes-lang-ko-plus/blob/v0.4.12/docs/lqa/glossary-0.4.12.csv)** (846줄): 26개 분류 전체 용어, 통일 여부, 참고 설명, 예문
+- **[0.4.12 바뀐 용어](https://github.com/KimDaeHwan99/hermes-lang-ko-plus/blob/v0.4.12/docs/lqa/glossary-changes-0.4.12.csv)** (28줄): 0.4.12에서 바뀐·합쳐진·새로 추가된 용어 요약
+- **[0.4.12 바뀐 문구](https://github.com/KimDaeHwan99/hermes-lang-ko-plus/blob/v0.4.12/docs/lqa/sentence-changes-0.4.12.csv)** (329줄, 341문구): 0.4.9 검수본 이후 변경·추가된 모든 문구와 이유
+- **[전체 문장 (1/2)](https://github.com/KimDaeHwan99/hermes-lang-ko-plus/blob/v0.4.12/docs/lqa/sentences-0.4.12-part1.csv)** (1,575줄): 번역 기준 14줄을 포함한 1~1,575행
+- **[전체 문장 (2/2)](https://github.com/KimDaeHwan99/hermes-lang-ko-plus/blob/v0.4.12/docs/lqa/sentences-0.4.12-part2.csv)** (1,323줄): 1,576~2,898행
+- **[짧은 문구 (1/2)](https://github.com/KimDaeHwan99/hermes-lang-ko-plus/blob/v0.4.12/docs/lqa/short-labels-0.4.12-part1.csv)** (3,059줄): 버튼·메뉴·라벨 1~3,059행
+- **[짧은 문구 (2/2)](https://github.com/KimDaeHwan99/hermes-lang-ko-plus/blob/v0.4.12/docs/lqa/short-labels-0.4.12-part2.csv)** (653줄): 버튼·메뉴·라벨 3,060~3,712행
 
 ---
 

@@ -50,7 +50,7 @@ Hermes Market installs the commit that the catalog pins. That changes after a ma
 
 **If it is not listed, or to get the latest commit at once**, install it from the address of this repository instead:
 
-1. Select the **+** button (**Install from Git**) at the top right of Hermes Market.
+1. Select the **+** button (**Install from Git**) at the top right of Hermes Market. In the classic interface, **Install from Git** is a text button on the right of the search box.
 2. Enter `https://github.com/KimDaeHwan99/hermes-lang-ko-plus`.
 3. Select **Review repository**, check that both **Agent plugin** and **Desktop UI** are included, then select **Install**. The window says **Unverified** because this way does not go through the catalog.
 4. Go on to [Choose Korean](#choose-korean).
@@ -91,9 +91,18 @@ It takes effect at once and the choice is remembered.
 
 ![The pack's switch under Runs in the app](docs/screenshots/desktop-half-switch.jpg)
 
+### In the classic interface
+
+This page uses the names and places of the new interface, the default. In the classic interface these differ (seen in Hermes 1.0.8):
+
+- **Install**: search under **Capabilities** (기능) in the sidebar.
+- **Once installed**: search for `hermes-lang-ko-plus` on the same page and select the installed entry (the one with a switch or a ✓). It shows the version, the switch of the Desktop half (named **Desktop**, 데스크톱) and **Uninstall** (제거).
+- **Update**: **Update all** and **Auto-update** are on the right of the search box.
+- **Settings**: the gear at the top right.
+
 ## Choose Korean
 
-In Desktop, open **Settings → Appearance** and choose **한국어** under **Language**. In the new interface, Language is in the lower part of the page. 한국어 is the last entry of the list, so scroll down if you do not see it. On the command line, run `hermes config set display.language ko`.
+In Desktop, open **Settings → Appearance** and choose **한국어** under **Language**. In the new interface, Language is in the lower part of the page. 한국어 is the last entry of the list, so scroll down if you do not see it. On the command line, run `hermes config set display.language ko` and restart Desktop if it is open.
 
 In Korean the setting is at 설정 → 화면 → 언어.
 
@@ -104,14 +113,14 @@ In Korean the setting is at 설정 → 화면 → 언어.
 
 **The whole interface turns English when you select another agent or computer?** That is not a fault: Hermes stores the display language per agent, and one that has no language set shows English.
 
-- **Another agent on the same computer**: while it is selected, choose 한국어 under Settings → Appearance → Language, or run `hermes -p <agent name> config set display.language ko` (`hermes profile list` shows the names). The pack does not have to be installed again.
+- **Another agent on the same computer**: while it is selected, choose 한국어 under Settings → Appearance → Language, or run `hermes -p <agent name> config set display.language ko` (`hermes profile list` shows the names) and restart Desktop if it is open. The pack does not have to be installed again.
 - **Another computer you are connected to**: it needs the pack as well. Run the two commands [above](#from-the-command-line) in a terminal on that computer, then `hermes gateway restart`.
 
 In the new interface, selecting another agent on the same computer keeps Korean; in the classic interface it does not (seen in Hermes 1.0.8).
 
 ## Verify
 
-- The sidebar reads 대화 / 에이전트 / 연결 / 라이브러리 / 루틴 / 설정 (Hermes Market keeps its name).
+- The sidebar reads 대화 / 에이전트 / 연결 / 라이브러리 / 루틴 / 설정 (Hermes Market keeps its name), in the classic interface 새 대화 / 기능 / 메시징 / 수신함 / 라이브러리 / 루틴.
 - A new chat's composer shows a Korean placeholder. If it is English, or a line breaks inside a word, check that the [Desktop half](#turn-on-the-desktop-half) is switched on. In the classic interface the chat that is open when the app starts can show an English placeholder even so, whatever the language: Hermes picks it before the language is loaded. It turns Korean once you open another chat or the settings and come back.
 - Long descriptions wrap between words.
 
@@ -131,6 +140,8 @@ The two settings pages were taken on Hermes Desktop 1.0.8 (the first page with t
 - **Update**: in Desktop open Agents → your agent → Plugins and select **Update all** at the top, or run `hermes plugins update hermes-lang-ko-plus`. While **Auto-update** is on there, Hermes does it by itself from time to time. New versions are on the [releases](https://github.com/KimDaeHwan99/hermes-lang-ko-plus/releases) page.
 - **Remove**: use the **⋯** menu of the plugin on the same page, or run `hermes plugins remove hermes-lang-ko-plus`.
 - **Back to English only**: choose English under Language, or run `hermes config set display.language en`.
+
+After any of these commands, quit Desktop completely and start it again if it was open.
 
 An install from the catalog (by name, or from Hermes Market) only ever updates to the commit the catalog pins. To use the latest commit before then, remove the plugin and install it again as `KimDaeHwan99/hermes-lang-ko-plus`, then check that the Desktop half is switched on.
 
@@ -188,7 +199,7 @@ Where Malgun Gothic is missing (a Mac, Linux) the labels look as before, and a f
 - **Checks**: each release is loaded through the language registry of the Hermes versions it targets, so no string has a type Hermes does not expect. Changed strings are laid out at many widths or looked at on screen.
 - **AI assistance**: the translation and the reviews were done with AI. Up to 0.4.11, Claude translated the strings and compared them with the English, and Gemini Neon reviewed the glossary (0.4.8) and every string (0.4.9). For 0.4.12, Gemini Neon(High) translated the Hermes 1.0.8 strings, re-audited the full glossary and catalog, and verified strings against Hermes Desktop's UI source code. For 0.4.13, Claude reviewed every string again and made the corrections, and it has done the work since. The maintainer, a native Korean speaker, set only the direction and the rules.
 
-What each release changed, checked and could not check is in [CHANGELOG.en.md](CHANGELOG.en.md). A table of all reviews is in [docs/BACKGROUND.md](docs/BACKGROUND.md#검수와-화면-확인) (Korean).
+What each release changed, checked and could not check is in [CHANGELOG.en.md](CHANGELOG.en.md). All reviews are listed in [docs/BACKGROUND.md](docs/BACKGROUND.md#검수와-화면-확인) (Korean).
 
 Mistakes are still possible in 7,500 strings: please [open an issue](https://github.com/KimDaeHwan99/hermes-lang-ko-plus/issues/new/choose) with the screen and the wording you expected.
 
