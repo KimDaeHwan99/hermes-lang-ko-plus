@@ -199,6 +199,11 @@ test('Desktop half: every function returns clean text for present and absent arg
 
 test('Desktop half: branches follow the English conditions', () => {
   assert.equal(said('assistant.thread.errorSwitchToModel')('m', ''), 'm 모델로 전환');
+  // A finished step that connected apps: their names, or nothing when the call named none.
+  for (const [step, words] of [['connected', '연결됨'], ['couldNotConnect', '연결 실패'], ['skipped', '건너뜀']]) {
+    assert.equal(said(`assistant.thread.work.${step}`)('Gmail, Slack'), `Gmail, Slack ${words}`);
+    assert.equal(said(`assistant.thread.work.${step}`)(''), words);
+  }
   assert.equal(said('composer.voiceAccessNous')(true), 'Nous 크레딧: 사용 가능(유료 Nous 계정)');
   assert.equal(said('composer.voiceAccessNous')(false), 'Nous 크레딧: 사용할 수 없음(유료 Nous 계정 필요)');
   assert.ok(said('notifications.voice.authFallbackToNous')('GPT-Live', 'ChatGPT', 'OpenAI', true).startsWith('OpenAI API 키로 GPT-Live'));

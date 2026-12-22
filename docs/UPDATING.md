@@ -17,7 +17,7 @@
   - 공식 목록의 버전에 사용자 눈에 띄는 문제(틀린 번역, 깨진 화면 등)가 있으면 기다리지 않고 올립니다.
 - 같은 때에, Hermes가 **내장 플러그인(Bot Mode, 칸반)의 문구**를 언어 팩에 열었는지도 봅니다.
   - `locales/_keys.desktop.json`에 `plugins.`로 시작하는 키가 생겼거나 `apps/desktop/src/i18n/plugin-i18n.ts`가 언어 팩의 문구를 읽기 시작했다면 열린 것입니다. 그때 그 문구(수백 개)를 번역합니다.
-  - 1.0.8과 2026-12-20의 개발 코드(`02b8f33`)에도 아직 길이 없어서 **에이전트 만들기** 창 등이 영어로 남습니다(배경: NousResearch/hermes-agent 이슈 139461, 병합되지 않고 닫힌 PR 135571).
+  - 1.0.8과 2026-12-22의 개발 코드(`5cb1d70`)에도 아직 길이 없어서 **에이전트 만들기** 창 등이 영어로 남습니다(배경: NousResearch/hermes-agent 이슈 139461, 병합되지 않고 닫힌 PR 135571).
 
 ### 매주 하는 자동 확인
 
@@ -51,7 +51,7 @@ npm install --prefix ../hermes/packages --ignore-scripts esbuild@0.28.2 nanostor
 
 ```bash
 version() { node -p "require('../hermes/versions.json').$1"; }
-OLD=../hermes/$(version 'matched.at(-1)') # 마지막으로 맞춘 버전. 예: ../hermes/02b8f33
+OLD=../hermes/$(version 'matched.at(-1)') # 마지막으로 맞춘 버전. 예: ../hermes/5cb1d70
 NOW=../hermes/$(version release)          # 지금 나와 있는 정식 버전. 예: ../hermes/v1.0.8
 NEW=../hermes/main                        # 맞출 버전
 ```
@@ -133,6 +133,9 @@ node tools/upstream.mjs --old $OLD --new $NEW --modules ../hermes/packages > ../
 - `redesign.<영역>.*` 키는 새 인터페이스 화면이 자체적으로 가진 문구입니다(Hermes 1.0.3부터, 영어 원문은 각 화면의 `*-copy.ts`). 문자열만 받으므로 영어가 함수인 항목도 YAML의 `{0}`, `{1}` 문장으로만 바꿀 수 있고 `desktop/plugin.js`의 함수는 쓰이지 않습니다. 인수에 따라 갈리는 문장은 어느 경우에도 맞는 한 문장으로 적습니다.
 - 새 인터페이스가 다르게 표기하는 키(약 590개)는 새 인터페이스의 영어(`apps/desktop/src/i18n/redesign/en.ts`)를 기준으로 번역합니다.
 - 디버그 정보 공유 문구(`commandCenter.maintenance.debugShare*`)는 Hermes 1.0.3부터의 동작(Nous에 전체 로그를 비공개 전송)을 기준으로 적었습니다. 1.0.2 이하는 공개 붙여넣기 서비스에 요약을 올리므로, 보내기 전 확인 창에만 그 안내를 한 줄 남겨 두었습니다. 1.0.2 이하를 쓰는 사람이 드물어지면 그 줄도 지우세요.
+- Hermes 1.0.8과 다음 버전의 화면이 서로 다른 곳은 두 버전에서 모두 맞게 적었습니다. 1.0.8을 쓰는 사람이 드물어지면 다음 버전에 맞춰 고치세요.
+  - 휴대폰 앱 안내(`redesign.discovery.mobileApp.description`): 다음 버전의 영어는 QR 코드를 스캔하라고 하지만 1.0.8의 카드에는 QR 코드가 없습니다. 그래서 앱을 설치하라고만 적었습니다.
+  - '고급' 묶음의 설명(`redesign.agentSettingsLayout.summaries.*`, `redesign.settingsPages.gateway.advancedDesc`): 1.0.8의 묶음에는 다음 버전에서 밖으로 나온 설정이 더 들어 있습니다. 그래서 두 버전에 모두 있는 것만 적고 '등'을 붙였습니다.
 - 이름, 주소, 기호처럼 영어 그대로 둘 문구는 번역하지 않고 `tools/left-in-english.json`에 키와 영어를 더합니다. Hermes가 그 영어를 바꾸면 다시 새 문구로 나옵니다.
 - YAML은 키 순서로 정렬하고, 맨 위의 항목 수를 고칩니다. 맨 위의 기준 버전과 커밋은 [4번](#4-검사)에서 고칩니다.
 
@@ -165,6 +168,7 @@ hermes plugins validate .
 - `hermes plugins validate`가 "key(s) not in the English desktop catalog"라고 경고하는 것은 이전·다음 버전용 문구 때문이며 정상입니다.
 - `hermes plugins validate`의 보안 검사(security scan) 결과는 `safe`여야 합니다. `caution`이면 Hermes Desktop의 'Git에서 설치'가 막히고, 명령어 설치는 `--force`를 요구합니다.
 - 바뀐 문구는 화면에 띄워 봅니다. 방법은 [아래](#화면에서-확인하기)에 있습니다.
+- 번역하는 동안에도 Hermes에 새 문구가 생깁니다. 이 저장소에 올리기 직전에 소스를 새로 받아([1번](#1-소스-받기)) 한 번 더 비교합니다. 몇 개뿐이면 이번 버전에 함께 넣습니다.
 - **`desktop/plugin.js`가 화면에 더하는 스타일 규칙은 줄바꿈(`LINE_BREAKS`)과 작은 글씨의 한글 글꼴(`LABEL_FONT`) 둘뿐입니다.** 테스트가 이 둘만 있는지 확인합니다. 규칙을 더하거나 바꿀 때는 다음을 지킵니다.
   - 문구를 고쳐서는 풀 수 없는 문제일 때만 더하고, 한국어 화면(`:root:lang(ko)`)에만 적용합니다.
   - 앱의 요소를 지목하는 선택자를 쓰거나 화면의 요소를 읽고 바꾸지 않습니다. 공식 목록의 규칙(8번, SDK 범위)에 어긋납니다. 글꼴이나 이미지를 인터넷에서 받아 오지도 않습니다.
@@ -202,6 +206,31 @@ hermes gateway run --listen 127.0.0.1:9377
 - **바깥으로 보내는 버튼은 시험용 Hermes에서도 실제로 보냅니다.** '디버그 정보 공유'를 누른 뒤에 나오는 'Nous에 보내기'와, '진단 정보 보내기'를 누른 뒤에 나오는 '업로드'가 그렇습니다. 누르면 대화 내용이 들어 있을 수 있는 로그가 Nous에 올라갑니다. 두 버튼은 보내는 방법이 서로 달라서(앞의 것은 웹 주소 `/api/ops/debug-share`, 뒤의 것은 게이트웨이 요청 `diagnostics.share_nous`) 하나를 막아도 다른 하나는 그대로 보냅니다. 보낸 뒤의 문구를 보려면 누를 버튼의 요청을 가짜 응답으로 바꾸고, 바뀌었는지 확인한 다음 누릅니다. 막는 방법을 모르면 누르지 말고 `CHANGELOG.md`의 **확인하지 못한 것**에 적습니다.
 - 앱이 스스로 띄우지 않는 문구(오류, 권한 확인 등)는 화면 코드에서 조건을 찾아 시험 자료로 띄웁니다. 띄우지 못한 문구는 `CHANGELOG.md`의 **확인하지 못한 것**에 적습니다.
 - 끝나면 시작한 프로그램을 모두 끄고 시험 폴더를 지웁니다.
+
+**다음 버전에만 있는 문구**는 설치된 Hermes의 화면에 나오지 않습니다. 받아 둔 소스로 다음 버전의 화면을 만들어 시험용 Hermes에 연결하면 볼 수 있습니다. 화면을 만드는 데 처음에는 3~4분쯤 걸립니다.
+
+```bash
+mkdir ../hermes-next
+git --git-dir=../hermes/hermes.git archive $(version versions.main) | tar -x -C ../hermes-next --exclude=apps/docs --exclude=website
+(cd ../hermes-next/apps/desktop && npx --yes pnpm@$(node -p "require('../../pm/lock.json').packages.pnpm.version") run build:webapp)
+export HERMES_WEBAPP_DIST="$(cygpath -m "$PWD/..")/hermes-next/apps/desktop/dist-webapp"
+```
+
+`hermes gateway run`과 `hermes webapp`을 실행하는 창 모두에서 마지막 줄처럼 `HERMES_WEBAPP_DIST`를 정하고, 나머지는 위와 똑같이 합니다.
+
+- 화면만 다음 버전이고 그 뒤에서 도는 Hermes는 설치된 버전입니다. 새 Hermes가 정보를 보내 주어야 뜨는 문구는 그대로는 나오지 않습니다. 이런 문구는 `../hermes-next`의 화면 코드에 시험용 페이지를 넣고, 그 문구를 그리는 실제 부품에 시험 자료를 주어 띄웁니다.
+- 화면 코드를 고친 뒤에는 `build:webapp`을 다시 실행하고 브라우저에서 새로 고칩니다.
+
+**바뀐 문구를 빠짐없이 보았는지**는 눈으로 세지 말고 번호로 대조합니다. 한 화면에 같은 말로 된 문구가 여럿 있으면 하나만 보고 다 본 것으로 세기 쉽습니다(0.4.18에서 실제로 하나를 그렇게 잘못 셌습니다). 팩을 시험 폴더에 복사한 다음, 지난 버전의 태그를 적어 실행합니다.
+
+```bash
+node tools/on-screen.mjs v0.4.17 "$HERMES_HOME" > ../on-screen.js
+```
+
+- 그 버전 뒤로 새로 생기거나 바뀐 문구의 끝에 `⟦12⟧` 같은 번호가 붙습니다. 시험 폴더의 팩에만 붙고, 이 저장소의 파일은 그대로입니다. 평소 쓰는 Hermes의 폴더나, 팩을 복사하지 않고 이 저장소에 바로 연결한 폴더를 적으면 아무것도 쓰지 않고 멈춥니다.
+- `hermes gateway run`을 다시 시작하고 화면을 연 다음, 브라우저의 개발자 도구(F12) 콘솔에 `../on-screen.js`의 내용을 붙여 넣습니다. 화면을 둘러본 뒤 콘솔에 `missing()`을 입력하면 아직 나오지 않은 문구(`missing`)와, 화면 읽기 프로그램이 읽는 이름으로만 나온 문구(`onlyInNames`)를 알려 줍니다.
+- 창을 새로 고치면 처음부터 다시 세므로 다시 붙여 넣습니다. 1.0.8과 다음 버전의 화면을 따로 보았다면, 양쪽 모두에서 나오지 않은 것만 못 본 문구입니다.
+- 번호 때문에 문구가 길어지므로 모양과 줄바꿈은 번호 없이 봅니다. 팩을 다시 복사하고 `hermes gateway run`을 다시 시작하면 번호가 사라집니다.
 
 ## 5. 이 저장소에 올리기
 

@@ -265,6 +265,20 @@ const FEATURES = [
     must: /실행 취소$/
   },
   {
+    name: 'Dismiss is 닫기 for a notice, a card or an error',
+    keys: /(^|\.)(dismiss|dismissError|dismissGoal|dismissLoop|importDismiss)$/,
+    must: /닫기$/,
+    aside: {
+      'redesign.discovery.tray.dismiss': 'takes a notification out of the list, see the next rule',
+      'redesign.settingsHome.banner.dismiss': 'the button says "Got it"'
+    }
+  },
+  {
+    name: 'dismissing an entry of the notification list takes it out for good: 지우기',
+    keys: /^redesign\.discovery\.tray\.dismiss(Named|Notification)?$/,
+    must: /^알림 지우기/
+  },
+  {
     name: 'Custom is 사용자 지정',
     keys: /(^|\.)((blueprints|scheduleLabels|frequencies|schedule|zones|personalities)\.custom|customColor|kindCustom|keysCustom|customModel|customModelUse|addCustomModel|addCustomModelAction|removeCustomModel|customScheduleLabel|customAmount|customTitle|addCustomKey|customProvider|customProviderLabel|customZoneName|sshHostCustom)$/,
     must: /사용자 지정/
@@ -289,6 +303,12 @@ const FEATURES = [
     name: 'reading a reply aloud is 읽어 주기',
     keys: /^(assistant\.thread\.readAloud(Failed|FullResponseHint)?|composer\.(readingAloud|speakReplies|speakingResponse|stopSpeakingReplies)|settings\.config\.desktopReadAloud(Title|Desc)|settings\.field(Labels|Descriptions)\.voice\.autoTts|redesign\.agentSettingsLayout\.rows\.voice\.auto_tts\.\d)$/,
     must: /읽어 [주줍]/
+  },
+  {
+    // Found in 0.4.18. The keys left out here ask the user something, or greet in a talking voice (intro).
+    name: 'a reply of the agent is 응답, and only what the user answers is 답변',
+    keys: /^(?!assistant\.(approval|catalogInstall|clarify|mcpSetup)\.|firstRun\.|intro\.|profiles\.status\.needsInput$|sidebar\.row\.waitingForAnswer$|statusStack\.goalNeedsYou$|updates\.wait\.)/,
+    never: /답변/
   },
   {
     name: 'Create is 만들기 (Generate is 생성)',

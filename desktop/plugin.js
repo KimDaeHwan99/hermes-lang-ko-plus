@@ -454,6 +454,12 @@ const translations = {
       errorSwitchToModel: (model, note) => (note ? `${model} 모델로 전환(${note})` : `${model} 모델로 전환`),
       thoughtFor: duration => `${koreanTime(duration)} 동안 생각함`,
       turnDuration: duration => `이번 응답에 ${koreanTime(duration)} 걸림`,
+      // The names of the apps, already joined ("Gmail, Slack"), or nothing.
+      work: {
+        connected: names => (names ? `${names} 연결됨` : '연결됨'),
+        couldNotConnect: names => (names ? `${names} 연결 실패` : '연결 실패'),
+        skipped: names => (names ? `${names} 건너뜀` : '건너뜀')
+      },
       workedFor: duration => `${koreanTime(duration)} 동안 작업함`
     }
   },

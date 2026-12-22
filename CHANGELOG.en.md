@@ -4,6 +4,58 @@ Changes to hermes-lang-ko-plus by version, newest first. Installation and usage 
 
 한국어: [CHANGELOG.md](CHANGELOG.md)
 
+## 0.4.18 (2026-12-22)
+
+120 strings of the next Hermes version are translated ahead of its release, and 11 strings that were there already are corrected. In Hermes 1.0.8 only those 11 look different; the new ones appear once Hermes is updated, without installing the pack again. The translation and the review were done with AI (Claude).
+
+**Changed**
+
+- **120 new strings of the next version**
+  - The card that asks for approval before the agent runs a command or sends a mail or message (42): where it runs, which files and network it can reach, who receives it, whether it can be undone
+  - The review before a skill from a source that a plugin provides is installed, updated or removed, and the notices around it (31)
+  - The record of the work that stays in the chat (20): the state of app connections and delegated tasks, and what to do when a connected app did not answer
+  - The notices that say whether an added instruction reached the agent when the connection dropped (10)
+  - The notification window (9): group titles, dismissing a notification, the QR code of the phone app
+  - Others (8): the GPT-Live model setting, the notices while reconnecting and after signing out, and so on
+- **10 strings whose English changed**: the screens of 1.0.8 and of the next version differ, so each sentence is worded to be true in both.
+
+| Where | Before | After |
+| --- | --- | --- |
+| Agent settings → 브라우저 (browser), below "고급" (advanced) | 브라우저 프로필 및 사설 네트워크 접근 | 사설 네트워크 접근, 로컬 URL 처리 방식 등 |
+| Agent settings → 대화 (chat), below "고급" | 첨부 파일 및 시간대 | 추가 대화 설정 |
+| Agent settings → 모델 (model), below "고급" | 컨텍스트 창, 하위 에이전트, 다중 모델 구성 | 하위 에이전트, 다중 모델 구성 등 |
+| Agent settings → 안전 (safety), below "고급" | 시간 제한, 허용 목록, 복구 | 승인 시간 제한, MCP 다시 불러오기 전 확인, 사설 URL 등 |
+| The tools page of an agent, below "고급" | 일부 도구 집합이 호출하는 서비스의 API 키와 엔드포인트 | 도구 집합, 도구 사용 강제 등 추가 도구 설정 |
+| Settings → 컴퓨터 (machines), below "고급" | 원격 업데이트, 시작, 진단 | 원격 업데이트, 진단 등 |
+| Settings → 화면 (display), the introduction | Hermes 화면을 원하는 대로 바꿔 보세요. 기본 설정은 아래에 있고, 나머지는 '고급'에 있습니다. | Hermes 화면을 원하는 대로 바꿔 보세요. 화면 설정은 모두 이 페이지에 있습니다. |
+| The notification about the phone app, its title | Hermes Mobile 앱이 출시되었습니다! | 휴대폰에서도 Hermes를 사용하세요 |
+| The description below it | iOS와 Android 휴대폰에서 에이전트와 대화하세요. | 휴대폰에 iOS 또는 Android 앱을 설치하고 에이전트와 대화하세요. |
+| What to do when a local model cannot be reached | 로컬 모델 서버가 꺼져 있습니다. Hermes Desktop 앱이나 터미널의 `hermes model`로 시작하거나 다른 모델로 전환하세요. | Hermes Desktop 앱에서 런타임이 없으면 '런타임 설치'를, 설치되어 있으면 '켜기'를 선택하세요. 터미널에서 `hermes model`을 실행하거나 다른 모델로 전환할 수도 있습니다. |
+
+- **The name of the button that clears a notification**: in the notification window of 1.0.8, the × beside a notification was "닫기" (close) and is now "알림 지우기" (clear the notification). It takes the notification out of the list, and the same button of the next version has this name too.
+- **A README picture**: the display page of the settings was taken again in Hermes Desktop 1.0.8.
+- **The guide and the tools for those who edit the translation**
+  - [docs/UPDATING.md](docs/UPDATING.md) (Korean) now says how to see the screens of the next version before it is out, lists the strings whose screens differ between the two versions, and asks to compare once more right before publishing.
+  - `tools/on-screen.mjs` is new. It puts a number behind every new or changed string and lists those that have not appeared on a screen yet.
+  - Dismiss has two words in the [term table](README.md#주요-용어) of the Korean README: "닫기" (close) for a notice or an error, "지우기" (clear) for a notification in the list. A test now checks this, and also that a reply of the agent is "응답" and only what the user answers is "답변".
+
+**Checked**
+
+- All 131 strings, new and changed, were seen on screen. Each got a number, and the numbers that appeared were collected and compared with the list, so none was left out.
+  - 129 were seen in the screens of the next version, built from Hermes's code in development (`5cb1d70`). The app showed 17 of them by itself (the notification window, the descriptions and the introduction in the settings, the GPT-Live model setting); the other 112 were shown by the interface code that draws them, with test data.
+  - The other 2 (the description below "고급" for 대화, and the name of the button that clears a notification) are not used in the next version and were seen in the browser version of Hermes 1.0.8 (`hermes webapp`).
+- Of the 10 strings whose English changed, 9 were seen in the browser version of 1.0.8, the current release. 5 of the descriptions below "고급" (all but 안전) and the introduction of the display page were seen in the Hermes Desktop 1.0.8 window as well.
+- The approval card, the work record and the review of a skill were seen in the new and in the classic interface.
+- `node --test` (all 51 tests pass), `node tools/check.mjs`, `node tools/nbsp.mjs --check`, `node tools/invisible.mjs --check` and `hermes plugins validate .` (Hermes 1.0.8, security scan `safe`) all pass.
+- Loaded through the language registry of Hermes 1.0.4, 1.0.7 and 1.0.8, as many strings show in Korean as in 0.4.17. With the code in development (`5cb1d70`) there are 7,648 instead of 7,531. In all four, 0 strings have a wrong type and 0 have other placeholders.
+
+**Not checked**
+
+- The strings shown with test data were not seen while a real mail was sent, a real skill was installed or a connection really dropped.
+- What to do when a local model cannot be reached was not brought up in 1.0.8.
+- Strings and screens can change again before the next version is released.
+- Nothing was run on a Mac or on Linux.
+
 ## 0.4.17 (2026-12-22)
 
 "모양" (shape, look) sounded unnatural in 4 strings about appearance and is replaced by words that fit each place. The 2 titles where light or dark is chosen or changed now say "색상 모드" (color mode), as the settings do. The settings page keeps its name "화면" (display). The review and the corrections were done with AI (Claude).
