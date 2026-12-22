@@ -1,0 +1,67 @@
+# PR과 main에 올라온 것을 Windows와 Linux에서 검사합니다. main에 새 버전이 올라왔으면 릴리스도 만듭니다.
+# 릴리스 글은 tools/release-notes.mjs가 두 CHANGELOG에서 만듭니다. 순서는 docs/UPDATING.md 5번에 있습니다.
+# action은 커밋 번호로 고정했습니다. GitHub이 오래된 버전이라고 알리면 새 버전의 번호로 바꿉니다.
+name: 자동 검사
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: 검사 (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: lts/*
+      - run: node --test
+      - run: node tools/check.mjs
+
+  release:
+    name: 릴리스
+    if: github.event_name == 'push'
+    needs: check
+    runs-on: ubuntu-latest
+    # 이어서 올린 것은 앞의 릴리스가 끝나기를 기다립니다.
+    concurrency:
+      group: release
+      queue: max
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: lts/*
+      - name: 새 버전이면 릴리스 만들기
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          version=$(sed -n 's/^version: //p' plugin.yaml)
+          if gh release view "v$version" > /dev/null 2>&1; then
+            echo "v$version 릴리스가 이미 있습니다."
+            # 한 버전의 내용은 하나여야 합니다. Hermes가 읽는 파일이 바뀌었으면 새 버전이 필요합니다.
+            if ! git diff --quiet "v$version" HEAD -- plugin.yaml __init__.py locales desktop; then
+              echo "::error::v$version 릴리스 뒤에 번역이나 스크립트가 바뀌었습니다. plugin.yaml의 버전을 올려 주세요."
+              exit 1
+            fi
+            exit 0
+          fi
+          node tools/release-notes.mjs > "$RUNNER_TEMP/notes.md"
+          gh release create "v$version" --target "$GITHUB_SHA" --title "한국어 언어 팩 v$version" --notes-file "$RUNNER_TEMP/notes.md"

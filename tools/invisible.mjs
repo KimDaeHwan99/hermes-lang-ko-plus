@@ -30,7 +30,7 @@ export const INVISIBLE = new Map([
 const ANY = new RegExp(`[${[...INVISIBLE.keys()].join('')}]`, 'u');
 const EVERY = new RegExp(ANY.source, 'gu');
 const SKIP_FOLDERS = new Set(['.git', 'node_modules']);
-/** Pictures, and documents such as the Excel sheets in docs/lqa. Read and written back as text, they would break. */
+/** Pictures, and documents such as Excel sheets. Read and written back as text, they would break. */
 const NOT_TEXT = new Set(['.png', '.jpg', '.jpeg', '.gif', '.webp', '.ico', '.xlsx', '.docx', '.pptx', '.pdf', '.zip']);
 
 /** The text without those characters. */

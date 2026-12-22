@@ -1,0 +1,59 @@
+name: 설치·업데이트 문제 알리기
+description: 설치나 업데이트가 안 되거나, 한국어로 바뀌지 않을 때 알려 주세요.
+title: "[설치] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        먼저 README의 [잘 설치됐는지 확인](https://github.com/KimDaeHwan99/hermes-lang-ko-plus#잘-설치됐는지-확인)과 [자주 묻는 질문](https://github.com/KimDaeHwan99/hermes-lang-ko-plus#자주-묻는-질문)을 봐 주세요. 언어를 한국어로 고르거나 화면용 스위치를 켜면 해결되는 경우가 많습니다.
+        스크린샷이나 오류 문구에 대화 내용, 개인 정보, API 키가 보이지 않는지 올리기 전에 확인해 주세요.
+  - type: dropdown
+    id: how
+    attributes:
+      label: 어떻게 설치했나요?
+      options:
+        - Hermes Market
+        - Git에서 설치(저장소 주소)
+        - 명령어(hermes plugins install)
+        - 잘 모르겠음
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: 무엇을 했고 어떻게 됐나요?
+      placeholder: "예: '모두 업데이트'를 눌렀는데 버전이 그대로입니다."
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: 오류 문구
+      description: 화면이나 터미널에 나온 오류가 있으면 그대로 붙여 주세요.
+    validations:
+      required: false
+  - type: dropdown
+    id: os
+    attributes:
+      label: 운영 체제
+      options:
+        - Windows
+        - Mac
+        - Linux
+    validations:
+      required: false
+  - type: input
+    id: version
+    attributes:
+      label: Hermes 버전
+      description: "화면 오른쪽 아래에 보이는 버전입니다(예: v1.0.8). 설정 → 정보 및 업데이트에서도 볼 수 있습니다. 모르면 비워 두세요."
+    validations:
+      required: false
+  - type: input
+    id: pack
+    attributes:
+      label: 언어 팩 버전
+      description: "Hermes Market → 설치됨에서 한국어 언어 팩에 표시된 버전입니다(예: v0.4.17). 모르면 비워 두세요."
+    validations:
+      required: false

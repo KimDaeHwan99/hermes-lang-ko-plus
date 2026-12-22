@@ -1,5 +1,10 @@
 # hermes-lang-ko-plus
 
+[![Latest version](https://img.shields.io/github/v/release/KimDaeHwan99/hermes-lang-ko-plus?label=latest%20version)](https://github.com/KimDaeHwan99/hermes-lang-ko-plus/releases/latest)
+[![Checks](https://img.shields.io/github/actions/workflow/status/KimDaeHwan99/hermes-lang-ko-plus/check.yml?branch=main&label=checks)](https://github.com/KimDaeHwan99/hermes-lang-ko-plus/actions/workflows/check.yml)
+[![Hermes 0.21.6 or later](https://img.shields.io/badge/Hermes-%E2%89%A5%200.21.6-6f42c1)](#at-a-glance)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 Korean (한국어) language pack for [Hermes Desktop](https://github.com/NousResearch/hermes-agent).
 
 - Every string was translated against the Hermes English text (up to 1.0.8).
@@ -98,7 +103,7 @@ The two settings pages were taken on Hermes Desktop 1.0.8 with the 0.4.17 string
 
 ## Update and remove
 
-- **Update**: in Desktop open Agents → your agent → Plugins and select **Update all** at the top, or run `hermes plugins update hermes-lang-ko-plus`.
+- **Update**: in Desktop open Agents → your agent → Plugins and select **Update all** at the top, or run `hermes plugins update hermes-lang-ko-plus`. New versions are on the [releases](https://github.com/KimDaeHwan99/hermes-lang-ko-plus/releases) page.
 - **Remove**: use the **⋯** menu of the plugin on the same page, or run `hermes plugins remove hermes-lang-ko-plus`.
 - **Back to English only**: choose English under Language, or run `hermes config set display.language en`.
 
@@ -189,7 +194,7 @@ Mistakes are still possible in 7,500 strings: please [open an issue](https://git
 
 ## Recent changes
 
-The full history is in [CHANGELOG.en.md](CHANGELOG.en.md).
+The full history is on the [releases](https://github.com/KimDaeHwan99/hermes-lang-ko-plus/releases) page and in [CHANGELOG.en.md](CHANGELOG.en.md). To hear about new versions, choose **Watch → Custom → Releases** at the top of the repository.
 
 - **0.4.17** (2026-12-22): 6 strings changed, most of them because "모양" (shape, look) sounded unnatural for "appearance": in the settings "모양 및 동작" is now "화면 및 알림" (display and notifications), the menu of a chat or a project says "꾸미기" (customize), and the choice of light or dark is titled "색상 모드" (color mode).
 - **0.4.16** (2026-12-22): the description of the `/backup` command now names only what works in the Desktop app (`export` and `import`).
@@ -212,8 +217,9 @@ hermes plugins validate .
 - `tests/terms.test.mjs` keeps one Korean word per feature: a word that was replaced must not come back, and keys whose names fix the feature must use its word. Where one English word names two different things (a git branch 브랜치, branching a chat 분기), both are listed there.
 - No file may contain the invisible characters that Hermes's install scan reports as hidden text (U+2060 WORD JOINER, zero-width spaces, text-direction marks). One such line gives the plugin a caution verdict, and Hermes Desktop then refuses to install it from Git. The tests find them and `node tools/invisible.mjs` removes them. Text copied from the documents of 0.4.4 to 0.4.6 carries U+2060.
 - The debug-share strings describe Hermes 1.0.3 and later (a private bundle with full logs sent to Nous). The confirmation keeps one line for 1.0.2 and earlier, which upload a summary to a public paste service instead.
+- GitHub runs `node --test` and `check.mjs` on Windows and Linux for every push to `main` and every pull request (`.github/workflows/check.yml`); the first pull request of a new contributor waits for the maintainer to approve the run. When a new version reaches `main`, the same workflow makes the release; `tools/release-notes.mjs` writes its text from the two changelogs.
 - The full update procedure and the translation rules are in [docs/UPDATING.md](docs/UPDATING.md) (Korean).
-- The full 0.4.12 glossary (846 rows) and sentence review sheets (browser-viewable UTF-8 CSV tables and `.xlsx` workbooks) are published in [docs/lqa/README.md](docs/lqa/README.md). They are a record of 0.4.12 and do not hold what changed later.
+- The full 0.4.12 glossary (846 rows) and sentence review sheets (browser-viewable UTF-8 CSV tables and `.xlsx` workbooks) are listed in [docs/lqa/README.md](docs/lqa/README.md): the tables open in the repository as it was at 0.4.12, and the workbooks are attached to the [0.4.12 release](https://github.com/KimDaeHwan99/hermes-lang-ko-plus/releases/tag/v0.4.12). They are a record of 0.4.12 and do not hold what changed later.
 
 ## Translation and attribution
 

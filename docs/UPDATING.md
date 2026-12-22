@@ -151,6 +151,7 @@ node tools/upstream.mjs --old ../hermes-$OLD --new ../hermes-$NEW --modules "$MO
 hermes plugins validate .
 ```
 
+- PR을 올리면 GitHub이 `node --test`와 `node tools/check.mjs`를 Windows와 Linux에서 다시 실행합니다(`.github/workflows/check.yml`). 나머지 명령은 자동으로 돌지 않으므로 직접 실행합니다.
 - `missing.txt`에는 일부러 영어로 둔 77개만 남아야 합니다.
 - `hermes plugins validate`가 "key(s) not in the English desktop catalog"라고 경고하는 것은 이전·다음 버전용 문구 때문이며 정상입니다.
 - `hermes plugins validate`의 보안 검사(security scan) 결과는 `safe`여야 합니다. `caution`이면 Hermes Desktop의 'Git에서 설치'가 막히고, 명령어 설치는 `--force`를 요구합니다.
@@ -195,8 +196,8 @@ hermes gateway run --listen 127.0.0.1:9377
 
 ## 5. 이 저장소에 올리기
 
-1. `plugin.yaml`의 `version`을 올립니다.
-2. `CHANGELOG.md`와 `CHANGELOG.en.md` 맨 위에 새 버전을 적습니다. 한 줄 요약 다음에 **바뀐 것**, **확인한 것**, **확인하지 못한 것**으로 나눕니다. 확인하지 않은 것은 확인했다고 쓰지 않습니다.
+1. `plugin.yaml`의 `version`을 올립니다. Hermes가 읽는 파일(`plugin.yaml`, `__init__.py`, `locales/`, `desktop/`)을 하나라도 바꿨으면 반드시 올리고, 문서나 도구만 바꿨으면 그대로 둡니다.
+2. `CHANGELOG.md`와 `CHANGELOG.en.md` 맨 위에 새 버전을 적습니다. 한 줄 요약 다음에 **바뀐 것**, **확인한 것**, **확인하지 못한 것**으로 나눕니다. 확인하지 않은 것은 확인했다고 쓰지 않습니다. 릴리스 글이 이 두 파일에서 만들어지므로 제목(`## 0.4.17 (2026-12-22)`)과 굵은 소제목의 모양을 지킵니다. `node tools/release-notes.mjs`로 미리 볼 수 있습니다.
 3. `README.md`와 `README.en.md`의 개수와 기준 버전을 고치고, "바뀐 점"(최근 네 버전의 한 줄 요약)에 새 버전을 더합니다. 버전, 날짜, 전체 개수가 파일마다 다르거나 문서 안의 링크가 끊기면 테스트가 알려 줍니다. 번역 범위 표의 개수는 비교 도구와 `check.mjs`의 결과를 보고 직접 고칩니다.
 4. 화면이 달라졌으면 `docs/`의 이미지를 새로 찍습니다. 대화 내용이나 계정 정보가 보이지 않게 합니다. 대표 이미지는 1200x600입니다. `README.en.md`의 사진 설명에 적힌 Hermes 버전과 팩 버전도 함께 고칩니다.
 5. 보이지 않는 문자(U+2060 단어 연결 문자, U+200B 폭 없는 공백, 글자 방향 기호 등)가 들어가지 않았는지 봅니다. `node --test`가 찾아 주고, `node tools/invisible.mjs`가 빼 줍니다.
@@ -206,8 +207,23 @@ hermes gateway run --listen 127.0.0.1:9377
      - 저장소를 받은 직후, 첫 커밋 전에 이 폴더에서 쓸 주소를 정합니다: `git config --local user.email <noreply 주소>`. 주소는 GitHub의 Settings → Emails에 있습니다.
      - 올리기 전에 `git log --format='%h %ae %ce' origin/main..HEAD`로 모든 커밋의 주소를 확인합니다. 확인하는 명령과 올리는 명령은 따로 실행합니다. 한 줄에 이어 쓰면 결과를 보기 전에 올라갑니다.
    - 공개하기 전에 바뀐 내용 전체를, 고친 사람이 아닌 다른 사람이나 AI가 한 번 더 검토합니다.
+   - PR의 자동 검사가 모두 통과했는지 봅니다: `gh pr checks <번호>`.
 7. 검사를 마친 커밋을 그대로 `main`에 올립니다. `git push origin <커밋>:refs/heads/main`을 쓰면 PR은 저절로 병합된 것으로 바뀌고, 검사한 커밋과 `main`의 커밋이 같습니다. GitHub의 병합 버튼은 새 커밋을 만듭니다.
 8. `main`을 새 폴더에 받아 `node --test`가 통과하는지 확인합니다.
+9. 새 버전이면 GitHub이 자동 검사를 마친 뒤 태그(`v<버전>`)와 [릴리스](https://github.com/KimDaeHwan99/hermes-lang-ko-plus/releases)를 만듭니다. `gh release view v<버전>`으로 확인합니다.
+   - 만들어지지 않았으면 `gh run list --workflow check.yml`에서 이유를 봅니다. 직접 만들 때는 아래처럼 합니다.
+     ```bash
+     node tools/release-notes.mjs <버전> > ../notes.md
+     gh release create v<버전> --target <main의 커밋> --title "한국어 언어 팩 v<버전>" --notes-file ../notes.md
+     ```
+   - 한 번 낸 릴리스의 태그는 옮기거나 지우지 않습니다. 번역을 고치려면 새 버전을 냅니다.
+   - 글만 틀렸으면 CHANGELOG를 고쳐 올린 뒤, 위의 첫 명령으로 그 버전의 글을 다시 만들어 `gh release edit v<버전> --notes-file ../notes.md`로 바꿉니다. 0.4.12까지의 릴리스는 맨 위에 실제 공개일을 따로 적었고(0.4.12는 첨부 파일 안내도), 이 도구는 그 줄을 만들지 않으므로 옮겨 적습니다.
+   - 검수 시트처럼 언어 팩이 쓰지 않는 큰 파일은 저장소에 넣지 않고 그 버전의 릴리스에 첨부합니다. 저장소에 넣으면 Git으로 설치하는 사람이 모두 함께 받습니다. 첨부할 파일의 이름은 영문으로 짓습니다(GitHub이 한글 이름을 바꿉니다).
+
+### 다른 사람이 PR을 보냈을 때
+
+- 이 저장소에 처음 PR을 보낸 사람의 것은 승인해야 자동 검사가 돕니다. 바뀐 파일을(특히 `.github/workflows/`) 먼저 보고 PR 페이지에서 승인합니다.
+- 번역을 바꾼 PR은 바로 병합하지 않습니다. 버전이 그대로인 채 `main`에 들어가면 Git으로 설치한 사용자가 같은 버전 번호로 다른 번역을 받게 되고, `main`의 자동 검사도 실패합니다. `gh pr checkout <번호>`로 받아 새 브랜치를 만들고, 그 커밋 위에 공백 정리(`node tools/nbsp.mjs`), 버전, CHANGELOG를 더해 위의 1번부터 진행합니다. 보낸 사람의 커밋이 그대로 `main`에 들어가면 그 PR도 병합된 것으로 바뀝니다.
 
 ## 6. 공식 목록에 반영하기
 

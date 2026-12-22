@@ -1,5 +1,10 @@
 # Hermes Desktop 한국어 언어 팩 (hermes-lang-ko-plus)
 
+[![최신 버전](https://img.shields.io/github/v/release/KimDaeHwan99/hermes-lang-ko-plus?label=%EC%B5%9C%EC%8B%A0%20%EB%B2%84%EC%A0%84)](https://github.com/KimDaeHwan99/hermes-lang-ko-plus/releases/latest)
+[![자동 검사](https://img.shields.io/github/actions/workflow/status/KimDaeHwan99/hermes-lang-ko-plus/check.yml?branch=main&label=%EC%9E%90%EB%8F%99%20%EA%B2%80%EC%82%AC)](https://github.com/KimDaeHwan99/hermes-lang-ko-plus/actions/workflows/check.yml)
+[![Hermes 0.21.6 이상](https://img.shields.io/badge/Hermes-0.21.6%20%EC%9D%B4%EC%83%81-6f42c1)](#한눈에-보기)
+[![라이선스 MIT](https://img.shields.io/badge/%EB%9D%BC%EC%9D%B4%EC%84%A0%EC%8A%A4-MIT-blue)](LICENSE)
+
 [Hermes Desktop](https://github.com/NousResearch/hermes-agent)의 화면을 한국어로 바꿔 주는 언어 팩입니다.
 
 - 영어 문구 7,500여 개를 하나씩 원문과 대조해 번역했습니다.
@@ -206,6 +211,8 @@ hermes plugins list
   hermes plugins update hermes-lang-ko-plus
   ```
 
+새 버전이 나왔는지, 무엇이 바뀌었는지는 [릴리스](https://github.com/KimDaeHwan99/hermes-lang-ko-plus/releases) 페이지에서 볼 수 있습니다.
+
 업데이트한 뒤에도 문구가 그대로라면 Hermes Desktop을 완전히 껐다 켜세요. Hermes가 새 버전으로 올라가 문구가 늘어나면 이 저장소도 맞춰 갱신합니다. 그 전까지 새로 생긴 문구는 영어로 보입니다.
 
 > [!NOTE]
@@ -340,7 +347,7 @@ Hermes 1.0의 새 인터페이스(기본값)가 용어를 바꿨기 때문입니
 2. 지금 보이는 표현
 3. 더 나은 표현
 
-직접 고쳐서 풀 리퀘스트를 보내 주셔도 좋습니다. 번역문은 `locales/ko.desktop.yaml`에 한 줄에 하나씩 들어 있습니다.
+직접 고쳐서 풀 리퀘스트를 보내 주셔도 좋습니다. 번역문은 `locales/ko.desktop.yaml`에 한 줄에 하나씩 들어 있고, 고치는 방법은 [기여 안내](CONTRIBUTING.md)에 있습니다.
 
 ## 번역 범위
 
@@ -369,7 +376,7 @@ Hermes 1.0.8의 Desktop 영어 문구 7,716개를 기준으로 셌습니다.
 
 ## 바뀐 점
 
-최근 버전만 적었습니다. 모든 버전의 자세한 기록은 [CHANGELOG.md](CHANGELOG.md)에 있습니다.
+최근 버전만 적었습니다. 모든 버전의 자세한 기록은 [릴리스](https://github.com/KimDaeHwan99/hermes-lang-ko-plus/releases) 페이지와 [CHANGELOG.md](CHANGELOG.md)에 있습니다. 새 버전이 나올 때 알림을 받으려면 GitHub에 로그인하고 저장소 위쪽의 **Watch → Custom → Releases**를 고르세요.
 
 - **0.4.17** (2026-12-22): "모양"이라는 말이 어색하던 문구 등 6개를 자리에 맞는 말로 바꿨습니다. 설정 첫 페이지의 "모양 및 동작" → "화면 및 알림", 대화·프로젝트 메뉴의 "모양" → "꾸미기", 라이트·다크를 고르는 곳의 제목 "화면" → "색상 모드" 등입니다.
 - **0.4.16** (2026-12-22): `/backup` 명령의 설명을 데스크톱 앱에서 실제로 되는 기능(`export`, `import`)에 맞게 고쳤습니다.
@@ -390,7 +397,9 @@ Hermes 1.0.8의 Desktop 영어 문구 7,716개를 기준으로 셌습니다.
 | `tools/invisible.mjs` | Hermes의 설치 보안 검사가 숨은 글자로 보는 보이지 않는 문자(U+2060 단어 연결 문자, U+200B 폭 없는 공백 등)를 찾아 뺍니다. |
 | `tools/check.mjs`, `tests/` | 형식 검사와 테스트. |
 | `tools/upstream.mjs` | 두 Hermes 버전의 영어 문구를 비교하고, 이 팩이 각 버전에서 제대로 나오는지 확인합니다. |
-| `docs/lqa/` | 0.4.12 기준 전체 용어집·문장 검수 시트(웹 열람용 `.csv` 표 및 Excel 원본 `.xlsx`). |
+| `tools/release-notes.mjs` | 두 CHANGELOG에서 릴리스 글을 만듭니다. |
+| `.github/workflows/check.yml` | PR과 `main`에 올라온 것을 Windows와 Linux에서 검사하고, `main`에 새 버전이 올라오면 릴리스를 만듭니다. |
+| `docs/lqa/README.md` | 0.4.12 기준 전체 용어집·문장 검수 시트의 안내. 시트 파일은 저장소에 두지 않고 안내의 링크로 엽니다. |
 
 ```bash
 node tools/nbsp.mjs
