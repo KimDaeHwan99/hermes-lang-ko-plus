@@ -187,6 +187,18 @@ const RETIRED = [
   { word: /페이로드/, use: '데이터 (webhook payload)' },
   { word: /마스코트/, use: '펫 (petdex mascot/pet)' },
   { word: /야간 (?:Canary )?미리보기 빌드/, use: '일일 미리보기 빌드 (nightly preview build)' },
+  // Replaced in 0.4.15: words that mean something else in other programs, that people do not meet there, or that
+  // were a second name for one thing.
+  { word: /도구 ?모음/, use: '도구 집합 (a toolset; 도구 모음 is the usual name of a toolbar)' },
+  { word: /전이중/, use: '동시에 듣고 말하기 (full-duplex voice)' },
+  { word: /묶음/, use: '디버그 정보, 진단 정보 (a debug bundle)' },
+  {
+    word: /디버그 보고서/,
+    use: '디버그 정보 (what is sent to the Nous team)',
+    keep: { 'composer.commandDescs./debug': 'the report of that command, which holds no log text' }
+  },
+  { word: /블루프린트/, use: '템플릿 (a blueprint)' },
+  { word: /(?<![가-힣])키링/, use: '키체인 (the keychain or keyring of the operating system)' },
   // Never used here, and not to be: other programs say 다운로드.
   { word: /내려 ?받/, use: '다운로드 (download)' }
 ];
@@ -338,6 +350,11 @@ const FEATURES = [
     name: 'a computer that can be another, connected one is not 이 컴퓨터',
     keys: /^(redesign\.(cloudMachines\.errors|machineVersions|overviewActions|routines\.banner)\.\w+|redesign\.(connections\.provider\.disconnectBody|newSession\.blankHint|sshAgentTools\.toggleDesc)|settings\.(vault\.(\w+\.)*\w+|connections\.\w+|gateway\.(auth\w+|probing)|toolsets\.postSetupHint)|shell\.gatewayMenu\.\w+|prompts\.vault\w+|sessionImport\.emptyHelp|firstRun\.guide\.upgradeRequired|profiles\.fleet\.allOnGateway|promptNotices\.desktopCommands\.saveLegacyRefused)$/,
     never: /이 컴퓨터/
+  },
+  {
+    name: 'a toolset is 도구 집합',
+    keys: /^(catalog\.toolsets\.mostUsed(Blurb)?|redesign\.agentCapability\.tools\.(bannerTitle|onDesc|summary)|redesign\.agentSettingsLayout\.summaries\.tools|settings\.(config\.toolsetsWipeConfirm|fieldLabels\.toolsets|toolsets\.noProvider(s|Options))|skills\.(noToolsetsTitle|toggleToolset|toolset(Disabled|Enabled|sEnabled|sRefreshFailed)))$/,
+    must: /도구 집합/
   },
   {
     name: 'the Disabled state is 꺼짐',

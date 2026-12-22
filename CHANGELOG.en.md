@@ -4,6 +4,43 @@ Changes to hermes-lang-ko-plus by version, newest first. Installation and usage 
 
 한국어: [CHANGELOG.md](CHANGELOG.md)
 
+## 0.4.15 (2026-12-22)
+
+30 strings change because of terms that Korean users do not meet in other programs, that mean something else there, or that were a second name for one thing. The review and the corrections were done with AI (Claude).
+
+**Changed**
+
+- **Toolset: "도구 모음" → "도구 집합" (16 strings)**: in other programs "도구 모음" is the name of a toolbar, so "Browser Automation 도구 모음 켜기" (turn the toolset on) could be read as showing a toolbar. The Korean translation of VS Code and GitHub's Korean help say "도구 집합" for a toolset too.
+  - The name of the switch: "Browser Automation 도구 모음 켜기" → "Browser Automation 도구 집합 켜기"
+  - The question before all of them are removed: "켜진 도구 모음을 모두 제거할까요? 다시 켜기 전까지 메모리, 터미널, 웹 검색, 위임 등 대부분의 도구를 사용할 수 없습니다." → "켜진 도구 집합을 모두 제거할까요? 다시 켜기 전까지 메모리, 터미널, 웹 검색, 위임 등 대부분의 도구를 사용할 수 없습니다."
+- **Full-duplex: "전이중" → "동시에 듣고 말하기" (6 strings)**: "전이중" is a technical term of telecommunications that does not tell most people what it does. The new words mean "listening and speaking at the same time".
+  - The menu for the kind of voice chat: "GPT-Live(전이중, 에이전트에 위임)" → "GPT-Live(동시에 듣고 말하기, 에이전트에 위임)". The same for Gemini Live, Grok Voice and ElevenLabs Realtime.
+  - The voice settings: "전이중 음성 대화에 사용하는 xAI 실시간 음성 모델입니다." → "동시에 듣고 말하는 음성 대화에 사용하는 xAI 실시간 음성 모델입니다." The same for Gemini Live.
+- **Debug bundle: "디버그 묶음", "디버그 보고서" → "디버그 정보", "진단 정보" (6 strings)**: now the words of the buttons on the same screens ("디버그 정보 공유", "진단 정보 보내기").
+  - The title of the question before sending: "디버그 보고서를 Nous 팀에 비공개로 보낼까요?" → "디버그 정보를 Nous 팀에 비공개로 보낼까요?"
+  - After sending: "묶음은 14일 후 자동 삭제됩니다." → "디버그 정보는 14일 후 자동 삭제됩니다."
+  - The two notices before sending said the same thing in different words and now agree: "허용된 Discord 관리자" (administrators) → "허용 목록에 등록된 Discord 운영자" (moderators on the allowlist), "공개 게시물이 아닌" → "공개 붙여넣기 서비스가 아닌" (not a public paste service), "비밀 값은 업로드 전에 가려집니다." → "비밀 정보는 업로드 전에 가려집니다."
+- **One thing with two names (2 strings)**
+  - The description of `/blueprint`: "블루프린트 템플릿으로 자동화 설정" → "템플릿으로 자동화 설정"
+  - The question before a token is stored without encryption: "이 컴퓨터에서 운영체제 키링 서비스를 찾지 못했습니다." → "이 컴퓨터에서 운영체제 키체인 서비스를 찾지 못했습니다."
+- **Two pictures in the READMEs**: the first page of the settings and the display page were taken again in Hermes Desktop 1.0.8. The old ones still showed the earlier wording of a string that changed in 0.4.12, and the font from before 0.4.14.
+- **Checks and rules for those who edit the translation**
+  - The tests fail when one of the replaced terms ("도구 모음", "전이중", "묶음", "디버그 보고서", "블루프린트", "키링") comes back.
+  - [docs/UPDATING.md](docs/UPDATING.md) (Korean) now says to avoid a word that already means something else in other programs, and what to watch for when testing a button that sends something out.
+  - The guide to the [review sheets](docs/lqa/README.md) now says that they are a record of 0.4.12 and do not hold the terms changed since.
+
+**Checked**
+
+- All 846 lines of the glossary were checked again. The terms that other products have as well, and the 1,271 short strings with the same English there (identical English counted once), were compared with the published Korean translations of 18 products (Chrome, VS Code, Firefox, GitLab, Android and others). Nowhere is a bug called "오류" (error), and nowhere does a download use "내려받기", the less common word. Some terms stay although other products use another word more often: the Inbox, for example, is where the results of routines arrive and not a mailbox, so it stays "수신함" instead of "받은 편지함". The terms in use are in the [term table](README.md#주요-용어) of the Korean README.
+- **22 of the 30 changed strings** were seen in the browser version of Hermes 1.0.8 (`hermes webapp`), none of them cut off or out of place: 16 shown by the app itself, 6 with faked answers. 10 of the 22 were also seen in the Hermes Desktop 1.0.8 window on Windows 11. The other 8 appear on no screen of Hermes 1.0.4, 1.0.7, 1.0.8 and main (`d02acbd`).
+- `node --test` (all 34 tests pass), `node tools/check.mjs`, `node tools/nbsp.mjs --check`, `node tools/invisible.mjs --check` and `hermes plugins validate .` (Hermes 1.0.8, security scan `safe`) all pass.
+- Loaded through the language registry of Hermes 1.0.4, 1.0.7, 1.0.8 and main, as many strings show in Korean as in 0.4.14, with 0 of a wrong type and 0 with other placeholders.
+
+**Not checked**
+
+- The changed strings were not seen on a Mac or on Linux, and 12 of the 22 seen in the browser version were not looked at in the Hermes Desktop window as well.
+- Some of the translations used for comparison are made by volunteers, not by the company. The Korean screens of ChatGPT, Claude and Slack need a sign-in and were not seen; their help pages were used instead.
+
 ## 0.4.14 (2026-12-22)
 
 The descriptions of three slash commands that stayed in English are now Korean, and on Windows the small labels appear in Malgun Gothic instead of GulimChe. The README explains why the interface turns English when you select another agent or computer, and what to do. All 82 strings changed in 0.4.13 have now been seen on screen. The work was done with AI (Claude).

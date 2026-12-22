@@ -734,7 +734,7 @@ const translations = {
         return results.length ? `플러그인 ${results.join('. ')}${results.length > 1 ? '.' : ''}` : '업데이트한 플러그인이 없습니다'
       }
     },
-    toggleToolset: (label, enabled) => `${label} 도구 모음 ${enabled ? '켜기' : '끄기'}`
+    toggleToolset: (label, enabled) => `${label} 도구 집합 ${enabled ? '켜기' : '끄기'}`
   },
   statusStack: {
     control: {

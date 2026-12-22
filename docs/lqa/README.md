@@ -1,7 +1,8 @@
 # 0.4.12 용어집·문장 검수 시트 (LQA Sheets)
 
 > 한국어 언어 팩 **0.4.12** (Hermes Desktop **1.0.8** 기준 · `locales/ko.desktop.yaml` 7,568개 + `desktop/plugin.js` 115개)의 전체 용어집과 문장 검수 시트입니다.  
-> 유지 관리자가 번역 방향과 기준을 정하고, **Gemini Neon**(High)이 전체 용어집 845줄·문구 7,683개 전수 검수 및 실제 Hermes 1.0.8 화면 코드(`.tsx`/`.ts`) 대조 검증을 수행했습니다.
+> 유지 관리자가 번역 방향과 기준을 정하고, **Gemini Neon**(High)이 전체 용어집 845줄·문구 7,683개 전수 검수 및 실제 Hermes 1.0.8 화면 코드(`.tsx`/`.ts`) 대조 검증을 수행했습니다.  
+> 그 뒤 버전에서 바뀐 용어와 문구는 이 시트에 없습니다(예: 0.4.15의 "도구 모음" → "도구 집합"). 지금 쓰는 용어는 [README의 주요 용어](../../README.md#주요-용어), 바뀐 문구는 [CHANGELOG.md](../../CHANGELOG.md)에 있습니다.
 
 ---
 
@@ -36,4 +37,4 @@
 
 ---
 
-*English summary: Full glossary (`846` rows) and sentence review sheets (`2,898` sentences + `3,712` short labels) for Korean language pack **0.4.12** (Hermes Desktop **1.0.8**). Browse the UTF-8 CSV tables directly in GitHub above, or download the `.xlsx` workbooks for Excel filtering and review tracking.*
+*English summary: Full glossary (`846` rows) and sentence review sheets (`2,898` sentences + `3,712` short labels) for Korean language pack **0.4.12** (Hermes Desktop **1.0.8**). Browse the UTF-8 CSV tables directly in GitHub above, or download the `.xlsx` workbooks for Excel filtering and review tracking. The sheets are a record of 0.4.12: what changed later is in [CHANGELOG.en.md](../../CHANGELOG.en.md).*
