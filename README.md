@@ -106,6 +106,7 @@ Hermes Desktop은 명령어로 설치한 플러그인의 화면용 부분(데스
 
 ![설정의 화면 페이지에 있는 언어 항목](docs/screenshots/settings-display.jpg)
 
+- 이미 **한국어**로 되어 있는데 화면이 영어라면 Hermes Desktop을 완전히 껐다 켜세요. 언어 팩의 문구는 설치할 때가 아니라 앱을 켤 때나 언어를 바꿀 때 불러옵니다.
 - 언어 목록의 끝에도 한국어가 없으면 Hermes Desktop을 완전히 끈 뒤 다시 켜 보세요.
 - 앱을 켠 직후에는 언어 팩을 불러오기 전이라 영어로 보입니다. 길게는 20초쯤 기다리면 한국어로 바뀝니다.
 - 언어는 에이전트마다 따로 저장됩니다. 다른 에이전트나 컴퓨터를 골랐더니 영어로 나온다면 자주 묻는 질문의 [에이전트나 컴퓨터를 바꾸면 화면이 영어로 나와요](https://github.com/KimDaeHwan99/hermes-lang-ko-plus#에이전트나-컴퓨터를-바꾸면-화면이-영어로-나와요)를 보세요.
@@ -197,7 +198,7 @@ hermes plugins list
 
 ### 기존 `hermes-lang-ko`를 쓰고 있어요
 
-먼저 기존 팩을 지운 다음 이 팩을 [설치](https://github.com/KimDaeHwan99/hermes-lang-ko-plus#설치)하세요. 언어 설정(`ko`)은 그대로 두어도 됩니다.
+먼저 기존 팩을 지운 다음 이 팩을 [설치](https://github.com/KimDaeHwan99/hermes-lang-ko-plus#설치)하고, Hermes Desktop을 완전히 껐다 켜세요. 그 전까지는 기존 팩의 문구가 보일 수 있습니다. 언어 설정(`ko`)은 그대로 두어도 됩니다.
 
 - **화면에서**: **에이전트 → 사용하는 에이전트 → 플러그인**을 열고, `hermes-lang-ko` 오른쪽의 **⋯** 메뉴에서 제거합니다.
 - **명령어로**:
@@ -215,7 +216,7 @@ hermes plugins list
   hermes plugins update hermes-lang-ko-plus
   ```
 
-업데이트한 뒤에도 문구가 그대로라면 Hermes Desktop을 완전히 껐다 켜세요. 새 버전이 나왔는지, 무엇이 바뀌었는지는 [릴리스](https://github.com/KimDaeHwan99/hermes-lang-ko-plus/releases) 페이지에서 볼 수 있습니다.
+업데이트하거나 다시 설치한 뒤에는 Hermes Desktop을 완전히 껐다 켜세요. 그 전까지는 예전 문구가 보일 수 있습니다. 새 버전이 나왔는지, 무엇이 바뀌었는지는 [릴리스](https://github.com/KimDaeHwan99/hermes-lang-ko-plus/releases) 페이지에서 볼 수 있습니다.
 
 **Hermes Market이나 이름(`hermes-lang-ko-plus`)으로 설치했다면** 공식 목록에 등록된 버전까지만 올라갑니다. 공식 목록은 Hermes 관리자의 검토를 거쳐 바뀌므로 이 저장소의 최신 버전보다 늦을 수 있습니다. 기다리지 않고 최신 버전을 쓰려면 지운 뒤 저장소 주소로 다시 설치하세요. 언어 설정은 그대로 남습니다.
 
@@ -244,7 +245,7 @@ hermes plugins list
   hermes plugins remove hermes-lang-ko-plus
   ```
 
-명령어로 했다면 켜져 있던 Hermes Desktop을 완전히 껐다 켜세요. 그래야 화면에 반영됩니다.
+플러그인을 지웠거나 명령어로 바꿨다면 켜져 있던 Hermes Desktop을 완전히 껐다 켜세요. 그 전까지는 화면이 한국어로 남아 있습니다.
 
 ### 안전한가요?
 

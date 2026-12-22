@@ -38,7 +38,7 @@ Hermes loads `plugin.yaml`, `__init__.py`, `locales/` and `desktop/plugin.js`. T
 
 ## Install
 
-> **Using `hermes-lang-ko` already?** Remove it first (`hermes plugins remove hermes-lang-ko`). Both packs register the language id `ko`, so only one of them can be installed.
+> **Using `hermes-lang-ko` already?** Remove it first (`hermes plugins remove hermes-lang-ko`), and restart Desktop after installing this one. Both packs register the language id `ko`, so only one of them can be installed.
 
 ### From Hermes Desktop
 
@@ -108,6 +108,7 @@ In Korean the setting is at 설정 → 화면 → 언어.
 
 ![Settings, Display page in Korean](docs/screenshots/settings-display.jpg)
 
+- If the setting already says 한국어 but the interface is in English, quit Desktop completely and start it again. Desktop loads the texts of a language pack when it starts or when the language is changed, not when the pack is installed.
 - If 한국어 is not at the end of the list either, quit Desktop completely and start it again.
 - Right after the start the interface is in English until the pack is loaded, which can take some 20 seconds.
 
@@ -141,9 +142,9 @@ The two settings pages were taken on Hermes Desktop 1.0.8 (the first page with t
 - **Remove**: use the **⋯** menu of the plugin on the same page, or run `hermes plugins remove hermes-lang-ko-plus`.
 - **Back to English only**: choose English under Language, or run `hermes config set display.language en`.
 
-After any of these commands, quit Desktop completely and start it again if it was open.
+After an update, a removal or any of these commands, quit Desktop completely and start it again. Until then it keeps showing the texts it has already loaded.
 
-An install from the catalog (by name, or from Hermes Market) only ever updates to the commit the catalog pins. To use the latest commit before then, remove the plugin and install it again as `KimDaeHwan99/hermes-lang-ko-plus`, then check that the Desktop half is switched on.
+An install from the catalog (by name, or from Hermes Market) only ever updates to the commit the catalog pins. To use the latest commit before then, remove the plugin and install it again as `KimDaeHwan99/hermes-lang-ko-plus`, check that the Desktop half is switched on, and restart Desktop.
 
 ## Coverage
 
