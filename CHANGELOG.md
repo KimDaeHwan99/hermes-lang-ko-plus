@@ -4,6 +4,26 @@ hermes-lang-ko-plus의 버전별 변경 기록입니다. 최신 버전이 맨 �
 
 English: [CHANGELOG.en.md](CHANGELOG.en.md)
 
+## 0.4.16 (2026-12-22)
+
+`/backup` 명령의 설명을 데스크톱 앱에서 실제로 되는 기능에 맞게 고쳤습니다. 점검과 수정은 AI(Claude)로 했습니다.
+
+**바뀐 것**
+
+- **`/backup`의 설명**: "상태 스냅샷과 공유용 에이전트 아카이브 관리(snapshot, export, import)" → "공유용 에이전트 아카이브 내보내기와 가져오기(export, import)". 데스크톱 앱에서는 `export`와 `import`만 되고, `snapshot`은 터미널에서 실행한 Hermes에서만 됩니다. 0.4.14에서 영어 설명을 그대로 옮기면서 앱에서 되지 않는 기능까지 적었습니다.
+- **번역을 고치는 사람을 위한 검사**: `tools/upstream.mjs`가 터미널에서만 되는 하위 명령이 설명에 적힌 슬래시 명령을 찾아 줍니다. 할 일은 [docs/UPDATING.md](docs/UPDATING.md)에 적었습니다.
+
+**확인한 것**
+
+- Hermes 1.0.4, 1.0.7, 1.0.8과 개발 코드(`d02acbd`)의 소스에서, 데스크톱 앱의 `/backup`이 `export`와 `import`만 받는 것을 확인했습니다. 하위 명령 가운데 일부만 앱에서 되는 명령은 `/skills`가 하나 더 있는데, 그 설명은 이미 앱에서 되는 것만 적고 있습니다.
+- 바뀐 설명을 Hermes 1.0.8의 웹 화면(`hermes webapp`)에서 새 인터페이스와 기존 인터페이스로 모두 보았습니다. 명령 목록은 폭이 좁아 설명의 끝이 "…"로 줄어들고, 마우스를 올리면 전체가 나옵니다.
+- `node --test`(34개 모두 통과), `node tools/check.mjs`, `node tools/nbsp.mjs --check`, `node tools/invisible.mjs --check`, `hermes plugins validate .`(Hermes 1.0.8, 보안 검사 `safe`)를 모두 통과했습니다.
+- 위의 네 버전의 실제 언어 등록 코드에 넣었을 때, 한국어로 등록되는 문구의 수는 0.4.15와 같고 형식이나 자리 표시자가 틀린 문구는 없었습니다.
+
+**확인하지 못한 것**
+
+- Mac과 Linux, 그리고 Hermes Desktop의 앱 창에서는 바뀐 설명을 띄워 보지 않았습니다.
+
 ## 0.4.15 (2026-12-22)
 
 다른 프로그램에서 잘 쓰지 않거나 다른 뜻으로 읽히는 용어와, 같은 것을 두 가지로 부르던 말을 찾아 문구 30개를 바꿨습니다. 점검과 수정은 AI(Claude)로 했습니다.

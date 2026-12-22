@@ -1042,7 +1042,7 @@
 "composer.commandDescs./agents": "실행 중인 하위 에이전트와 백그라운드 프로세스 표시"
 "composer.commandDescs./approvals": "위험한 명령의 승인 모드 표시 또는 영구 설정"
 "composer.commandDescs./autoprune": "오래된 대화 자동 삭제 켜기/끄기"
-"composer.commandDescs./backup": "상태 스냅샷과 공유용 에이전트 아카이브 관리(snapshot, export, import)"
+"composer.commandDescs./backup": "공유용 에이전트 아카이브 내보내기와 가져오기(export, import)"
 "composer.commandDescs./bg": "별도의 백그라운드 대화에서 프롬프트 실행"
 "composer.commandDescs./billing": "Nous 잔액과 요금제 표시, `topup`으로 크레딧 충전, `upgrade`로 요금제 변경"
 "composer.commandDescs./blueprint": "템플릿으로 자동화 설정"

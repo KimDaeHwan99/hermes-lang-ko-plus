@@ -8,7 +8,8 @@
 //
 // It prints the strings that are new, removed, or whose English changed under the same key (with the
 // pack's Korean beside them), the strings whose values ({0}, {1}) are not those of the English, the slash
-// commands without a Korean description, then how many pack strings each version shows in Korean.
+// commands without a Korean description or with one that names a part that only works in the terminal,
+// then how many pack strings each version shows in Korean.
 // docs/UPDATING.md has the whole procedure. It only prints: the pack and the Hermes folders are never
 // written to.
 import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
@@ -71,8 +72,9 @@ function otherValues(english) {
 }
 
 /**
- * The slash commands the chat box offers, as [name, English description]. Hermes keeps them in Python, outside
- * its list of interface strings, so a new one would stay in English without showing up as a new string.
+ * The slash commands the chat box offers, as [name, English description, parts that only work in the terminal].
+ * Hermes keeps them in Python, outside its list of interface strings, so a new one would stay in English without
+ * showing up as a new string.
  * null: the file is not in the checkout, or it is written in a way this does not read.
  */
 function slashCommands(source) {
@@ -84,7 +86,14 @@ function slashCommands(source) {
   const read = commands.map(command => [command, ...(command.match(/^\s*"([^"]+)",\s*"((?:[^"\\]|\\.)*)"/) ?? []).slice(1)]);
   if (!read.length || read.some(([, name]) => !name)) return null;
   // Hermes Desktop does not offer the commands of messaging apps, nor those with a `desktop` note (hidden, terminal …).
-  return read.filter(([command]) => !/\b(gateway_only=True|desktop=")/.test(command)).map(([, name, english]) => [name, english]);
+  return read.filter(([command]) => !/\b(gateway_only=True|desktop=")/.test(command)).map(([command, name, english]) => [name, english, terminalOnly(command)]);
+}
+
+/** The subcommands left out of `desktop_subcommands`: Hermes Desktop answers them with a usage line. */
+function terminalOnly(command) {
+  const list = name => command.match(new RegExp(`\\b${name}=\\(([^)]*)\\)`))?.[1].match(/[\w-]+/g) ?? [];
+  const here = list('desktop_subcommands');
+  return here.length ? list('subcommands').filter(part => !here.includes(part)) : [];
 }
 
 const oneLine = text => (text == null ? '(not plain text, read the source)' : text.replace(/\n/g, '\\n'));
@@ -129,6 +138,12 @@ try {
   const undescribed = (commands ?? []).filter(([name]) => !korean.has(`composer.commandDescs./${name}`));
   console.log(`\n## Slash commands without a Korean description: ${commands ? `${undescribed.length} of ${commands.length}` : 'not checked, read hermes_cli/commands.py'}`);
   for (const [name, english] of undescribed) console.log(`composer.commandDescs./${name}\n  EN ${english}`);
+  const beyond = (commands ?? []).flatMap(([name, , parts]) => {
+    const text = korean.get(`composer.commandDescs./${name}`) ?? '';
+    return parts.filter(part => new RegExp(`\\b${part}\\b`).test(text)).map(part => [name, part, text]);
+  });
+  console.log(`\n## Slash commands whose description names a part that only works in the terminal: ${beyond.length}`);
+  for (const [name, part, text] of beyond) console.log(`composer.commandDescs./${name}\n  PART ${part}\n  KO   ${text}`);
 
   console.log('\n## The pack in each version');
   let wrong = 0;

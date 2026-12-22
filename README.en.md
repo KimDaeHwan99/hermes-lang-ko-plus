@@ -191,10 +191,10 @@ Mistakes are still possible in 7,500 strings: please [open an issue](https://git
 
 The full history is in [CHANGELOG.en.md](CHANGELOG.en.md).
 
+- **0.4.16** (2026-12-22): the description of the `/backup` command now names only what works in the Desktop app (`export` and `import`).
 - **0.4.15** (2026-12-22): 30 strings changed because of terms that Korean users do not meet in other programs, that mean something else there, or that were a second name for one thing. Among them: a toolset is now "도구 집합" ("도구 모음" is the name of a toolbar), full-duplex voice is "동시에 듣고 말하기" (listening and speaking at the same time) instead of "전이중", and a debug bundle is "디버그 정보" or "진단 정보" instead of "디버그 묶음".
 - **0.4.14** (2026-12-22): the descriptions of three slash commands (`/autoprune`, `/backup`, `/billing`) no longer stay in English, and on Windows the small labels appear in Malgun Gothic instead of GulimChe. The README now explains why the interface turns English when you select another agent or computer, and what to do ([Choose Korean](#choose-korean)).
 - **0.4.13** (2026-12-22): every string was compared with the English again, doubtful ones were checked in the code of Hermes 1.0.8, and 82 are corrected. Among them are 8 security notices that did not match what Hermes does (the sudo password goes to sudo, not to the agent), 31 notices that said "이 컴퓨터" (this computer) where it can be another, connected one, and 24 strings that did not match the screen (the button that generates an answer again: "새로고침", refresh → "다시 생성", generate again).
-- **0.4.12** (2026-12-21): added 18 new Hermes 1.0.8 strings plus 3 runtime-read SSH agent-tools strings, updated the vault-unlock and usage-stats disclosures, and applied a full glossary/catalog and UI source-code audit (fixing context and join bugs such as `queueSendNext`, MoA `Enabled` label, `usesPerMonth`/`tokensPerCall`, and `justNowSuffix`, and unifying terms, ellipsis, quotes and punctuation).
 
 ## For contributors
 

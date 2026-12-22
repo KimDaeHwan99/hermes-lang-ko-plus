@@ -83,11 +83,12 @@ node tools/upstream.mjs --old ../hermes-$OLD --new ../hermes-$NEW --modules "$MO
 | `Removed` | 지우지 않습니다. 이전 버전 사용자를 위해 남겨 둡니다. |
 | `Other values than the English` | `{0}`, `{1}` 같은 자리 표시자가 영어와 다른 문구입니다. 두 버전 모두 0이어야 합니다. 일부러 뺀 문구는 도구의 `VALUE_LEFT_OUT`에 이유와 함께 적습니다. |
 | `Slash commands without a Korean description` | 입력창에 `/`를 치면 나오는 명령 가운데 설명이 영어로 남는 것입니다. `composer.commandDescs./<명령>` 키로 번역을 더합니다. |
+| `Slash commands whose description names a part that only works in the terminal` | 터미널에서만 되는 하위 명령이 한국어 설명에 적힌 것입니다. 앱에서는 쓸 수 없으므로 설명에서 뺍니다. 0이어야 합니다. |
 | `The pack in each version` | `wrong`은 두 버전 모두 0이어야 합니다. |
 
 `(not plain text, read the source)`로 나오는 항목은 Hermes 소스에서 직접 확인합니다.
 
-**슬래시 명령의 설명은 Hermes의 문구 목록에 없습니다.** `hermes_cli/commands.py`에 따로 있어서 새 명령이 생겨도 `New`에 나오지 않습니다. 0.4.13까지 `/autoprune`, `/backup`, `/billing`의 설명이 영어로 남은 이유입니다. 그래서 도구가 이 파일을 따로 읽어 확인합니다. 설명을 옮길 때는 그 명령이 데스크톱에서 실제로 무엇을 하는지도 봅니다(`apps/desktop/src/lib/desktop-slash-commands.ts`). 터미널에서만 되는 기능이 섞여 있을 수 있습니다.
+**슬래시 명령의 설명은 Hermes의 문구 목록에 없습니다.** `hermes_cli/commands.py`에 따로 있어서 새 명령이 생겨도 `New`에 나오지 않습니다. 0.4.13까지 `/autoprune`, `/backup`, `/billing`의 설명이 영어로 남은 이유입니다. 그래서 도구가 이 파일을 따로 읽어 확인합니다. 설명을 옮길 때는 그 명령이 데스크톱에서 실제로 무엇을 하는지도 봅니다(`apps/desktop/src/lib/desktop-slash-commands.ts`). 영어 설명은 터미널에서 쓰는 사람도 함께 보는 것이라, 터미널에서만 되는 기능이 섞여 있을 수 있습니다. 0.4.14와 0.4.15의 `/backup` 설명에 앱에서 되지 않는 `snapshot`이 들어간 이유입니다. 하위 명령의 영어 이름은 도구가 찾아 주지만, 한국어로 풀어 쓴 기능은 직접 확인합니다.
 
 ## 3. 번역 규칙
 

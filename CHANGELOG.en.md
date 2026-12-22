@@ -4,6 +4,26 @@ Changes to hermes-lang-ko-plus by version, newest first. Installation and usage 
 
 한국어: [CHANGELOG.md](CHANGELOG.md)
 
+## 0.4.16 (2026-12-22)
+
+The description of the `/backup` command now matches what works in the Desktop app. The review and the correction were done with AI (Claude).
+
+**Changed**
+
+- **The description of `/backup`**: "상태 스냅샷과 공유용 에이전트 아카이브 관리(snapshot, export, import)" → "공유용 에이전트 아카이브 내보내기와 가져오기(export, import)" (export and import of shareable agent archives). In the Desktop app only `export` and `import` work; `snapshot` works only in Hermes run in a terminal. 0.4.14 had translated the English description as it stands, with the part that the app does not do.
+- **A check for those who edit the translation**: `tools/upstream.mjs` now lists the slash commands whose description names a subcommand that only works in the terminal. What to do with them is in [docs/UPDATING.md](docs/UPDATING.md) (Korean).
+
+**Checked**
+
+- The source of Hermes 1.0.4, 1.0.7, 1.0.8 and main (`d02acbd`): `/backup` in the Desktop app takes only `export` and `import`. One more command, `/skills`, has subcommands of which only some work in the app, and its description already names only those.
+- The new description was seen in the browser version of Hermes 1.0.8 (`hermes webapp`), in the new and in the classic interface. The command list is narrow and cuts the end of the description with "…"; pointing at it shows all of it.
+- `node --test` (all 34 tests pass), `node tools/check.mjs`, `node tools/nbsp.mjs --check`, `node tools/invisible.mjs --check` and `hermes plugins validate .` (Hermes 1.0.8, security scan `safe`) all pass.
+- Loaded through the language registry of the same four versions, as many strings show in Korean as in 0.4.15, with 0 of a wrong type and 0 with other placeholders.
+
+**Not checked**
+
+- The new description was not seen on a Mac, on Linux or in the Hermes Desktop window.
+
 ## 0.4.15 (2026-12-22)
 
 30 strings change because of terms that Korean users do not meet in other programs, that mean something else there, or that were a second name for one thing. The review and the corrections were done with AI (Claude).
