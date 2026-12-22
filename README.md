@@ -397,8 +397,12 @@ Hermes 1.0.8의 Desktop 영어 문구 7,716개를 기준으로 셌습니다.
 | `tools/invisible.mjs` | Hermes의 설치 보안 검사가 숨은 글자로 보는 보이지 않는 문자(U+2060 단어 연결 문자, U+200B 폭 없는 공백 등)를 찾아 뺍니다. |
 | `tools/check.mjs`, `tests/` | 형식 검사와 테스트. |
 | `tools/upstream.mjs` | 두 Hermes 버전의 영어 문구를 비교하고, 이 팩이 각 버전에서 제대로 나오는지 확인합니다. |
+| `tools/new-strings.mjs` | Hermes에 새로 생겼거나 영어가 바뀐 문구를 찾아 이 저장소의 이슈 하나로 알립니다. |
+| `tools/hermes.mjs` | 위의 두 도구가 Hermes 소스에서 문구를 읽을 때 씁니다. |
+| `tools/left-in-english.json` | 이름, 주소, 기호처럼 일부러 영어로 둔 문구의 목록. |
 | `tools/release-notes.mjs` | 두 CHANGELOG에서 릴리스 글을 만듭니다. |
 | `.github/workflows/check.yml` | PR과 `main`에 올라온 것을 Windows와 Linux에서 검사하고, `main`에 새 버전이 올라오면 릴리스를 만듭니다. |
+| `.github/workflows/new-strings.yml` | 매주 월요일에 `tools/new-strings.mjs`를 실행합니다. |
 | `docs/lqa/README.md` | 0.4.12 기준 전체 용어집·문장 검수 시트의 안내. 시트 파일은 저장소에 두지 않고 안내의 링크로 엽니다. |
 
 ```bash
@@ -412,7 +416,7 @@ hermes plugins validate .
 - 저장소의 어느 파일에도 보이지 않는 문자를 넣지 않습니다. Hermes는 플러그인을 설치하기 전에 파일을 검사하는데, 이런 문자가 한 줄만 있어도 숨은 명령일 수 있다며 결과를 '주의'로 내고 Hermes Desktop의 'Git에서 설치'를 막습니다. 테스트가 이런 문자를 찾아 주고, `node tools/invisible.mjs`가 빼 줍니다. 0.4.4~0.4.6의 문서에서 복사한 글에는 이 문자가 섞여 있습니다.
 - 분기나 배열이 필요한 항목은 `desktop/plugin.js`에 넣고 YAML에는 남기지 않습니다. 두 파일이 같은 키를 정의하면 검사가 실패합니다.
 - 용어를 정하거나 바꾸면 `tests/terms.test.mjs`에 적습니다. 바꾸기 전의 낱말이 다시 쓰이거나, 기능마다 정한 낱말을 쓰지 않은 문구가 있으면 테스트가 실패합니다.
-- `check.mjs`가 알려 주는 영어로 남긴 키(`missing.txt`)에는 의도적으로 남긴 77개가 항상 들어 있습니다.
+- `check.mjs`는 영어로 남은 키가 몇 개인지 알려 주고, 그 가운데 일부러 영어로 둔 목록(`tools/left-in-english.json`)에 없는 것을 `missing.txt`에 적습니다. 모두 번역했으면 이 파일은 비어 있습니다.
 
 ## 출처와 라이선스
 

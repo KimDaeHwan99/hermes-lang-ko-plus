@@ -1,4 +1,4 @@
-// Shared readers for the two halves of the pack. Used by tools/check.mjs and the tests.
+// Shared readers for the two halves of the pack. Used by the other tools and the tests.
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -46,6 +46,9 @@ export async function readCompanion(path = join(root, 'desktop', 'plugin.js')) {
   }
   return { plugin, calls, styles, dispose: () => disposers.splice(0).forEach(dispose => dispose()) };
 }
+
+/** The strings the pack leaves in English on purpose, mostly names, addresses and signs, with that English: { key: text }. */
+export const readLeftInEnglish = () => JSON.parse(readFileSync(join(root, 'tools', 'left-in-english.json'), 'utf8'));
 
 /** Dotted keys of every leaf (string, function or array) in a nested translations object. */
 export function leafKeys(node, prefix = '') {

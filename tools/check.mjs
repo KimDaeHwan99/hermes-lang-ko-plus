@@ -6,11 +6,11 @@
 // Without --keys it checks the file format, key order, the non-breaking spaces
 // (tools/nbsp.mjs) and that the YAML and the Desktop half never define the same
 // key. With --keys it also lists pack keys the given Hermes version does not
-// have (stale) and counts the keys the pack leaves to English (missing);
-// --missing writes those keys to a file.
+// have (stale) and counts the keys the pack leaves to English; --missing writes
+// those that are not left so on purpose (tools/left-in-english.json) to a file.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { unbound } from './nbsp.mjs';
-import { leafKeys, overlaps, readCatalog, readCompanion } from './pack.mjs';
+import { leafKeys, overlaps, readCatalog, readCompanion, readLeftInEnglish } from './pack.mjs';
 
 const args = process.argv.slice(2);
 const option = name => (args.includes(name) ? args[args.indexOf(name) + 1] : undefined);
@@ -44,12 +44,14 @@ if (keysPath) {
   const staleLeaves = leaves.filter(
     leaf => !leaf.startsWith('intro.stock.') && ![...exported].some(key => overlaps(key, [leaf]))
   );
-  const missing = [...exported].filter(key => !keys.includes(key) && !overlaps(key, leaves)).sort();
-  console.log(`against ${keysPath}: ${exported.size} keys, ${stale.length} stale in YAML, ${staleLeaves.length} stale in plugin.js, ${missing.length} left to English`);
+  const english = [...exported].filter(key => !keys.includes(key) && !overlaps(key, leaves)).sort();
+  const onPurpose = readLeftInEnglish();
+  const missing = english.filter(key => !(key in onPurpose));
+  console.log(`against ${keysPath}: ${exported.size} keys, ${stale.length} stale in YAML, ${staleLeaves.length} stale in plugin.js, ${english.length} left to English (${english.length - missing.length} on purpose)`);
   if (stale.length) console.log(`stale: ${stale.slice(0, 40).join(', ')}${stale.length > 40 ? ', …' : ''}`);
   if (staleLeaves.length) console.log(`stale in plugin.js: ${staleLeaves.join(', ')}`);
   const missingPath = option('--missing');
-  if (missingPath) writeFileSync(missingPath, missing.join('\n') + '\n');
+  if (missingPath) writeFileSync(missingPath, missing.map(key => `${key}\n`).join(''));
 }
 
 if (problems.length) {

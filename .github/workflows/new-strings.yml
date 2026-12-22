@@ -1,0 +1,79 @@
+# 매주 Hermes에 새로 생겼거나 영어가 바뀐 문구를 찾아 이슈 하나로 알립니다. docs/UPDATING.md의 "매주 하는 자동 확인"에 설명이 있습니다.
+# 비교하려면 Hermes의 코드를 실행해야 합니다. 그래서 비교하는 작업에는 쓰기 권한을 주지 않고, 이슈는 결과 파일만 넘겨받은 다음 작업이 씁니다.
+# action은 커밋 번호로 고정했습니다. GitHub이 오래된 버전이라고 알리면 새 버전의 번호로 바꿉니다.
+name: Hermes 새 문구 확인
+
+on:
+  schedule:
+    - cron: '17 0 * * 1' # 한국 시간으로 월요일 오전 9시 17분
+  workflow_dispatch:
+  # 이 확인에 쓰는 코드를 고친 PR에서는 비교만 해 봅니다.
+  pull_request:
+    paths:
+      - .github/workflows/new-strings.yml
+      - tools/new-strings.mjs
+      - tools/hermes.mjs
+      - tools/upstream-entry.ts
+      - tools/pack.mjs
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  compare:
+    name: 비교
+    if: github.repository == 'KimDaeHwan99/hermes-lang-ko-plus'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: lts/*
+      - name: Hermes 소스 받기
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node tools/new-strings.mjs fetch "$RUNNER_TEMP/work"
+      - name: 비교 도구의 패키지 받기
+        run: npm install --prefix "$RUNNER_TEMP/work/packages" --ignore-scripts --no-audit --no-fund esbuild@0.28.2 nanostores@1.4.2
+      - name: 비교하기
+        run: node tools/new-strings.mjs compare "$RUNNER_TEMP/work" | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: report
+          path: ${{ runner.temp }}/work/report.json
+          if-no-files-found: error
+
+  issue:
+    name: 이슈
+    # PR이나 다른 브랜치에서는 비교만 합니다. 이슈는 main에 있는 팩의 것입니다.
+    if: github.ref == 'refs/heads/main'
+    needs: compare
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # 둘이 함께 돌면 이슈가 두 개 생길 수 있어서 하나씩 합니다.
+    concurrency: new-strings
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: lts/*
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: report
+          path: ${{ runner.temp }}/work
+      - name: 이슈 만들기, 고치기, 닫기
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node tools/new-strings.mjs issue "$RUNNER_TEMP/work" | tee -a "$GITHUB_STEP_SUMMARY"

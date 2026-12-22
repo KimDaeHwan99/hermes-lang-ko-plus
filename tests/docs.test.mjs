@@ -7,7 +7,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { test } from 'node:test';
 import { textFiles } from '../tools/invisible.mjs';
-import { leafKeys, readCatalog, readCompanion, root } from '../tools/pack.mjs';
+import { leafKeys, readCatalog, readCompanion, readLeftInEnglish, root } from '../tools/pack.mjs';
 
 const read = name => readFileSync(join(root, name), 'utf8');
 const { entries, text } = readCatalog();
@@ -37,12 +37,16 @@ test('documents: the numbers of strings are those of the pack', () => {
   const redesigned = count(entries.filter(([key]) => key.startsWith('redesign.')).length);
   // The chat intro lines are counted apart in the documents.
   const scripted = leafKeys(calls[0].options.translations).filter(key => !key.startsWith('intro.')).length;
+  const english = Object.keys(readLeftInEnglish()).length;
   assert.ok(text.includes(`\n# ${entries.length} entries.\n`), `locales/ko.desktop.yaml, last comment line: ${entries.length} entries`);
   for (const [name, phrase] of [
     ['README.md', `번역문 ${strings}개`],
     ['README.md', `함수·배열 형태의 ${scripted}개 항목`],
+    ['README.md', `일부러 영어로 둔 ${english}개`],
+    ['README.md', `| 일부러 영어와 같게 둔 항목 | ${english}개 |`],
     ['README.en.md', `${strings} plain-text strings, ${redesigned} of them`],
-    ['README.en.md', `${scripted} entries that a YAML pack cannot express`]
+    ['README.en.md', `${scripted} entries that a YAML pack cannot express`],
+    ['README.en.md', `| Left identical to English on purpose | ${english} |`]
   ]) assert.ok(read(name).includes(phrase), `${name} should say "${phrase}"`);
 });
 

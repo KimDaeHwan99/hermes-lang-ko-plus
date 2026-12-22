@@ -210,7 +210,7 @@ node --test
 hermes plugins validate .
 ```
 
-- `check.mjs` verifies the file format and reports keys the given Hermes version no longer has and keys the pack leaves to English (`missing.txt`, which always contains the 77 intentional ones).
+- `check.mjs` verifies the file format and reports keys the given Hermes version no longer has and how many keys the pack leaves to English. Those that are not left so on purpose (`tools/left-in-english.json`) go to `missing.txt`, which is empty when all is translated.
 - `tools/upstream.mjs` compares the English of two Hermes versions and loads the pack through the language registry of both. A key can keep its name while its English meaning changes, so compare against the revision named in the YAML header.
 - `locales/ko.desktop.yaml` is edited directly: one JSON-quoted `"key": "value"` pair per line, sorted by key. Type normal spaces and run `node tools/nbsp.mjs` afterwards.
 - An entry that needs a branch or an array goes into `desktop/plugin.js` instead and must not stay in the YAML.
@@ -218,6 +218,7 @@ hermes plugins validate .
 - No file may contain the invisible characters that Hermes's install scan reports as hidden text (U+2060 WORD JOINER, zero-width spaces, text-direction marks). One such line gives the plugin a caution verdict, and Hermes Desktop then refuses to install it from Git. The tests find them and `node tools/invisible.mjs` removes them. Text copied from the documents of 0.4.4 to 0.4.6 carries U+2060.
 - The debug-share strings describe Hermes 1.0.3 and later (a private bundle with full logs sent to Nous). The confirmation keeps one line for 1.0.2 and earlier, which upload a summary to a public paste service instead.
 - GitHub runs `node --test` and `check.mjs` on Windows and Linux for every push to `main` and every pull request (`.github/workflows/check.yml`); the first pull request of a new contributor waits for the maintainer to approve the run. When a new version reaches `main`, the same workflow makes the release; `tools/release-notes.mjs` writes its text from the two changelogs.
+- Every Monday GitHub compares the newest Hermes release and the code on its `main` with the pack, and keeps one [issue](https://github.com/KimDaeHwan99/hermes-lang-ko-plus/issues?q=label%3Auntranslated) that lists the strings that are new or whose English changed (`.github/workflows/new-strings.yml`, `tools/new-strings.mjs`).
 - The full update procedure and the translation rules are in [docs/UPDATING.md](docs/UPDATING.md) (Korean).
 - The full 0.4.12 glossary (846 rows) and sentence review sheets (browser-viewable UTF-8 CSV tables and `.xlsx` workbooks) are listed in [docs/lqa/README.md](docs/lqa/README.md): the tables open in the repository as it was at 0.4.12, and the workbooks are attached to the [0.4.12 release](https://github.com/KimDaeHwan99/hermes-lang-ko-plus/releases/tag/v0.4.12). They are a record of 0.4.12 and do not hold what changed later.
 

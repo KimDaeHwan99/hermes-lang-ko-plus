@@ -1,10 +1,11 @@
-// Bundled by tools/upstream.mjs against a Hermes source tree ("@" is its apps/desktop/src).
+// Bundled by tools/hermes.mjs against a Hermes source tree ("@" is its apps/desktop/src).
 // Not part of the plugin: Hermes never loads this file.
 import { en } from '@/i18n/en'
 import { redesignCatalog } from '@/i18n/redesign'
 import { redesignCopy } from '@/i18n/redesign-copy'
 import { redesignCopyEnglish } from '@/i18n/redesign-copy-keys'
 import { registerAppLocale, resolveTranslations } from '@/i18n/registry'
+import { desktopSlashDescription } from '@/lib/desktop-slash-commands'
 
 type Entry = { text: string | null; source?: string; classic?: string | null }
 
@@ -41,6 +42,9 @@ export function english(): Record<string, Entry> {
   }
   return { ...classic, ...shown, ...copy }
 }
+
+/** What the app says in English about a slash command that the backend offers with the text `fallback`. */
+export const describe = (name: string, fallback: string) => desktopSlashDescription(`/${name}`, fallback)
 
 // Some copy keys carry dots of their own, so try every split.
 function at(node: any, path: string): any {
