@@ -33,11 +33,11 @@ node --test
 
 Hermes가 쓰는 것은 맨 위 다섯 파일입니다. 나머지는 팩을 설명하고 관리할 때만 씁니다.
 
-- [`locales/ko.desktop.yaml`](locales/ko.desktop.yaml): 번역문 7,692개. 한 줄에 `"키": "값"` 한 쌍, 키 순서로 정렬.
+- [`locales/ko.desktop.yaml`](locales/ko.desktop.yaml): 번역문 7,693개. 한 줄에 `"키": "값"` 한 쌍, 키 순서로 정렬.
 - [`desktop/plugin.js`](desktop/plugin.js): 함수·배열 형태의 102개 항목과 인사말, 이름의 발음에 맞춰 조사를 고르는 함수, 앱이 영어로 넣는 시간과 낱말을 한국어로 바꾸는 함수, 줄바꿈과 한글 글꼴을 맞추는 스타일 규칙 두 개.
 - `plugin.yaml`: 플러그인 정보. 언어 `ko`를 제공한다고 선언합니다.
 - `locales/ko.yaml`: 빈 파일. Hermes가 요구해서 둡니다.
-- `__init__.py`: 아무 일도 하지 않는 함수 하나. Hermes Desktop의 'Git에서 설치' 검사가 요구해서 둡니다.
+- `__init__.py`: 아무 일도 하지 않는 함수 하나. Hermes 0.22.5 이하의 'Git에서 설치' 검사가 요구해서 둡니다.
 - [`docs/`](docs/README.md): 용어, 번역 규칙, 만든 과정, 관리 안내서와 README에 쓰는 그림.
 - [`tools/`](tools/README.md): 번역을 검사하고 새 Hermes 버전과 비교하는 도구.
 - `tests/`: 형식, 용어, 문서를 확인하는 테스트. `node --test`로 실행합니다.

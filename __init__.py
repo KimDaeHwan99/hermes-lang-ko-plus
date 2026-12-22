@@ -2,8 +2,8 @@
 
 The agent half is text only. ``provides_locales`` in ``plugin.yaml`` makes the
 plugin loader register ``locales/`` before this module is imported, so
-``register`` has nothing to do. The module exists because Desktop's
-"Install from Git" check expects ``__init__.py`` beside ``plugin.yaml``.
+``register`` has nothing to do. The module exists because the "Install from
+Git" check of Hermes 0.22.5 and earlier expects it beside ``plugin.yaml``.
 """
 
 

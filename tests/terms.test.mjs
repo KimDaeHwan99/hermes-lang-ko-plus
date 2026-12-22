@@ -207,6 +207,9 @@ const RETIRED = [
   // Decided in 0.4.19, after the review of the 0.4.18 glossary. 도구 집합 was the word from 0.4.15 to 0.4.18.
   { word: /도구 ?집합/, use: '도구 모음 (a toolset)' },
   { word: /마운트/, use: '실행 환경에 연결된 폴더 (folders mounted into a container)' },
+  // Replaced in 0.4.20: names of places and controls that no interface of Hermes has (docs/TRANSLATING.md).
+  { word: /이 에이전트 백업/, use: 'Hermes 전체 백업 (the backup holds every agent, not one)' },
+  { word: /에이전트 디렉터리/, use: '에이전트 폴더 (the folder of an agent)' },
   // Never used here, and not to be: other programs say 다운로드.
   { word: /내려 ?받/, use: '다운로드 (download)' }
 ];
@@ -438,6 +441,128 @@ test('terms: each feature keeps its own word', () => {
     }
     for (const key of Object.keys(aside)) assert.ok(strings.has(key), `${name}: ${key} is gone, drop it from the list`);
   }
+});
+
+const under = (parent, ...keys) => keys.map(key => `${parent}.${key}`);
+
+/**
+ * The places a text may send people to, as keys of their names, by the first step of the path: in the new
+ * interface, which Hermes shows by default, and in the classic one. docs/TRANSLATING.md has the rule.
+ */
+const PLACES = {
+  new: {
+    // The home page of the settings. 모델 is the title of the page behind 모델 및 대체 모델, 도구 및 키 is below 고급.
+    설정: [
+      ...under('redesign.settingsNavigation', 'about', 'accountPlan', 'gateways', 'models', 'sessions'),
+      ...under('settings.nav', 'apiKeys', 'backup', 'keybinds', 'notifications', 'plugins', 'system', 'usage'),
+      ...under('settings.sections', 'advanced', 'appearance'),
+      'redesign.settingsHome.modelsRowLabel',
+      'redesign.agentSettingsEditor.providers'
+    ],
+    '에이전트 설정': under('redesign.agentOverview', 'actions', 'aiModel', 'askBeforeActing', 'chatApps', 'connectedApps', 'conversationStyle', 'instructions', 'memory', 'nameColor', 'plugins', 'providers', 'routines', 'runtimeLimits', 'skills', 'usage', 'voice', 'websiteLogins', 'workspace').concat('settings.gateway.userDevice.section'),
+    'Hermes Market': ['skills.tabPlugins', 'skills.tabSkills'],
+    연결: ['redesign.connections.page.appsTab', 'sidebar.nav.messaging']
+  },
+  classic: {
+    설정: [
+      ...under('settings.sections', 'advanced', 'appearance', 'browser', 'chat', 'memory', 'model', 'safety', 'voice', 'workspace'),
+      ...under('settings.nav', 'about', 'apiKeys', 'backup', 'billing', 'gateway', 'keybinds', 'notifications', 'plugins', 'providers', 'sessions', 'vault'),
+      'settings.gateway.webAccess.title'
+    ],
+    기능: ['connectorsPage.title', ...under('skills', 'tabPlugins', 'tabSkills', 'tabToolsets')],
+    '명령 센터': under('commandCenter.sections', 'maintenance', 'sessions', 'system', 'usage')
+  }
+};
+const PLACE_NAMES = Object.values(PLACES).flatMap(starts => Object.values(starts).flat()).map(key => strings.get(key));
+/** Every name that a page, a button or a switch could have. */
+const NAMES = [...strings.values()].filter(value => value.length > 1);
+/** What may follow a name in a sentence. 화면 표시에서 does not name the page 화면. */
+const NAME_ENDS = /^(?:$|[^ 가-힣]| → | 또는 |(?:에서|에|의|으로|로|을|를|이|가|은|는|와|과)(?:는|도|만)?(?![가-힣]))/;
+/** The longest of the `names` that `text` starts with, so that 정보 및 업데이트 does not count as 정보. */
+const nameAt = (text, names) =>
+  names.filter(name => text.startsWith(name) && NAME_ENDS.test(text.slice(name.length))).sort((a, b) => b.length - a.length)[0];
+
+/** Texts with an arrow that is no path: the order in which a piece of work is done. */
+const NO_PATHS = new Set(['intro.stock.technical']);
+
+/** What is wrong with the paths in `text` (설정 → 시스템), if anything. */
+function wrongPlaces(text) {
+  const wrong = /\S [›▸>] \S/.test(text) ? ['a path is written with →'] : [];
+  const paths = (part, places) => {
+    let arrows = part.split('→').length - 1;
+    for (const { 0: match, 1: start, index } of part.matchAll(/(?<![가-힣]|저장된 )((?:에이전트 )?설정|기능|연결|명령 센터|Hermes Market) → /g)) {
+      let rest = part.slice(index + match.length);
+      const page = nameAt(rest, PLACE_NAMES);
+      const has = where => (PLACES[where][start] ?? []).some(key => strings.get(key) === page);
+      if (!has(places)) wrong.push(`the ${places} interface has no ${start} → ${rest}`);
+      arrows -= 1;
+      // The steps after the page: only whether something has that name, not where it is.
+      let step = page;
+      while (step && rest.slice(step.length).startsWith(' → ')) {
+        rest = rest.slice(step.length + 3);
+        step = nameAt(rest, NAMES);
+        arrows -= 1;
+        if (!step) wrong.push(`nothing is called ${rest}`);
+      }
+      // Where the classic interface has another place, it stands in brackets behind this one, before the next path or sentence.
+      if (places === 'new' && step && !has('classic') && !/^[^.→]*\(…\)/.test(rest.slice(step.length))) {
+        wrong.push(`the classic interface has ${start} → ${page} elsewhere: (기존 인터페이스: …)`);
+      }
+    }
+    if (arrows > 0) wrong.push(`→ behind something that is no page: ${part}`);
+  };
+  const classic = [];
+  const rest = text
+    // The settings of the operating system and of a browser are not looked at.
+    .replace(/(시스템|Windows|macOS|브라우저) 설정 → [^.]*/g, '')
+    // Not a path: from one value to another (v{0} → v{1}), and the arrow at the end of a link.
+    .replace(/\{\d\} → v?\{\d\}| →$/g, '')
+    .replace(/\(기존 인터페이스: ([^()]*)\)/g, (_, place) => (classic.push(place), '(…)'));
+  paths(rest, 'new');
+  classic.forEach(place => paths(place, 'classic'));
+  return wrong;
+}
+
+test('terms: a text that sends people to a page names one that exists', () => {
+  assert.ok(PLACE_NAMES.every(Boolean), 'a page was renamed, update PLACES');
+  let texts = 0;
+  const wrong = [];
+  for (const [key, value] of strings) {
+    if (NO_PATHS.has(key)) continue;
+    if (/[가-힣] → [가-힣]/.test(value)) texts += 1;
+    // Most texts of redesign.… are seen in the new interface only. Those of the machines and of the voice settings are drawn in both.
+    const newOnly = /^redesign\.(?!cloudMachines\.|sshAgentTools\.|voiceKinds\.|agentSettingsEditor\.stt)/.test(key);
+    const found = wrongPlaces(value).filter(what => !newOnly || !what.includes('기존 인터페이스'));
+    wrong.push(...found.map(what => `${key}: ${what}`));
+  }
+  assert.deepEqual(wrong, []);
+  assert.ok(texts >= 25, `only ${texts} texts with a path found`);
+  // Texts that 0.4.20 corrected, and places that do not exist.
+  for (const old of ['기능 → MCP에서 다시 켤 수 있습니다.', '설정 → 메시징에서 시작하세요.', '설정 → 음성에서 선택하세요.', '설정 → 안전 → 승인 시간 제한에서 늘리세요.', '설정 > 음성을 확인하세요.', '기능 → 플러그인에서 다시 켜세요.', '설정 → 화면 표시에서 바꾸세요.', '설정 → 시스템 → 없는 곳(기존 인터페이스: 설정 → 컴퓨터)에서 바꾸세요.', '프로필 → 메시징에서 시작하세요.', '설정→시스템에서 바꾸세요.', '설정 → 시스템(기존 인터페이스: 명령 센터 → 시스템) 또는 설정 → 사용량에서 확인하세요.']) {
+    assert.notDeepEqual(wrongPlaces(old), [], old);
+  }
+  for (const right of ["'연결' 페이지(기존 인터페이스: 기능 → 커넥터)에서 켜세요.", '에이전트 설정 → 음성(기존 인터페이스: 설정 → 음성)에서 선택하세요.', '설정 → 컴퓨터에서 다시 로그인하세요.', '시스템 설정 → 개인정보 보호 및 보안에서 허용하세요.', '브라우저 설정 → 사이트 권한에서 허용하세요.', '설정 → 컴퓨터(기존 인터페이스: 설정 → 컴퓨터 → 저장된 연결 → 컴퓨터 추가)에서 추가하세요.', 'Hermes Market → 플러그인의 메뉴에서 불러오세요(기존 인터페이스: 기능 → 플러그인에서 다시 검색).', '업데이트 있음(v{0} → v{1})', '모든 로그 보기 →']) {
+    assert.deepEqual(wrongPlaces(right), [], right);
+  }
+});
+
+/** Names in quotes that are not in the pack: pages of the operating system. */
+const NAMES_ELSEWHERE = new Set(['개인정보 보호 및 보안']);
+
+test('terms: a button or page named in quotes has that name in the pack', () => {
+  let names = 0;
+  const wrong = [];
+  for (const [key, value] of strings) {
+    for (const [, name] of value.matchAll(/'([^']*)'/g)) {
+      if (!/[가-힣]/.test(name) || name.includes('{') || NAMES_ELSEWHERE.has(name)) continue;
+      names += 1;
+      // '로컬 실행' stands for the row 로컬 실행 · 무료, 비공개, and '구독 먼저…' for a longer choice.
+      const start = name.replace(/…$/, '');
+      if (!NAMES.some(label => label === name || (label.startsWith(start) && /^[ ,·…(]/.test(label.slice(start.length))))) wrong.push(`${key}: '${name}'`);
+    }
+  }
+  assert.deepEqual(wrong, []);
+  assert.ok(names >= 50, `only ${names} names in quotes found`);
 });
 
 /** The show button of each pair whose names do not say so ("show" and "hide" in the same place do). */

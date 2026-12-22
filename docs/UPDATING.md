@@ -19,7 +19,7 @@
   - 공식 목록의 버전에 사용자 눈에 띄는 문제(틀린 번역, 깨진 화면 등)가 있으면 기다리지 않고 올립니다.
 - 같은 때에, Hermes가 **내장 플러그인(Bot Mode, 칸반)의 문구**를 언어 팩에 열었는지도 봅니다.
   - `locales/_keys.desktop.json`에 `plugins.`로 시작하는 키가 생겼거나 `apps/desktop/src/i18n/plugin-i18n.ts`가 언어 팩의 문구를 읽기 시작했다면 열린 것입니다. 그때 그 문구(수백 개)를 번역합니다.
-  - 1.0.8과 2026-12-22의 개발 코드(`9d3cb1c`)에도 아직 길이 없어서 **에이전트 만들기** 창 등이 영어로 남습니다(배경: NousResearch/hermes-agent 이슈 139461, 병합되지 않고 닫힌 PR 135571).
+  - 1.0.8과 2026-12-22의 개발 코드(`dda97aa`)에도 아직 길이 없어서 **에이전트 만들기** 창 등이 영어로 남습니다(배경: NousResearch/hermes-agent 이슈 139461, 병합되지 않고 닫힌 PR 135571).
 
 ### 매주 하는 자동 확인
 
@@ -53,7 +53,7 @@ npm install --prefix ../hermes/packages --ignore-scripts esbuild@0.28.2 nanostor
 
 ```bash
 version() { node -p "require('../hermes/versions.json').$1"; }
-OLD=../hermes/$(version 'matched.at(-1)') # 마지막으로 맞춘 버전. 예: ../hermes/9d3cb1c
+OLD=../hermes/$(version 'matched.at(-1)') # 마지막으로 맞춘 버전. 예: ../hermes/dda97aa
 NOW=../hermes/$(version release)          # 지금 나와 있는 정식 버전. 예: ../hermes/v1.0.8
 NEW=../hermes/main                        # 맞출 버전
 ```
@@ -106,6 +106,20 @@ diff $OLD/apps/desktop/electron/gateway-connections-store.ts $NEW/apps/desktop/e
 
 - 아무것도 나오지 않으면 그대로입니다.
 - 달라진 줄이 있으면 설정을 켰을 때 이 정보들도 암호화하게 되었는지 코드에서 확인합니다. 암호화하게 되었으면 두 문구를 이전 버전과 새 버전에서 모두 맞는 말로 바꾸고, `tests/terms.test.mjs`의 규칙도 고칩니다.
+
+### 자리를 옮긴 메뉴
+
+"설정 → 시스템에서"처럼 메뉴의 자리를 적은 문구가 많습니다. Hermes가 메뉴를 옮기거나 이름을 바꿔도 이런 문구의 영어는 그대로일 때가 많아서 `New`나 `English changed under the same key`에 나오지 않습니다. 0.4.19까지 이미 없어진 메뉴를 안내한 이유입니다. 그래서 메뉴를 그리는 파일이 달라졌는지 따로 봅니다.
+
+```bash
+for f in chat/sidebar/{simplified-global-nav,nav-items}.tsx settings/{settings-home,index,model-settings-unified}.tsx settings/{constants,redesign-navigation}.ts agent-settings/overview.tsx {capabilities,command-center}/index.tsx; do
+  git diff --no-index --stat $OLD/apps/desktop/src/app/$f $NEW/apps/desktop/src/app/$f
+done
+```
+
+- 아무것도 나오지 않으면 첫 단계의 메뉴는 그대로입니다. '설정 → 시스템 → 문제 해결'의 '문제 해결'처럼 그 아래 단계는 각 페이지의 파일에 있어서 이 명령으로 알 수 없습니다. 그 페이지의 문구가 바뀌었을 때 함께 확인합니다.
+- 달라진 파일이 있으면 메뉴가 없어졌거나 자리를 옮겼는지 봅니다. 그랬으면 `tests/terms.test.mjs`의 `PLACES`를 고칩니다. 그다음 `node --test`를 실행하면 그 자리를 `→`로 적은 문구가 모두 나옵니다. 화살표 없이 적은 문구는 나오지 않으므로 메뉴 이름으로 번역 파일을 검색해 확인합니다.
+- 쓰는 방법은 [번역 규칙](TRANSLATING.md#메뉴나-버튼을-안내할-때)에 있습니다.
 
 ## 3. 번역하기
 
@@ -241,7 +255,7 @@ node tools/on-screen.mjs v0.4.17 "$HERMES_HOME" > ../on-screen.js
 ### 다른 사람이 PR을 보냈을 때
 
 - 이 저장소에 처음 PR을 보낸 사람의 것은 승인해야 자동 검사가 돕니다. 바뀐 파일을(특히 `.github/workflows/`) 먼저 보고 PR 페이지에서 승인합니다.
-- 번역을 바꾼 PR은 바로 병합하지 않습니다. 버전이 그대로인 채 `main`에 들어가면 Git으로 설치한 사용자가 같은 버전 번호로 다른 번역을 받게 되고, `main`의 자동 검사도 실패합니다. `gh pr checkout <번호>`로 받아 새 브랜치를 만들고, 그 커밋 위에 공백 정리(`node tools/nbsp.mjs`), 버전, CHANGELOG를 더해 위의 1번부터 진행합니다. 보낸 사람의 커밋이 그대로 `main`에 들어가면 그 PR도 병합된 것으로 바뀝니다.
+- 번역을 바꾼 PR은 바로 병합하지 않습니다. 버전이 그대로인 채 `main`에 들어가면 Git으로 설치한 사용자가 같은 버전 번호로 다른 번역을 받게 되고, `main`의 자동 검사도 실패합니다. `gh pr checkout <번호>`로 받아 새 브랜치를 만들고, 그 커밋 위에 공백 정리(`node tools/nbsp.mjs`), 버전, CHANGELOG를 더하고 [4번](#4-검사)의 검사부터 진행합니다. `{0}`이 빠진 문구는 PR의 자동 검사가 찾지 못하고, 4번의 `upstream.mjs`만 알려 줍니다. 보낸 사람의 커밋이 그대로 `main`에 들어가면 그 PR도 병합된 것으로 바뀝니다.
 
 ## 6. 공식 목록에 반영하기
 

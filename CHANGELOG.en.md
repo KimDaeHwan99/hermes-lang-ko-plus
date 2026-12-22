@@ -4,6 +4,113 @@ Changes to hermes-lang-ko-plus by version, newest first. Installation and usage 
 
 한국어: [CHANGELOG.md](CHANGELOG.md)
 
+## 0.4.20 (2026-12-23)
+
+60 strings are corrected, 48 of them because they sent people to a menu or button that is gone or somewhere else, and 1 new string of the next Hermes version is translated ahead of its release. The instructions in the README were compared with what Hermes really does and corrected as well. The review and the corrections were done with AI (Claude).
+
+**Changed**
+
+- **39 strings that named a menu that is gone or somewhere else**: many menus moved with the new interface, but these strings, translated from the English, still named the old places. They now give the place in the new interface first and, where it differs, the place in the classic interface in brackets. Names that Hermes fills in are examples.
+
+| Where | Before | After |
+| --- | --- | --- |
+| The line in a chat when the time to approve a command has run out | 승인 시간이 초과되어 명령을 실행하지 않았습니다. 에이전트에게 다시 시도하도록 요청하거나 설정 → 안전 → 승인 시간 제한에서 한도를 늘리세요. | 승인 시간이 초과되어 명령을 실행하지 않았습니다. 에이전트에게 다시 시도하도록 요청하거나, 설정에서 “승인 시간 제한”을 검색해 한도를 늘리세요. |
+| The card that asks whether an agent may use the computer | 허용하면 이 에이전트가 이 컴퓨터에서 명령을 실행하고, 파일을 편집하며, 앱을 사용할 수 있습니다. 명령 승인은 평소와 똑같이 적용됩니다. '허용 안 함'을 누르면 이 에이전트의 원격 실행이 꺼지며, 에이전트 페이지에서 다시 켤 수 있습니다. | 허용하면 이 에이전트가 이 컴퓨터에서 명령을 실행하고, 파일을 편집하며, 앱을 사용할 수 있습니다. 명령 승인은 평소와 똑같이 적용됩니다. '허용 안 함'을 누르면 이 에이전트의 원격 실행이 꺼지며, 에이전트 페이지(기존 인터페이스: 설정 → 컴퓨터)에서 다시 켤 수 있습니다. |
+| What to do when a local model cannot be reached | Hermes Desktop 앱의 로컬 모델 설정에서 런타임이 없으면 '런타임 설치'를, 설치되어 있으면 '켜기'를 선택하세요. 터미널에서 `hermes model`을 실행하거나 다른 모델로 전환할 수도 있습니다. | Hermes Desktop 앱의 설정 → 제공업체 및 키 → 로컬에서 모델 실행(기존 인터페이스: 설정 → 제공업체 → 로컬 모델)에서 런타임이 없으면 설치하고, 설치되어 있으면 '켜기'를 선택하세요. 터미널에서 `hermes model`을 실행하거나 다른 모델로 전환할 수도 있습니다. |
+| The answer of the `/profile` command | 에이전트: default. 다른 에이전트로 대화를 시작하려면 /profile &lt;name&gt; 또는 '새 대화' 선택기를 사용하세요. | 에이전트: default. 다른 에이전트와 대화하려면 /profile &lt;name&gt; 명령을 사용하거나 사이드바에서 에이전트를 선택해 새 대화를 시작하세요. |
+| When `/handoff` could not pass a chat on | Hermes가 메시징 연결에 접속하지 못했습니다. 설정 → 메시징에서 시작한 다음 전달을 다시 시도하세요. | Hermes가 메시징 연결에 접속하지 못했습니다. 메시징을 시작한 다음 전달을 다시 시도하세요. |
+| The tour of the app, at the model picker | 이 컴퓨터에서 로컬 모델을 실행할 수 있습니다(설정 &gt; 제공업체 &gt; 로컬 모델). | 이 컴퓨터에서 로컬 모델을 실행할 수 있습니다. 모델 선택기를 열고 맨 위의 '로컬 실행'을 선택하세요. |
+| The window that asks to share usage statistics | 기본값인 경우에도 데스크톱 레이아웃, 사이드바 스타일, 간격 설정이 포함됩니다. 하루에 한 번 임의의 ID와 함께 전송됩니다. 설정에서 언제든 끌 수 있습니다. | 기본값인 경우에도 데스크톱 레이아웃이 포함되며, Hermes 1.0.8보다 새 버전에서는 사이드바 스타일과 간격 설정도 포함됩니다. 하루에 한 번 임의의 ID와 함께 전송됩니다. 설정에서 “안전”을 검색하면 나오는 페이지에서 언제든 끌 수 있습니다. |
+| The line below the title of the 연결 (connections) page | 이미 쓰고 있는 앱을 연결하세요. 연결은 계정에 저장되며, 어떤 에이전트가 사용할지는 에이전트 설정에서 선택합니다. | 이미 쓰고 있는 앱을 연결하세요. 연결은 계정에 저장되며, 어떤 에이전트가 사용할지는 앱을 열어 에이전트별로 정합니다. |
+| The notice after an MCP server is switched off | Notes MCP를 껐습니다. 기능 → MCP에서 언제든 다시 켤 수 있습니다. | Notes MCP를 껐습니다. '연결' 페이지(기존 인터페이스: 기능 → 커넥터)에서 언제든 다시 켤 수 있습니다. |
+| Messaging, when a change needs a restart | 변경 사항을 적용하려면 상태 표시줄에서 Hermes를 다시 시작하세요. | 변경 사항을 적용하려면 설정 → 시스템(기존 인터페이스: 상태 표시줄)에서 Hermes를 다시 시작하세요. |
+| Messaging, when it is on but Hermes is stopped | 연결하려면 상태 표시줄에서 Hermes를 시작하세요. | 연결하려면 설정 → 시스템(기존 인터페이스: 상태 표시줄)에서 'Hermes 다시 시작'을 누르세요. |
+| The 루틴 (routines) page while it is opening | 에이전트가 일정에 따라 실행하는 작업입니다. 루틴이 하는 일은 해당 에이전트의 설정에서 바꿉니다. | 에이전트가 일정에 따라 실행하는 작업입니다. 루틴은 이 페이지에서 만들고 변경합니다. |
+| The notice when speech input cannot be used | 이 에이전트에 사용할 수 있는 음성 인식 제공업체가 없습니다. 설정 → 음성에서 선택하세요. | 이 에이전트에 사용할 수 있는 음성 인식 제공업체가 없습니다. 에이전트 설정 → 음성(기존 인터페이스: 설정 → 음성)에서 선택하세요. |
+| When reading an answer aloud failed | ElevenLabs에서 오류가 발생해 응답을 읽어 줄 수 없습니다. 응답은 대화에 그대로 표시됩니다. 설정 &gt; 음성을 확인하세요. | ElevenLabs에서 오류가 발생해 응답을 읽어 줄 수 없습니다. 응답은 대화에 그대로 표시됩니다. 에이전트 설정 → 음성(기존 인터페이스: 설정 → 음성)을 확인하세요. |
+| When the provider of the voice refused the key | ElevenLabs에서 키를 거부해 응답을 읽어 줄 수 없습니다. 설정 &gt; 음성에서 수정하세요. | ElevenLabs에서 키를 거부해 응답을 읽어 줄 수 없습니다. 키를 업데이트하거나 에이전트 설정 → 음성(기존 인터페이스: 설정 → 음성)에서 다른 제공업체를 선택하세요. |
+| The notice when OpenAI refused the API key | OpenAI에서 API 키를 거부했습니다. 설정 → 도구 및 키에서 키를 업데이트한 후 다시 시도하세요. | OpenAI에서 API 키를 거부했습니다. 설정 → 도구 및 키 또는 제공업체 설정에서 키를 업데이트한 후 다시 시도하세요. |
+| The notice when Hermes could not save to its data folder | Hermes가 데이터 폴더에 저장하지 못했습니다. 유지 관리를 열어 확인하고 복구하세요. | Hermes가 데이터 폴더에 저장하지 못했습니다. 설정 → 시스템 → 문제 해결(기존 인터페이스: 명령 센터 → 유지 관리)에서 확인하고 복구하세요. |
+| The button of the notices about a failed save or a problem in config.yaml | 유지 관리 열기 | 문제 해결 열기 |
+| When the backend is too old to create a project | 프로젝트를 만들려면 Hermes 백엔드를 업데이트하세요(설정 → 업데이트 → 백엔드). 현재 백엔드가 데스크톱 앱보다 오래된 버전입니다. | 프로젝트를 만들려면 설정 → 정보 및 업데이트(기존 인터페이스: 설정 → 정보)에서 Hermes 백엔드를 업데이트하세요. 현재 백엔드가 데스크톱 앱보다 오래된 버전입니다. |
+| The window that saves a website login | 저장된 로그인 정보는 설정 → 비밀번호 및 로그인에서 관리하세요. | 저장된 로그인 정보는 에이전트 설정 → 웹사이트 로그인 정보(기존 인터페이스: 설정 → 비밀번호 및 로그인)에서 관리하세요. |
+| The window that asks for a verification code | 팁: 설정 → 비밀번호 및 로그인에서 이 로그인 정보에 인증 앱 키를 함께 저장하면 에이전트가 코드를 자동으로 입력합니다. | 팁: 에이전트 설정 → 웹사이트 로그인 정보(기존 인터페이스: 설정 → 비밀번호 및 로그인)에서 이 로그인 정보에 인증 앱 키를 함께 저장하면 에이전트가 코드를 자동으로 입력합니다. |
+| Settings → 시스템 (system), memory data, the built-in memory | MEMORY.md와 USER.md는 외부 제공업체와 별개인 에이전트 자체 메모리입니다. 기본적으로 두 파일 모두 대화에 불러오며, 설정 › 메모리 및 컨텍스트에서 메모리와 사용자 프로필 스위치로 각각 끌 수 있습니다. 제공업체는 이 계층에 더해질 뿐, 대체하지는 않습니다. | MEMORY.md와 USER.md는 외부 제공업체와 별개인 에이전트 자체 메모리입니다. 기본적으로 두 파일 모두 대화에 불러오며, 에이전트 설정 → 메모리(기존 인터페이스: 설정 → 메모리 및 컨텍스트)에서 각각 끌 수 있습니다. 제공업체는 이 계층에 더해질 뿐, 대체하지는 않습니다. |
+| The same screen when there is no memory provider | 에이전트는 아래의 내장 계층만 사용합니다. 외부 제공업체를 추가하려면 설정 › 메모리 및 컨텍스트에서 선택하세요. | 에이전트는 아래의 내장 계층만 사용합니다. 외부 제공업체를 추가하려면 에이전트 설정 → 메모리 → 설정 더 보기(기존 인터페이스: 설정 → 메모리 및 컨텍스트)에서 선택하세요. |
+| Settings → 백업 및 이전 (backup and move), 'Hermes Cloud에 로그인' (sign in) | 설정 ▸ 제공업체에서 Nous Portal에 로그인한 뒤 여기로 돌아오세요. | 제공업체 설정에서 Nous Portal에 로그인한 뒤 여기로 돌아오세요. |
+| Before an agent is copied to Hermes Cloud | 메시징 봇(Telegram, Discord 등)은 꺼진 상태로, 루틴은 일시 중지된 상태로 My Cloud에 복사되므로 지금 쓰는 봇이 계속 응답합니다. 준비되면 메시징 페이지에서 전환하세요. 로그인은 해당 환경에서 다시 해야 할 수 있습니다. | 메시징 봇(Telegram, Discord 등)은 꺼진 상태로, 루틴은 일시 중지된 상태로 My Cloud에 복사되므로 지금 쓰는 봇이 계속 응답합니다. 준비되면 연결 → 메시징(기존 인터페이스: 메시징)에서 전환하세요. 로그인 정보는 함께 복사되지 않으므로 해당 환경에서 다시 로그인하세요. |
+| After an agent was copied to Hermes Cloud | Telegram 봇은 My Cloud에 꺼진 상태로 복사되었습니다. 준비되면 메시징 페이지에서 전환하세요. 여기서는 끄고 해당 환경에서 켜면 됩니다. | Telegram 봇은 My Cloud에 꺼진 상태로 복사되었습니다. 준비되면 연결 → 메시징(기존 인터페이스: 메시징)에서 전환하세요. 여기서는 끄고 해당 환경에서 켜면 됩니다. |
+| The Hermes Cloud notice while adding a computer | Hermes Cloud 컴퓨터는 자동으로 저장되며 이 페이지의 Hermes Cloud 아래에 표시됩니다. | Hermes Cloud 컴퓨터는 자동으로 저장되며 이 페이지의 컴퓨터 목록에 표시됩니다. |
+| The account menu above the Hermes Cloud computers | Hermes가 모델에 사용하는 계정입니다. 로그아웃은 모델 설정에서 하세요. | Hermes가 모델에 사용하는 계정입니다. 로그아웃은 제공업체 설정에서 하세요. |
+| The page of managed updates without an SSH connection | 여기서 업데이트를 관리하려면 저장된 연결에 SSH 연결을 추가하세요. | 여기서 업데이트를 관리하려면 설정 → 컴퓨터(기존 인터페이스: 설정 → 컴퓨터 → 저장된 연결)에서 SSH 연결을 추가하세요. |
+| Billing, when the session was signed out | 세션이 로그아웃되었습니다. 설정 → 컴퓨터에서 다시 로그인하세요. | 세션이 로그아웃되었습니다. 제공업체 설정에서 Nous 계정에 다시 로그인하세요. |
+| Billing, when remote spending was stopped | 관리자가 이 터미널의 원격 지출을 중지했습니다. 설정 → 컴퓨터에서 다시 연결하여 이 기기의 권한을 다시 허용하세요. | 관리자가 이 터미널의 원격 지출을 중지했습니다. 다시 허용하려면 제공업체 설정에서 Nous 계정에 다시 로그인하세요. |
+| The settings of subagents, when Advanced Delegation cannot be installed | Advanced Delegation이 아직 플러그인 카탈로그에 없습니다. 기능 › 플러그인에서 설치하세요. | Advanced Delegation이 아직 플러그인 카탈로그에 없습니다. Hermes Market → 플러그인(기존 인터페이스: 기능 → 플러그인)에서 'Git에서 설치'로 설치하세요. |
+| The settings of subagents, when there is no other agent to run them as | 아직 다른 에이전트가 없습니다. 에이전트 바에서 만들어 보세요. | 아직 다른 에이전트가 없습니다. '에이전트' 페이지(기존 인터페이스: 에이전트 바)에서 만들어 보세요. |
+| When Hermes cannot tell whether a plugin was installed | Hermes가 설치 결과 대기를 중단했지만 플러그인은 아직 설치 중일 수 있습니다. 설치를 다시 시도하기 전에 이 창을 닫고 플러그인에서 '다시 검색'을 실행하세요. | Hermes가 설치 결과 대기를 중단했지만 플러그인은 아직 설치 중일 수 있습니다. 설치를 다시 시도하기 전에 이 창을 닫고, Hermes Market → 플러그인의 '플러그인 옵션'에서 '로컬 플러그인 다시 불러오기'(기존 인터페이스: 기능 → 플러그인에서 '다시 검색')를 실행하세요. |
+| The tip of a plugin whose desktop part is not copied yet | 이 패키지의 데스크톱 구성 요소가 아직 앱에 복사되지 않았습니다. '다시 검색'을 누르거나 앱을 다시 시작하세요. | 이 패키지의 데스크톱 구성 요소가 아직 앱에 복사되지 않았습니다. '플러그인 옵션' 메뉴의 '로컬 플러그인 다시 불러오기'(기존 인터페이스: '다시 검색' 버튼)를 누르거나 앱을 다시 시작하세요. |
+| The window that asks whether a plugin may run a script in a page | 이 사이트에만 적용됩니다. 기능 ▸ 플러그인에서 권한을 취소할 수 있습니다. | 이 사이트에만 적용됩니다. Hermes Market → 플러그인(기존 인터페이스: 기능 → 플러그인)에서 권한을 취소할 수 있습니다. |
+| The notice when closing a panel has also turned its plugin off | 기능 → 플러그인에서 다시 켜면 패널을 복원할 수 있습니다. | Hermes Market → 플러그인(기존 인터페이스: 기능 → 플러그인)에서 다시 켜면 패널을 복원할 수 있습니다. |
+| The settings of a tool, the menu of a stored API key | API 키에서 관리 | 키 설정에서 관리 |
+| The settings of the screenshot shortcut (a Mac without the permission) | 화면 기록 권한이 있어야 이 단축키를 사용할 때 Hermes가 맨 앞 앱 창을 캡처할 수 있습니다. 시스템 설정 → 개인정보 보호 및 보안 → 화면 기록에서 Hermes를 허용한 뒤 여기로 돌아와 다시 시도하세요. macOS에서 요청하면 Hermes를 다시 시작하세요. | 화면 기록 권한이 있어야 이 단축키를 사용할 때 Hermes가 맨 앞 앱 창을 캡처할 수 있습니다. 시스템 설정 → 개인정보 보호 및 보안 → 화면 및 시스템 오디오 녹음(macOS 13: 화면 기록)에서 Hermes를 허용한 뒤 여기로 돌아와 다시 시도하세요. macOS에서 요청하면 Hermes를 다시 시작하세요. |
+
+- **9 strings that pointed to the wrong button, switch or setting**: there is no button of that name, or the button or setting is not where the string said.
+
+| Where | Before | After |
+| --- | --- | --- |
+| When the app cannot start because installed files are missing | Hermes 설치 파일 일부가 없습니다. '설치 복구'를 선택해 복원하세요. | Hermes 설치 파일 일부가 없습니다. 아래에서 '설치 복구' 또는 '앱 다시 설치'를 선택해 복원하세요. |
+| First setup, when the Nous service has a problem | Nous 서비스에 일시적인 문제가 생겼습니다. 잠시 후 '다시 시도'를 누르거나, 우선 다른 제공업체를 연결하세요. | Nous 서비스에 일시적인 문제가 생겼습니다. 잠시 후 다시 시도하거나, 우선 다른 제공업체를 연결하세요. |
+| First setup, when the Nous service cannot be reached | Hermes가 Nous 서비스에 연결하지 못했습니다. 인터넷 연결을 확인한 뒤 '다시 시도'를 누르세요. 또는 우선 다른 제공업체를 연결하세요. | Hermes가 Nous 서비스에 연결하지 못했습니다. 인터넷 연결을 확인한 뒤 다시 시도하거나, 우선 다른 제공업체를 연결하세요. |
+| Billing, when remote spending has to be allowed | 원격 지출 허용이 필요합니다. 충전을 시작해 허용한 뒤 다시 시도하세요. | 원격 지출 허용이 필요합니다. '인증하고 계속하기'를 눌러 허용한 뒤 다시 시도하세요. |
+| The list of tools of an MCP server that is off | 제공되는 도구를 보려면 위의 스위치로 켜세요. | 제공되는 도구를 보려면 서버를 켜세요. |
+| The settings of a messaging platform that needs no token | 이 플랫폼은 여기서 토큰을 입력할 필요가 없습니다. 위 설정 가이드를 따른 후 아래에서 켜세요. | 이 플랫폼은 여기서 토큰을 입력할 필요가 없습니다. 위 설정 가이드를 따른 후 플랫폼을 켜세요. |
+| The settings of WhatsApp, 'WhatsApp 브리지 켜기' (enable the bridge) | 아래 스위치에서 자동으로 설정됩니다. 필요한 경우에만 변경하세요. | 이 플랫폼을 켜거나 끄면 자동으로 설정됩니다. 필요한 경우에만 변경하세요. |
+| Voice settings, the kinds of voice chat (the changed sentence only) | '음성 대화(실시간 아님)' 방식은 말을 텍스트로 바꿔 Hermes에 전달한 뒤 아래 제공업체로 응답을 읽어 줍니다. | '음성 대화(실시간 아님)' 방식은 말을 텍스트로 바꿔 Hermes에 전달한 뒤 음성 합성 제공업체로 응답을 읽어 줍니다. |
+| The tip of a plugin whose desktop part this app cannot read | 이 패키지의 데스크톱 구성 요소는 원격 백엔드의 디스크에 있어 이 앱에서 읽을 수 없습니다. 여기서 사용하려면 패키지의 저장소 URL로 'Git에서 설치'를 실행하고 '데스크톱' 대상을 선택하세요. 그러면 데스크톱 구성 요소가 이 컴퓨터에 클론됩니다. | 이 패키지의 데스크톱 구성 요소는 원격 백엔드의 디스크에 있어 이 앱에서 읽을 수 없습니다. 여기서 사용하려면 Hermes Market → 플러그인(기존 인터페이스: 기능 → 플러그인)에서 패키지의 저장소 URL로 'Git에서 설치'를 실행하세요. 그러면 데스크톱 구성 요소가 이 컴퓨터에 클론됩니다. |
+
+- **11 strings that were wrong or not exact**: the English answer of `/undo` also says that the removed message is in the composer, but in Hermes 1.0.8 the composer stays empty, so that sentence is left out.
+
+| Where | Before | After |
+| --- | --- | --- |
+| Settings → 백업 및 이전, a title and the same entry in the search (2) | 이 에이전트 백업 | Hermes 전체 백업 |
+| The window about usage statistics, what is counted (classic interface) | 기능: 사용한 내장 도구·명령·앱 영역, 변경하거나 끈 설정. 일별 레이아웃: 기존 또는 새 인터페이스, 저장된 사이드바 스타일, 인터페이스 밀도, 대화 목록 밀도(기본값 포함) | 기능: 사용한 내장 도구·명령·앱 영역, 변경하거나 끈 설정. 일별 레이아웃(기본값 포함): 기존 또는 새 인터페이스. Hermes 1.0.8보다 새 버전에서는 저장된 사이드바 스타일, 인터페이스 밀도, 대화 목록 밀도도 포함합니다 |
+| Where the backup was saved | 에이전트의 ~/.hermes/backups/hermes-backup.zip에 보관됨 | Hermes를 실행 중인 컴퓨터에 보관됨: ~/.hermes/backups/hermes-backup.zip |
+| The answer of the `/undo` command (2) | 메시지 4개를 되돌렸습니다. 제거한 메시지는 입력창에 있습니다. | 메시지 4개를 되돌렸습니다. |
+| The notice after `/handoff` without a platform | 대상 선택 | 대화를 전달할 메시징 플랫폼을 선택하세요 |
+| Settings → 고급 (advanced), the output limits | 파일 페이지 한도 | 파일 읽기 줄 수 한도 |
+| Settings → 알림 (notifications), '입력 필요' (input needed) | 에이전트가 질문했거나 비밀번호 또는 비밀 정보가 필요합니다. | 에이전트가 질문했거나 비밀번호 또는 비밀 값이 필요합니다. |
+| The voice settings of an agent, the kinds of voice chat (the changed sentence only) | ChatGPT 또는 xAI 로그인이나 OpenAI, xAI, Gemini 중 한 곳의 API 키가 필요합니다(OpenAI API 키를 쓰면 음성 계층에 분당 $0.05가 청구됩니다). | 유료 이용 권한이 있는 Nous 계정, ChatGPT 또는 xAI 로그인, OpenAI·xAI·Gemini API 키 중 하나가 필요합니다(OpenAI API 키를 쓰면 음성 계층에 분당 $0.05가 청구되고, Nous 계정을 쓰면 크레딧이 초 단위로 차감됩니다). |
+| Why a plugin that was copied by hand cannot be installed | 이 에이전트에는 에이전트 구성 요소가 설치되어 있지 않습니다. 이 패키지는 수동으로 복사된 것이라(카탈로그 항목이나 git 원격 저장소 없음) 여기서 설치할 수 없습니다. 폴더를 에이전트 디렉터리에 복사하거나 Git에서 다시 설치하세요. | 이 에이전트에는 에이전트 구성 요소가 설치되어 있지 않습니다. 이 패키지는 수동으로 복사된 것이라(카탈로그 항목이나 git 원격 저장소 없음) 여기서 설치할 수 없습니다. 패키지 폴더를 에이전트 폴더 안의 plugins 폴더에 복사하거나 Git에서 다시 설치하세요. |
+
+- **1 string about a place in the Windows settings**, now with arrows like the others
+  - "Windows 설정 &gt; 앱 &gt; 고급 앱 설정 &gt; 앱 실행 별칭에서 Hermes 앱 실행 별칭을 켠 뒤 다시 시도하세요." → "Windows 설정 → 앱 → 고급 앱 설정 → 앱 실행 별칭에서 Hermes 앱 실행 별칭을 켠 뒤 다시 시도하세요."
+- **1 new string**: the next Hermes version shows it when an error message is too long.
+  - "오류 메시지가 너무 커서 표시할 수 없습니다."
+- **The instructions in the [README](README.en.md)**: they were compared with what Hermes really does, and what was wrong or missing is corrected.
+  - In the new interface too, the screen turns English when an agent without a language of its own is chosen beside **새 대화** (new chat) or one of its earlier chats is opened. The README said only that Korean stays.
+  - In the browser version, the switch of the Desktop half has to be turned on once in each browser.
+  - If several agents have the pack, it has to be updated or removed for each of them.
+  - When the pack is removed, the language has to be set to English as well, for every agent that is set to Korean. Otherwise the screen can stay Korean even after a restart of the app.
+  - In Hermes 0.22.5 and earlier, some error cards show `{0}` instead of the name of the provider.
+- **Rules and checks for those who edit the translation** (the documents are in Korean)
+  - [docs/TRANSLATING.md](docs/TRANSLATING.md) says how to point to a menu or a button, and [docs/UPDATING.md](docs/UPDATING.md) how to find out whether a new Hermes version has moved a menu.
+  - A test fails if the first step of a path written with `→` names a page that does not exist, or if only one place is given where the two interfaces differ. It also fails if a name in single quotes is not a string of the pack.
+
+**Checked**
+
+- All 61 strings were seen on screen. 19 were seen in 1.0.8, the current release (17 in the Hermes Desktop window, 2 in the browser version, `hermes webapp`), and 46 in the screens of the next version, built from Hermes's code in development (`dda97aa`). 4 were seen in both. Most of the 46 are errors and notices that rarely appear, so all but 1 were shown by the interface code that draws them, with test data.
+- The menus and buttons that the strings name were checked in the interface code of 1.0.8 and of the next version. The places of the menus were also looked up on screen in both interfaces of 1.0.8, and the instructions to search the settings for “안전” (safety) or “승인 시간 제한” (approval timeout) were followed there.
+- `node --test` (all 57 tests pass), `node tools/check.mjs`, `node tools/nbsp.mjs --check`, `node tools/invisible.mjs --check` and `hermes plugins validate .` (Hermes 1.0.8, security scan `safe`) all pass.
+- Loaded through the language registry of Hermes 1.0.4, 1.0.7, 1.0.8 and of the code in development (`dda97aa`), 0 strings are of a wrong type and 0 have other placeholders. One more string than in 0.4.19 shows in Korean in the code in development, and as many as before in the other versions.
+
+**Not checked**
+
+- The strings shown with test data were not seen while something really failed or an agent was really copied to Hermes Cloud. Those about billing and Hermes Cloud were not seen in a signed-in account either.
+- The name and place of the Mac setting that allows capturing the screen were checked only against Apple's help pages.
+- Apart from the 17 strings above, the other 44 were not seen in the Hermes Desktop window.
+- Strings and screens can change again before the next version is released.
+- Nothing was run on a Mac or on Linux.
+
 ## 0.4.19 (2026-12-23)
 
 72 strings are corrected. "이 컴퓨터" (this computer) and "이 기기" (this device) were wrong when the app is connected to Hermes on another computer or the web app is open on a phone, and two notices about encryption did not match what Hermes does. A toolset, "도구 집합" since 0.4.15, is "도구 모음" again. The review and the corrections were done with AI (Claude).
