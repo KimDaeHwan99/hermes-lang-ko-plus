@@ -300,5 +300,6 @@ Hermes Market은 `NousResearch/hermes-agent`의 `plugin-catalog/hermes-lang-ko-p
    python scripts/validate_plugin_catalog.py plugin-catalog/hermes-lang-ko-plus.yaml
    hermes plugins validate <이 저장소 폴더> --catalog-entry plugin-catalog/hermes-lang-ko-plus.yaml
    ```
+   - Hermes는 PR에서 `scripts/ci/catalog_validate_pinned_entries.py`도 돌립니다. 이 검사는 스크립트 파일 하나에 GitHub 다운로드 주소(`releases/latest` 등)와 파일을 쓰는 코드가 함께 있으면, 실제로 하는 일과 관계없이 스스로 업데이트하는 플러그인으로 보고 거절합니다. `tools/`의 파일도 봅니다. 0.4.18과 처음 올린 0.4.19의 `tools/new-strings.mjs`가 여기에 걸렸습니다. `node --test`가 이런 파일을 찾아 줍니다. Hermes가 찾는 낱말을 바꿨으면 `tests/pack.test.mjs`도 맞춥니다.
 5. PR 본문에는 이전 커밋과 새 커밋의 비교 주소, 바뀐 파일 통계, 실제로 실행한 검사와 결과를 적습니다.
 6. 승인은 Hermes 관리자가 합니다. 병합된 뒤 목록에 게시되기까지 시간이 걸리고, 앱은 목록을 최대 6시간 보관합니다.

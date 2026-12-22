@@ -56,8 +56,8 @@ async function patiently(work) {
 
 async function fetchSources(folder) {
   const matched = matchedTo(readCatalog().text);
-  // Not the highest tag: Hermes also has older ones like v2026.9.24.
-  const release = await patiently(() => github(`repos/${HERMES}/releases/latest`, ['--jq', '.tag_name']).trim());
+  // The newest release, not the highest tag: Hermes also has older ones like v2026.9.24.
+  const release = await patiently(() => execFileSync('gh', ['release', 'view', '--repo', HERMES, '--json', 'tagName', '--jq', '.tagName'], { encoding: 'utf8' }).trim());
   if (!/^v\d+(\.\d+)+$/.test(release)) throw new Error(`unexpected name of the newest release: ${release}`);
   const versions = {};
   for (const name of new Set([...matched, release, 'main'])) {

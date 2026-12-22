@@ -1,8 +1,9 @@
 // Run with: node --test
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, relative } from 'node:path';
 import { test } from 'node:test';
+import { textFiles } from '../tools/invisible.mjs';
 import { bind, unbound } from '../tools/nbsp.mjs';
 import { leafKeys, overlaps, readCatalog, readCompanion, root } from '../tools/pack.mjs';
 
@@ -102,6 +103,16 @@ test('Desktop half: no imports, network or storage, and one style is all it adds
     assert.ok(!source.includes(banned), banned);
   }
   assert.deepEqual(source.match(/document\..*/g), ["document.createElement('style')", 'document.head.append(style)']);
+});
+
+test("files: Hermes's catalog check takes no script for one that updates the plugin by itself", () => {
+  // scripts/ci/catalog_validate_pinned_entries.py of Hermes refuses a plugin with a script, tools included, that has
+  // one of the first words and one of the second. What the script does with them makes no difference.
+  const fetches = /releases\/latest|releases\/download|raw\.githubusercontent\.com|codeload\.github\.com/;
+  const writes = /writeTextFile|renamePath|writeFile\(|writeFileSync|renameSync|copyFileSync|cpSync|createWriteStream/;
+  const scripts = textFiles().filter(path => /\.(?:[cm]?[jt]s|[jt]sx)$/.test(path)).map(path => ({ name: relative(root, path), text: readFileSync(path, 'utf8') }));
+  assert.ok(scripts.length > 10);
+  assert.deepEqual(scripts.filter(({ text }) => fetches.test(text) && writes.test(text)).map(({ name }) => name), []);
 });
 
 test('style: line breaks and the font of small labels, in the Korean interface only, gone with the plugin', () => {
