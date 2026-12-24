@@ -154,11 +154,11 @@
 - **`redesign.<영역>.*` 키**는 새 인터페이스 화면이 자체적으로 가진 문구입니다(Hermes 1.0.3부터, 영어 원문은 각 화면의 `*-copy.ts`). 문자열만 받으므로 영어가 함수인 항목도 YAML의 `{0}`, `{1}` 문장으로만 바꿀 수 있습니다. 인수에 따라 갈리는 문장은 어느 경우에도 맞는 한 문장으로 적습니다.
 - **새 인터페이스가 다르게 표기하는 키**(약 590개)는 새 인터페이스의 영어(`apps/desktop/src/i18n/redesign/en.ts`)를 기준으로 번역합니다.
 - **디버그 정보 공유 문구**(`commandCenter.maintenance.debugShare*`)는 Hermes 1.0.3부터의 동작(Nous에 전체 로그를 비공개 전송)을 기준으로 적었습니다. 1.0.2 이하는 공개 붙여넣기 서비스에 요약을 올리므로, 보내기 전 확인 창에만 그 안내를 한 줄 남겨 두었습니다. 1.0.2 이하를 쓰는 사람이 드물어지면 그 줄도 지웁니다.
-- **1.0.8과 다음 버전의 화면이 서로 다른 곳**은 두 버전에서 모두 맞게 적었습니다. 1.0.8을 쓰는 사람이 드물어지면 다음 버전에 맞춰 고칩니다.
-  - 휴대폰 앱 안내(`redesign.discovery.mobileApp.description`): 다음 버전의 영어는 QR 코드를 스캔하라고 하지만 1.0.8의 카드에는 QR 코드가 없습니다. 그래서 앱을 설치하라고만 적었습니다.
-  - '고급' 묶음의 설명(`redesign.agentSettingsLayout.summaries.*`, `redesign.settingsPages.gateway.advancedDesc`): 1.0.8의 묶음에는 다음 버전에서 밖으로 나온 설정이 더 들어 있습니다. 그래서 두 버전에 모두 있는 것만 적고 '등'을 붙였습니다.
+- **1.0.8과 1.1.0의 화면이 서로 다른 곳**은 두 버전에서 모두 맞게 적었습니다. 1.0.8을 쓰는 사람이 드물어지면 1.1.0에 맞춰 고칩니다.
+  - 휴대폰 앱 안내(`redesign.discovery.mobileApp.description`): 1.1.0의 영어는 QR 코드를 스캔하라고 하지만 1.0.8의 카드에는 QR 코드가 없습니다. 그래서 앱을 설치하라고만 적었습니다.
+  - '고급' 묶음의 설명(`redesign.agentSettingsLayout.summaries.*`, `redesign.settingsPages.gateway.advancedDesc`): 1.0.8의 묶음에는 1.1.0에서 밖으로 나온 설정이 더 들어 있습니다. 그래서 두 버전에 모두 있는 것만 적고 '등'을 붙였습니다.
 - **영어 원문이 실제 동작과 다른 곳**은 실제로 일어나는 일만 적습니다. Hermes가 그 동작을 고치면 원문대로 되돌립니다.
-  - `/undo`의 답(`promptNotices.sessionCommands.undidOne`, `undidOther`): 영어는 지운 메시지가 입력창에 있다고 하지만, 1.0.8과 2026-12-22의 `main`에서는 입력창이 비어 있습니다. 그래서 되돌린 개수만 적었습니다.
+  - `/undo`의 답(`promptNotices.sessionCommands.undidOne`, `undidOther`): 영어는 지운 메시지가 입력창에 있다고 하지만, 1.1.0과 2026-12-24의 `main`에서는 입력창이 비어 있습니다. 그래서 되돌린 개수만 적었습니다. 이 문제를 고친 버전(NousResearch/hermes-agent 이슈 175047)이 나오면 다시 봅니다.
 
 ## 파일에 적을 때
 

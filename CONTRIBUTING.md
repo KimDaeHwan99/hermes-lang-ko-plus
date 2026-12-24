@@ -33,7 +33,7 @@ node --test
 
 Hermes가 쓰는 것은 맨 위 다섯 파일입니다. 나머지는 팩을 설명하고 관리할 때만 씁니다.
 
-- [`locales/ko.desktop.yaml`](locales/ko.desktop.yaml): 번역문 7,693개. 한 줄에 `"키": "값"` 한 쌍, 키 순서로 정렬.
+- [`locales/ko.desktop.yaml`](locales/ko.desktop.yaml): 번역문 7,827개. 한 줄에 `"키": "값"` 한 쌍, 키 순서로 정렬.
 - [`desktop/plugin.js`](desktop/plugin.js): 함수·배열 형태의 102개 항목과 인사말, 이름의 발음에 맞춰 조사를 고르는 함수, 앱이 영어로 넣는 시간과 낱말을 한국어로 바꾸는 함수, 줄바꿈과 한글 글꼴을 맞추는 스타일 규칙 두 개.
 - `plugin.yaml`: 플러그인 정보. 언어 `ko`를 제공한다고 선언합니다.
 - `locales/ko.yaml`: 빈 파일. Hermes가 요구해서 둡니다.

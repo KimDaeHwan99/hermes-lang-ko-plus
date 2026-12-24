@@ -323,9 +323,9 @@ test('Desktop half: the particle after an agent name follows how the name sounds
 
 test('Desktop half: 을 or 를 goes by the last word that is read, not by a note in brackets', () => {
   const deleted = said('settings.localModels.deleted');
-  assert.equal(deleted('unsloth/Qwen3-4B-GGUF:Q4_K_M'), 'unsloth/Qwen3-4B-GGUF:Q4_K_M을 삭제했습니다.');
-  assert.equal(deleted('gemma-3-12b'), 'gemma-3-12b를 삭제했습니다.');
-  assert.equal(deleted('🤖'), '🤖 모델을 삭제했습니다.');
+  assert.equal(deleted('unsloth/Qwen3-4B-GGUF:Q4_K_M'), 'unsloth/Qwen3-4B-GGUF:Q4_K_M을 삭제했습니다');
+  assert.equal(deleted('gemma-3-12b'), 'gemma-3-12b를 삭제했습니다');
+  assert.equal(deleted('🤖'), '🤖 모델을 삭제했습니다');
   const removes = said('settings.uninstallSection.confirmBody');
   // What each choice removes is a text of this pack too, so it must read well here.
   const choices = entries.filter(([key]) => /^settings\.uninstallSection\.options\.\w+\.consequence$/.test(key));

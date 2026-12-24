@@ -19,7 +19,7 @@
   - 공식 목록의 버전에 사용자 눈에 띄는 문제(틀린 번역, 깨진 화면 등)가 있으면 기다리지 않고 올립니다.
 - 같은 때에, Hermes가 **내장 플러그인(Bot Mode, 칸반)의 문구**를 언어 팩에 열었는지도 봅니다.
   - `locales/_keys.desktop.json`에 `plugins.`로 시작하는 키가 생겼거나 `apps/desktop/src/i18n/plugin-i18n.ts`가 언어 팩의 문구를 읽기 시작했다면 열린 것입니다. 그때 그 문구(수백 개)를 번역합니다.
-  - 1.0.8과 2026-12-22의 개발 코드(`dda97aa`)에도 아직 길이 없어서 **에이전트 만들기** 창 등이 영어로 남습니다(배경: NousResearch/hermes-agent 이슈 139461, 병합되지 않고 닫힌 PR 135571).
+  - 1.1.0과 2026-12-24의 개발 코드(`ce69b19`)에도 아직 길이 없어서 **에이전트 만들기** 창 등이 영어로 남습니다(배경: NousResearch/hermes-agent 이슈 139461, 병합되지 않고 닫힌 PR 135571).
 
 ### 매주 하는 자동 확인
 
@@ -53,8 +53,8 @@ npm install --prefix ../hermes/packages --ignore-scripts esbuild@0.28.2 nanostor
 
 ```bash
 version() { node -p "require('../hermes/versions.json').$1"; }
-OLD=../hermes/$(version 'matched.at(-1)') # 마지막으로 맞춘 버전. 예: ../hermes/dda97aa
-NOW=../hermes/$(version release)          # 지금 나와 있는 정식 버전. 예: ../hermes/v1.0.8
+OLD=../hermes/$(version 'matched.at(-1)') # 마지막으로 맞춘 버전. 예: ../hermes/ce69b19
+NOW=../hermes/$(version release)          # 지금 나와 있는 정식 버전. 예: ../hermes/v1.1.0
 NEW=../hermes/main                        # 맞출 버전
 ```
 
@@ -168,7 +168,14 @@ hermes plugins validate .
 
 ### 화면에서 확인하기
 
-코드만 보고 고친 문구는 화면에서 어색하거나 자리에 들어가지 않을 수 있으므로, 바뀐 문구는 실제 화면에 띄워 봅니다. 평소 쓰는 Hermes를 건드리지 않게 설정 폴더(`HERMES_HOME`)를 따로 만들어 시험합니다. 아래는 Windows의 Hermes 1.0.8에서 확인한 방법이고, 이 저장소 폴더에서 실행합니다.
+코드만 보고 고친 문구는 화면에서 어색하거나 자리에 들어가지 않을 수 있으므로, 바뀐 문구는 실제 화면에 띄워 봅니다. 평소 쓰는 Hermes를 건드리지 않게 설정 폴더(`HERMES_HOME`)를 따로 만들어 시험합니다. 아래는 Windows의 Hermes 1.0.8과, 공식 소스로 만든 1.1.0에서 확인한 방법이고, 이 저장소 폴더에서 실행합니다.
+
+1.1.0에서는 새로 만든 폴더에서 `hermes plugins enable`이 2분 넘게 끝나지 않을 수 있습니다. 기본 플러그인을 먼저 설치하려고 하기 때문입니다. `$HERMES_HOME/config.yaml`에 아래 두 줄을 먼저 적으면 바로 끝납니다.
+
+```yaml
+security:
+  allow_lazy_installs: false
+```
 
 ```bash
 export HERMES_HOME="$(cygpath -m "$PWD/..")/hermes-test"
@@ -219,7 +226,7 @@ node tools/on-screen.mjs v0.4.17 "$HERMES_HOME" > ../on-screen.js
 
 - 그 버전 뒤로 새로 생기거나 바뀐 문구의 끝에 `⟦12⟧` 같은 번호가 붙습니다. 시험 폴더의 팩에만 붙고, 이 저장소의 파일은 그대로입니다. 평소 쓰는 Hermes의 폴더나, 팩을 복사하지 않고 이 저장소에 바로 연결한 폴더를 적으면 아무것도 쓰지 않고 멈춥니다.
 - `hermes gateway run`을 다시 시작하고 화면을 연 다음, 브라우저의 개발자 도구(F12) 콘솔에 `../on-screen.js`의 내용을 붙여 넣습니다. 화면을 둘러본 뒤 콘솔에 `missing()`을 입력하면 아직 나오지 않은 문구(`missing`)와, 화면 읽기 프로그램이 읽는 이름으로만 나온 문구(`onlyInNames`)를 알려 줍니다.
-- 창을 새로 고치면 처음부터 다시 세므로 다시 붙여 넣습니다. 1.0.8과 다음 버전의 화면을 따로 보았다면, 양쪽 모두에서 나오지 않은 것만 못 본 문구입니다.
+- 창을 새로 고치면 처음부터 다시 세므로 다시 붙여 넣습니다. 지금 버전과 다음 버전의 화면을 따로 보았다면, 양쪽 모두에서 나오지 않은 것만 못 본 문구입니다.
 - 번호 때문에 문구가 길어지므로 모양과 줄바꿈은 번호 없이 봅니다. 팩을 다시 복사하고 `hermes gateway run`을 다시 시작하면 번호가 사라집니다.
 
 ## 5. 이 저장소에 올리기
@@ -291,4 +298,4 @@ Hermes Market은 `NousResearch/hermes-agent`의 `plugin-catalog/hermes-lang-ko-p
    ```
    - Hermes는 PR에서 `scripts/ci/catalog_validate_pinned_entries.py`도 돌립니다. 이 검사는 스크립트 파일 하나에 GitHub 다운로드 주소(`releases/latest` 등)와 파일을 쓰는 코드가 함께 있으면, 실제로 하는 일과 관계없이 스스로 업데이트하는 플러그인으로 보고 거절합니다. `tools/`의 파일도 봅니다. 0.4.18과 처음 올린 0.4.19의 `tools/new-strings.mjs`가 여기에 걸렸습니다. `node --test`가 이런 파일을 찾아 줍니다. Hermes가 찾는 낱말을 바꿨으면 `tests/pack.test.mjs`도 맞춥니다.
 5. PR 본문에는 이전 커밋과 새 커밋의 비교 주소, 바뀐 파일 통계, 실제로 실행한 검사와 결과를 적습니다.
-6. 승인은 Hermes 관리자가 합니다. 병합된 뒤 목록에 게시되기까지 시간이 걸리고, 앱은 목록을 최대 6시간 보관합니다.
+6. 승인은 Hermes 관리자가 합니다. PR이 병합되지 않고 닫혔어도 거절된 것이 아닐 수 있습니다. 관리자가 여러 PR을 하나로 묶어 병합하면 원래 PR은 그냥 닫힙니다(0.4.20이 그랬습니다). 최신 `main`의 항목 파일에 적힌 `version`과 `sha`로 확인합니다. 병합된 뒤 목록에 게시되기까지 시간이 걸리고, 앱은 목록을 최대 6시간 보관합니다.

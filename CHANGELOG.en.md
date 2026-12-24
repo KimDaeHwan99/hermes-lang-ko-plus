@@ -4,6 +4,58 @@ Changes to hermes-lang-ko-plus by version, newest first. Installation and usage 
 
 한국어: [CHANGELOG.md](CHANGELOG.md)
 
+## 0.4.21 (2026-12-25)
+
+Matched to Hermes 1.1.0. The 79 new strings that 1.1.0 still showed in English are translated, and 15 strings are corrected that were wrong or sounded unnatural. 55 strings of the next Hermes version are translated ahead of its release. In Hermes 1.0.8 and earlier only 18 strings look different: those 15, and 3 whose English changes in the next version. The translation and the review were done with AI (Claude).
+
+**Changed**
+
+- **79 new strings of Hermes 1.1.0**
+  - The card that asks for approval before the agent creates or changes a routine, and its notification (19)
+  - The record of routine work that stays in the chat (16): scheduled, changed, paused, resumed, deleted
+  - The first screen and the sign-in of Hermes Light, and the download of the tools it needs to run commands and use apps (38): Hermes Light is a small app that only connects to a Hermes running elsewhere. It is in the source of 1.1.0 but not among the released apps yet.
+  - Others (6): the mark on messages that were queued automatically, the description of the default model during setup, the notice at routines that an external scheduler runs
+- **55 new strings of the next version**: they appear once Hermes is updated, without installing the pack again.
+  - The prompt cache in the status bar and the explanation of cache misses that opens from it (35): the cause of the last miss, the tokens read and written, how many rebuilds were expected and how many misses were not
+  - The settings for the browser, and the profile in it, from which the agent borrows sign-ins (16)
+  - The progress of a task that was handed to several subagents (4)
+- **3 strings whose English changes in the next version**: "기본 브라우저" (default browser) is now "브라우저" (browser) in the description of the browser profile setting, in the notice after it is switched on and in the dialog that first offers it. The next version lets you choose another browser than the default one, and the new wording is also true in 1.1.0 and earlier.
+- **15 strings that were wrong or sounded unnatural**: names and numbers that Hermes fills in are examples.
+
+| Where | Before | After |
+| --- | --- | --- |
+| The line under 'AI 제공업체 및 키' (AI providers & keys) on an agent's page: each agent can have its own accounts and keys | 모든 에이전트가 함께 사용 | 이 에이전트가 사용하는 계정과 키 |
+| Messaging, the allowed Telegram user IDs: without them strangers only get a pairing code | 권장 사항입니다. @userinfobot에서 확인한 숫자 ID를 한 칸에 하나씩 입력하세요. 설정하지 않으면 누구나 봇에 DM을 보낼 수 있습니다. | 권장 사항입니다. @userinfobot에서 확인한 숫자 ID를 한 칸에 하나씩 입력하세요. 설정하지 않으면 모르는 사람이 보낸 메시지에도 봇이 페어링 코드로 답합니다. 승인하기 전에는 그 사람이 봇과 대화할 수 없습니다. |
+| The record of a change to the memory (3), which also appears when something is removed | 메모리에 저장함 / 메모리에 저장 중 / 저장 중 | 메모리 업데이트함 / 메모리 업데이트 중 / 업데이트 중 |
+| The answer of the `/undo` command: the number counts the replies as well | 메시지 4개를 되돌렸습니다. | 메시지 4개(응답 포함)를 되돌렸습니다. |
+| The number on the front notification when there are several | · 이전 알림 2개 | · 다른 알림 2개 |
+| The notice after changing the model during a reply | Demo Model 선택은 다음 메시지부터 적용됩니다 | 다음 메시지부터 적용됩니다: Demo Model |
+| Settings, keyboard shortcuts: the button of an action without keys | 설정 | 키 지정 |
+| The chat timer in the status bar of the classic interface | 포커스 유지 시간 | 이 대화를 연 지 |
+| Its tooltip | 이 대화에 포커스가 머문 시간이며, 응답 실행 시간이 아닙니다 | 이 대화를 연 뒤 지난 시간이며, 응답 실행 시간이 아닙니다 |
+| The prompt cache in the status bar: it also turns cold when the context is compacted or the model changes, not only when the cache expires | 캐시 만료 | 캐시 없음 |
+| Its tooltip | 프롬프트 캐시가 만료되었습니다 — 다음 메시지는 전체 프롬프트를 정상 가격으로 다시 처리합니다 | 재사용할 수 있는 프롬프트 캐시가 없습니다 — 다음 메시지는 전체 프롬프트를 정상 가격으로 다시 처리합니다 |
+| The tooltip while the cache is live | 프롬프트 캐시가 오후 3:20까지 유효합니다 — 다음 메시지는 캐시를 재사용하므로 비용이 줄고 더 빨리 시작됩니다 | 프롬프트 캐시가 오후 3:20까지 유효합니다 — 다음 메시지는 캐시를 재사용하므로 비용이 줄고 응답도 더 빨리 시작됩니다 |
+| The notice after a local model is deleted (no full stop, like the other notices) | gemma-3-12b를 삭제했습니다. | gemma-3-12b를 삭제했습니다 |
+
+**Checked**
+
+- 73 of the 79 new strings and 13 of the 15 corrected ones were seen on the screens of Hermes 1.1.0. The 73 new ones and 9 of the corrected ones were seen in the browser version (`hermes webapp`) built from the official source (`v1.1.0`, `064c0c9`), in the new and in the classic interface, and 7 of the corrected ones in the app window built from the same source (3 of them in both). The approval card and the records of routines were shown in chats with a test model that gives fixed answers. What the app does not show by itself, such as the screens of Hermes Light, was shown by the interface code that draws it, with test data.
+- All 55 new strings of the next version and the 3 whose English changed were seen in the app window built from the code in development (`ce69b19`). The cache figures, the lists of browsers and profiles and a cancelled subagent were test data.
+- The way to install by the address of the repository was followed in the app window of 1.1.0 up to the page that reviews the repository. After the pack had been put into its folder by hand, the language was changed to Korean and the Desktop half was switched on.
+- What the README says was checked in Hermes 1.0.8 (the menus that differ in the classic interface, when the language changes with the agent, the English hint in the message box right after the start) was looked at again in 1.1.0. All of it still holds.
+- `node --test` (all 57 tests pass), `node tools/check.mjs`, `node tools/nbsp.mjs --check`, `node tools/invisible.mjs --check` and `hermes plugins validate .` (Hermes 1.1.0, security scan `safe`) all pass.
+- No string has a wrong format or placeholder in the language registration code of Hermes 1.0.8, of 1.1.0 and of the code in development (`ce69b19`). The number of strings registered in Korean from the YAML grew from 7,649 to 7,728 in 1.1.0 and is the same as with 0.4.20 in 1.0.8 (7,541). In the code in development it is 7,778.
+
+**Not checked**
+
+- 6 new strings (the 2 notices after the time to approve a routine has run out, the 4 Windows notifications about a routine that waits for approval) and 2 corrected ones ("업데이트 중" in the memory record, the notice after a local model is deleted) were not seen on screen, only checked in the code.
+- The strings shown with test data were not seen during a real sign-in or download. Hermes Light itself was not run.
+- The install button was not pressed in the app window of 1.1.0, because a test app built from source downloads its own runtime when it installs a plugin.
+- Strings and screens can change again before the next version is released.
+- The corrected strings were not looked at again in Hermes 1.0.8.
+- Nothing was run on a Mac or on Linux.
+
 ## 0.4.20 (2026-12-23)
 
 60 strings are corrected, 48 of them because they sent people to a menu or button that is gone or somewhere else, and 1 new string of the next Hermes version is translated ahead of its release. The instructions in the README were compared with what Hermes really does and corrected as well. The review and the corrections were done with AI (Claude).

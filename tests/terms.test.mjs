@@ -106,6 +106,7 @@ const RETIRED = [
   { word: /살펴보기/, use: '둘러보기 (Browse)' },
   { word: /범주/, use: '카테고리 (category)' },
   { word: /언제든지/, use: '언제든 (anytime)' },
+  { word: /업스트림/, use: '상위 제공업체 (upstream)' },
   { word: /잠자기/, use: '절전 (sleep)' },
   { word: /요구 사항/, use: '필수 조건 (requirements)' },
   { word: /작성자/, use: '제작자 (the author of a skill, a plugin or a model)' },
@@ -321,6 +322,8 @@ const FEATURES = [
     must: /만[드들든]/,
     never: /생성(?!일)/,
     aside: {
+      'assistant.tool.cronRow.done.create': 'the row says Set up, 예약함',
+      'assistant.tool.cronRow.unnamed.create': 'the row says Set up, 예약함',
       'redesign.library.meta.created': 'a date, 생성일',
       'sidebar.filter.created': 'a date, 생성일'
     }

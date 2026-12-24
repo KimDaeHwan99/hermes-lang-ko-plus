@@ -652,7 +652,7 @@ const translations = {
       }
     },
     localModels: {
-      deleted: model => `${named(model, '를', '모델')} 삭제했습니다.`,
+      deleted: model => `${named(model, '를', '모델')} 삭제했습니다`,
       downloadEtaHours: (hours, minutes) => (minutes ? `${hours}시간 ${minutes}분` : `${hours}시간`)
     },
     mcp: {
