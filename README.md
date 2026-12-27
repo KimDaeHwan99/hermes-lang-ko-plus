@@ -318,7 +318,7 @@ Hermes 1.0의 새 인터페이스(기본값)가 용어를 바꿨기 때문입니
 | [번역 범위와 만든 과정](docs/BACKGROUND.md) | 번역한 문구의 개수, 바탕이 된 팩, 버전마다 검수하고 확인한 것 |
 | [주요 용어](docs/TERMS.md) · [번역 규칙](docs/TRANSLATING.md) | 영어를 어떤 한국어로 옮기는지, 말투와 표기 |
 | [새 Hermes 버전에 맞추는 순서](docs/UPDATING.md) · [도구](tools/README.md) | 이 팩을 관리하는 사람이 보는 안내서와 도구 설명 |
-| [용어집·문장 검수 시트](docs/lqa/README.md) | 0.4.12 때의 전체 용어집과 문장(CSV, Excel) |
+| [용어집·문장 검수 시트](docs/lqa/README.md) | 0.4.23 전체 용어집과 문장 Excel(0.4.12 CSV 기록 포함) |
 
 ## 출처와 라이선스
 

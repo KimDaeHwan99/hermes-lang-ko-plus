@@ -231,7 +231,7 @@ hermes plugins validate .
 - GitHub runs the tests and `check.mjs` on Windows and Linux for every pull request; the first one of a new contributor waits for the maintainer to approve the run. When a new version reaches `main`, the same workflow makes the release.
 - Every Monday GitHub compares the newest Hermes release and the code on its `main` with the pack, and keeps one [issue](https://github.com/KimDaeHwan99/hermes-lang-ko-plus/issues?q=label%3Auntranslated) that lists the strings that are new or whose English changed.
 - No file may contain the invisible characters that Hermes's install scan reports as hidden text (U+2060 WORD JOINER, zero-width spaces, text-direction marks). The tests find them and `node tools/invisible.mjs` removes them.
-- In Korean: [how to send a correction and what each file is](CONTRIBUTING.md), [terms](docs/TERMS.md), [translation rules](docs/TRANSLATING.md), [tools](tools/README.md), [the whole update procedure](docs/UPDATING.md), and the [glossary and review sheets of 0.4.12](docs/lqa/README.md).
+- In Korean: [how to send a correction and what each file is](CONTRIBUTING.md), [terms](docs/TERMS.md), [translation rules](docs/TRANSLATING.md), [tools](tools/README.md), [the whole update procedure](docs/UPDATING.md), and the [glossary and review sheets of 0.4.23](docs/lqa/README.md).
 
 ## Attribution and license
 
