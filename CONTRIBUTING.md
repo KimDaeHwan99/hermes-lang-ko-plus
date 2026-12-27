@@ -22,6 +22,7 @@ PR을 올리면 GitHub이 자동으로 검사합니다. 이 저장소에 처음 
 
 ```bash
 node tools/nbsp.mjs
+node tools/check.mjs
 node --test
 ```
 

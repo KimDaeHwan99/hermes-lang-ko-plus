@@ -214,7 +214,6 @@ const RETIRED = [
   // Replaced in 0.4.22, after the full LQA audit of the catalog and desktop/plugin.js.
   { word: /아름답게 꾸미기/, use: '배경 그림 (Background artwork, shared between onboarding and Settings → Appearance)' },
   { word: /설치 명세/, use: '설치 정보 (installer manifest)' },
-  { word: /이 변경을/, use: '요금제를 이렇게 변경, 이 변경 사항은 (avoid literal "this change")' },
   { word: /(?:\{0\}|1)개 (?:단계|파일|도구|항목|메시지|에이전트|루틴|서버|플러그인|스킬|모델)/, use: '단계 {0}개, 파일 {0}개 (noun before counter)' },
   // Never used here, and not to be: other programs say 다운로드.
   { word: /내려 ?받/, use: '다운로드 (download)' }
