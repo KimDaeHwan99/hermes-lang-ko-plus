@@ -83,7 +83,7 @@ Hermes Desktop의 영어 용어를 이 팩이 어떤 한국어로 옮겼는지 �
 | 영어 | 한국어 |
 | --- | --- |
 | Idle, Waiting for … | **대기 중** |
-| Unavailable / Not set | **사용할 수 없음 / 설정되지 않음**<br>상태 표시 |
+| Unavailable / Not set | **사용할 수 없음 / 설정되지 않음**<br>상태 표시(`연결되지 않음`, `추가되지 않음`, `실행되지 않음` 등 `~되지 않음`으로 통일) |
 | Expired | **만료**<br>로그인, 코드, 카드 등 |
 | Update available / Up to date | **업데이트 있음 / 최신 버전**<br>상태 표시 |
 | Recommended / Featured | **권장 / 추천** |

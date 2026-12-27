@@ -4,6 +4,31 @@ Changes to hermes-lang-ko-plus by version, newest first. Installation and usage 
 
 한국어: [CHANGELOG.md](CHANGELOG.md)
 
+## 0.4.23 (2026-12-27)
+
+Unified 6 status labels that used `~안 됨` beside `설정되지 않음` on the same screens to `~되지 않음`, and aligned spacing in 1 MCP token cost label. The review and corrections were done with AI (Gemini Neon High).
+
+**Changed**
+
+- **6 status labels unified (`~안 됨` → `~되지 않음`)**:
+  - Agent → Voice (`composer.voiceAccessNotSignedIn`, `composer.voiceAccessKeyMissing`): `{0} 로그인: 연결되지 않음`, `{0} API 키: 추가되지 않음`
+  - Routines (`redesign.routines.notRunYet`): `아직 실행되지 않음`
+  - Subagent routing (`settings.model.subagents.routing.blockedPill`): `실행되지 않음`
+  - Machine menu (`shell.gatewayMenu.inferenceNotReady`): `모델 준비되지 않음`
+  - Plugin server state (`skills.plugins.serverStates.app_not_running`): `앱 실행되지 않음`
+- **Token spacing aligned (1)**: `settings.mcp.costTokens` changed from `호출당 약 {0}토큰` to `호출당 약 {0} 토큰` to match `{0} 토큰` across the pack.
+- **Automated term guard strengthened**: expanded the `RETIRED` pattern in `tests/terms.test.mjs` to guard `(?:설정|추가|연결|실행|준비) 안 됨`.
+
+**Checked**
+
+- Visually verified `ChatGPT 로그인: 연결되지 않음` and `OpenAI API 키: 추가되지 않음` directly beneath `GPT-Live 설정되지 않음` on Agent → Voice in Hermes 1.1.1 `hermes webapp` (Microsoft Edge on Windows 11, isolated `HERMES_HOME`), with 0 console errors.
+- `node --test` (all 58 tests pass), `node tools/check.mjs`, `node tools/nbsp.mjs --check`, `node tools/invisible.mjs --check`, `node tools/new-strings.mjs compare` (nothing left to handle) and `hermes plugins validate .` (security scan `safe`) all pass.
+
+**Not checked**
+
+- The other 5 conditional strings outside Agent → Voice were verified in code and via automated checks rather than visually on screen.
+- Nothing was run on a Mac or on Linux.
+
 ## 0.4.22 (2026-12-27)
 
 Matched to Hermes 1.1.1 and audited the entire catalog (7,827 strings) and `desktop/plugin.js` (118 entries): 56 existing strings are corrected (53 in the YAML, 3 in `desktop/plugin.js`) for literal wording, context mismatches and terminology consistency. 42 new strings and 2 changed strings of the next Hermes version are also translated ahead of its release. The audit and translations were done with AI (Gemini Neon High).

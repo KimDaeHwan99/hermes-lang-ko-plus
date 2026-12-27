@@ -99,7 +99,7 @@ const RETIRED = [
   { word: /수 없었습니다/, use: '하지 못했습니다 (could not)' },
   { word: /기다리는 중(?:…|\.{3}|$)/m, use: '대기 중 (a status label; a full sentence may say 기다리는 중입니다)' },
   { word: /시작하는 중(?:…|\.{3}|입니다|일 수|$)/m, use: '시작 중, 다시 시작 중 (Starting, Restarting)' },
-  { word: /설정 안 됨/, use: '설정되지 않음 (Not set)' },
+  { word: /(?:설정|추가|연결|실행|준비) 안 됨/, use: '설정되지 않음, 추가되지 않음, 연결되지 않음, 실행되지 않음, 준비되지 않음 (status labels)' },
   { word: /설정하기$/m, use: '설정 (the Set up button)' },
   { word: /새롭게 시작/, use: '새로 시작 (Start fresh)' },
   { word: /키 발급$/m, use: '키 발급받기 (Get a key)' },

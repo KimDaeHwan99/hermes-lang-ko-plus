@@ -4,6 +4,31 @@ hermes-lang-ko-plus의 버전별 변경 기록입니다. 최신 버전이 맨 �
 
 English: [CHANGELOG.en.md](CHANGELOG.en.md)
 
+## 0.4.23 (2026-12-27)
+
+같은 화면에서 `설정되지 않음`과 섞여 보이던 `~안 됨` 상태 표시 6개를 `~되지 않음`으로 통일하고, MCP 토큰 비용 표기 1개의 띄어쓰기를 다른 토큰 문구와 맞췄습니다. 검수와 수정은 AI(Gemini Neon High)로 했습니다.
+
+**바뀐 것**
+
+- **상태 표시 문구 6개 통일(`~안 됨` → `~되지 않음`)**:
+  - 에이전트 → 음성(`composer.voiceAccessNotSignedIn`, `composer.voiceAccessKeyMissing`): `{0} 로그인: 연결 안 됨` → `{0} 로그인: 연결되지 않음`, `{0} API 키: 추가 안 됨` → `{0} API 키: 추가되지 않음`
+  - 루틴(`redesign.routines.notRunYet`): `아직 실행 안 됨` → `아직 실행되지 않음`
+  - 하위 에이전트 라우트(`settings.model.subagents.routing.blockedPill`): `실행 안 됨` → `실행되지 않음`
+  - 컴퓨터 메뉴(`shell.gatewayMenu.inferenceNotReady`): `모델 준비 안 됨` → `모델 준비되지 않음`
+  - 플러그인 서버 상태(`skills.plugins.serverStates.app_not_running`): `앱 실행 안 됨` → `앱 실행되지 않음`
+- **토큰 단위 띄어쓰기 통일(1개)**: `settings.mcp.costTokens`의 `호출당 약 {0}토큰`을 다른 `{0} 토큰` 문구와 맞춰 `호출당 약 {0} 토큰`으로 고쳤습니다.
+- **자동 검사 규칙 보강**: `tests/terms.test.mjs`의 `RETIRED`에 `(?:설정|추가|연결|실행|준비) 안 됨`을 넣어 같은 불일치가 다시 들어오지 않게 했습니다.
+
+**확인한 것**
+
+- Windows 11의 시험용 `HERMES_HOME`에서 Hermes 1.1.1 웹 화면(`hermes webapp`, Microsoft Edge)의 에이전트 → 음성 화면을 열어 `GPT-Live 설정되지 않음` 아래의 `ChatGPT 로그인: 연결되지 않음`, `OpenAI API 키: 추가되지 않음` 표시와 콘솔 오류 0건을 직접 확인했습니다.
+- `node --test`(58개 모두 통과), `node tools/check.mjs`, `node tools/nbsp.mjs --check`, `node tools/invisible.mjs --check`, `node tools/new-strings.mjs compare`(처리할 문구 없음), `hermes plugins validate .`(보안 검사 `safe`)를 모두 통과했습니다.
+
+**확인하지 못한 것**
+
+- 음성 설정 외의 나머지 5개 조건부 문구(루틴 미실행, 라우트 차단, 모델 준비 전, 앱 미실행, MCP 토큰 비용)는 코드와 자동 검사로만 확인했습니다.
+- Mac과 Linux에서는 실행해 보지 않았습니다.
+
 ## 0.4.22 (2026-12-27)
 
 Hermes 1.1.1에 맞추고 번역 파일 전체(7,827개)와 화면용 스크립트(118개)를 전수 검수해, 부자연스러운 직역과 맥락·용어 불일치 문구 56개(번역 파일 53개, 스크립트 3개)를 고쳤습니다. 다음 Hermes 버전에 들어갈 새 문구 42개와 영어 원문이 바뀐 문구 2개도 미리 반영했습니다. 전수 검수와 번역은 AI(Gemini Neon High)로 했습니다.

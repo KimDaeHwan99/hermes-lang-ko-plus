@@ -212,10 +212,10 @@ Mistakes are still possible in 7,800 strings: please [open an issue](https://git
 
 The full history is on the [releases](https://github.com/KimDaeHwan99/hermes-lang-ko-plus/releases) page and in [CHANGELOG.en.md](CHANGELOG.en.md). To hear about new versions, choose **Watch → Custom → Releases** at the top of the repository.
 
+- **0.4.23** (2026-12-27): unified 6 status labels (`연결 안 됨` → `연결되지 않음`, `추가 안 됨` → `추가되지 않음`, etc.) with `설정되지 않음` and aligned spacing in `호출당 약 {0} 토큰`.
 - **0.4.22** (2026-12-27): matched to Hermes 1.1.1 after a full pass over the catalog and `desktop/plugin.js`: 56 existing strings corrected (including "아름답게 꾸미기" → "배경 그림"), plus 42 new strings and 2 changed strings of the next Hermes version translated ahead of its release.
 - **0.4.21** (2026-12-25): matched to Hermes 1.1.0. Its 79 remaining new strings are translated, 15 strings are corrected that were wrong or sounded unnatural, and 55 strings of the next Hermes version are translated ahead of its release.
 - **0.4.20** (2026-12-23): 60 strings corrected, 48 of them because they sent people to a menu or button that is gone or somewhere else, and 1 string of the next Hermes version translated.
-- **0.4.19** (2026-12-23): 72 strings corrected, most of them because "이 컴퓨터" (this computer) or "이 기기" (this device) was wrong when the app is connected to another computer or the web app is open on a phone. Two notices now say what the encryption setting really covers.
 
 ## For contributors
 
