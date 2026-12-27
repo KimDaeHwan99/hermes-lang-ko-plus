@@ -170,8 +170,8 @@ Measured against the Desktop key export of Hermes Agent 1.1.1 (7,956 text entrie
 ### What stays in English
 
 - **Hermes 1.0.2 and earlier (about 1,200 strings)**: some screens of the redesigned interface could only show the nine built-in languages. Reported as [NousResearch/hermes-agent#167803](https://github.com/NousResearch/hermes-agent/issues/167803) and fixed upstream in [#168631](https://github.com/NousResearch/hermes-agent/pull/168631). This pack translates them, so updating Hermes to 1.0.3 or later is all it takes.
-- **Strings hardcoded in Hermes**: for example "Your agents", "AI accounts & keys", "No background", "Med" and "Used 1 tool" (still so in 1.1.0). [NousResearch/hermes-agent#139461](https://github.com/NousResearch/hermes-agent/issues/139461) collects them.
-- **Hermes's built-in plugins**: Bot Mode and Kanban register their own strings with `ctx.i18n.register`, and a language pack can only fill the app catalog. So the "New agent" dialog and the "This device" label under an agent's name stay in English with any pack (seen on screen in Hermes 1.0.6; the code is the same in 1.1.0 and on main at `ce69b19`).
+- **Strings hardcoded in Hermes**: for example "Your agents", "AI accounts & keys", "No background", "Med" and "Used 1 tool" (still so in 1.1.1). [NousResearch/hermes-agent#139461](https://github.com/NousResearch/hermes-agent/issues/139461) collects them.
+- **Hermes's built-in plugins**: Bot Mode and Kanban register their own strings with `ctx.i18n.register`, and a language pack can only fill the app catalog. So the "New agent" dialog and the "This device" label under an agent's name stay in English with any pack (seen on screen in Hermes 1.0.6 and 1.1.1; the code is the same on main at `03425d7`).
 - **The first screen while the app starts** ("Loading the desktop app...") appears before any language pack is loaded.
 
 ### Wording follows the redesigned interface

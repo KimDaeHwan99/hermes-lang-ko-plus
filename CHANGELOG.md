@@ -36,12 +36,13 @@ Hermes 1.1.1에 맞추고 번역 파일 전체(7,827개)와 화면용 스크립�
 **확인한 것**
 
 - 수정한 모든 문구와 다음 버전의 새 문구 42개·변경 문구 2개를 Hermes 1.1.1 및 개발 코드(`03425d7`)의 실제 화면 코드(`.tsx`/`.ts`)와 대조해 사용 위치와 인수를 확인했습니다.
-- `node --test`(57개 모두 통과), `node tools/check.mjs`, `node tools/nbsp.mjs --check`, `node tools/invisible.mjs --check`, `node tools/new-strings.mjs compare`(처리할 문구 없음), `hermes plugins validate .`(보안 검사 `safe`)를 모두 통과했습니다.
+- Windows 11의 시험용 `HERMES_HOME`에서 Hermes 1.1.1 웹 화면(`hermes webapp`, Microsoft Edge)을 열고 화면용 스위치(`앱에서 실행`)를 켠 상태로 주요 변경 문구를 직접 확인했습니다: 설정 → 화면(`배경 그림`, 아트워크 이름 `비상`), 에이전트 개요(`에이전트 기본 정보`), 설정 → 알림(`승인이나 거부를 기다리는 명령이 있습니다.`), 설정 → 백업 및 이전(`desktop/plugin.js`의 `모바일 앱에서도 그대로: 휴대폰에서도 같은 에이전트로 지난 대화를 이어갈 수 있습니다.`), 단어 단위 줄바꿈(`word-break: keep-all`), 작은 글씨 맑은 고딕(`--portal-font-signal`), 브라우저 콘솔 오류 0건.
+- `node --test`(전체 통과), `node tools/check.mjs`, `node tools/nbsp.mjs --check`, `node tools/invisible.mjs --check`, `node tools/new-strings.mjs compare`(처리할 문구 없음), `hermes plugins validate .`(보안 검사 `safe`)를 모두 통과했습니다.
 - Hermes 1.1.1과 개발 코드(`03425d7`)의 실제 언어 등록 코드에 넣었을 때 형식이나 자리 표시자가 틀린 문구는 없었습니다(1.1.1에서 7,778개, 개발 코드에서 7,820개 등록, `wrong` 0개).
 
 **확인하지 못한 것**
 
-- 이번 버전의 수정 문구와 다음 버전용 새 문구는 실제 Hermes Desktop 창이나 웹 화면에 띄워 눈으로 확인하지 못했고, 코드와 자동 검사로만 확인했습니다.
+- 위에서 직접 띄워 본 화면 외의 나머지 조건부 수정 문구(오류·확인 창 등)와 다음 버전(`03425d7`)용 새 문구 42개·변경 문구 2개는 실제 화면에 띄워 보지 못하고 코드와 자동 검사로만 확인했습니다.
 - 다음 버전이 정식으로 나오기 전에 문구나 화면이 또 바뀔 수 있습니다.
 - Mac과 Linux에서는 실행해 보지 않았습니다.
 

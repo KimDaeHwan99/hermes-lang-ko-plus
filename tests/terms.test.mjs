@@ -211,6 +211,11 @@ const RETIRED = [
   // Replaced in 0.4.20: names of places and controls that no interface of Hermes has (docs/TRANSLATING.md).
   { word: /이 에이전트 백업/, use: 'Hermes 전체 백업 (the backup holds every agent, not one)' },
   { word: /에이전트 디렉터리/, use: '에이전트 폴더 (the folder of an agent)' },
+  // Replaced in 0.4.22, after the full LQA audit of the catalog and desktop/plugin.js.
+  { word: /아름답게 꾸미기/, use: '배경 그림 (Background artwork, shared between onboarding and Settings → Appearance)' },
+  { word: /설치 명세/, use: '설치 정보 (installer manifest)' },
+  { word: /이 변경을/, use: '요금제를 이렇게 변경, 이 변경 사항은 (avoid literal "this change")' },
+  { word: /(?:\{0\}|1)개 (?:단계|파일|도구|항목|메시지|에이전트|루틴|서버|플러그인|스킬|모델)/, use: '단계 {0}개, 파일 {0}개 (noun before counter)' },
   // Never used here, and not to be: other programs say 다운로드.
   { word: /내려 ?받/, use: '다운로드 (download)' }
 ];
@@ -386,9 +391,9 @@ const FEATURES = [
     never: /(?<![가-힣])이 컴퓨터/
   },
   {
-    // Found in the code of these screens for 0.4.19: they also describe a connected computer, or the one that serves the web app.
+    // Found in the code of these screens for 0.4.19 (and boot.failure.webappDescription in 0.4.22): they also describe a connected computer, or the one that serves the web app.
     name: 'a screen that can describe a connected computer says neither 이 컴퓨터 nor 이 기기',
-    keys: /^(settings\.localModels\..+|connectorsPage\..+|onboarding\.(localModelsPitch|cliSignIn\.\w+)|settings\.providers\.(signOutLocal|disconnectConfirm)|settings\.backup\..+|settings\.gateway\.(localDesc|webapp\w+)|settings\.connections\.intro|skills\.plugins\.uninstallDesktopConfirmBody|commandCenter\.sharedGatewayRestart\w+|pageDescriptions\.\w+|preview\.reportExport\..+|redesign\.(settingsHome\.rows\.system|settingsPages\.gateway\.thisHost|pageFrame\.agentsDescription|cloudMachines\.(page\.thisDevice|disconnect\w+)))$/,
+    keys: /^(boot\.failure\.webappDescription$|settings\.localModels\..+|connectorsPage\..+|onboarding\.(localModelsPitch|cliSignIn\.\w+)|settings\.providers\.(signOutLocal|disconnectConfirm)|settings\.backup\..+|settings\.gateway\.(localDesc|webapp\w+)|settings\.connections\.intro|skills\.plugins\.uninstallDesktopConfirmBody|commandCenter\.sharedGatewayRestart\w+|pageDescriptions\.\w+|preview\.reportExport\..+|redesign\.(settingsHome\.rows\.system|settingsPages\.gateway\.thisHost|pageFrame\.agentsDescription|cloudMachines\.(page\.thisDevice|disconnect\w+)))$/,
     never: /(?<![가-힣])이 (컴퓨터|기기)/
   },
   {
@@ -425,6 +430,11 @@ const FEATURES = [
     keys: /^sidebar\.projects\.menuAppearance$/,
     must: /^꾸미기$/,
     least: 1
+  },
+  {
+    name: 'background artwork is 배경 그림',
+    keys: /^(redesign\.appearanceOverview\.artwork(DisabledNote)?$|redesign\.firstTime\.splash\.(style\.line|theme\.artwork\.title)$)/,
+    must: /배경 그림/
   },
   {
     name: 'the Disabled state is 꺼짐',

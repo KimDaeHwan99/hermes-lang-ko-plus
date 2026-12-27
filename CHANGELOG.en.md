@@ -36,12 +36,13 @@ Matched to Hermes 1.1.1 and audited the entire catalog (7,827 strings) and `desk
 **Checked**
 
 - Verified every changed string and all 42 new / 2 changed next-version strings against the actual UI code (`.tsx`/`.ts`) of Hermes 1.1.1 and development `main` (`03425d7`).
-- `node --test` (all 57 tests pass), `node tools/check.mjs`, `node tools/nbsp.mjs --check`, `node tools/invisible.mjs --check`, `node tools/new-strings.mjs compare` (nothing left to handle) and `hermes plugins validate .` (security scan `safe`) all pass.
+- Visually verified key updated screens in Hermes 1.1.1 `hermes webapp` (Microsoft Edge on Windows 11, isolated `HERMES_HOME`, with the Desktop half switch turned on): Settings → Appearance (`배경 그림`, artwork name `비상`), Agent overview (`에이전트 기본 정보`), Settings → Notifications (`승인이나 거부를 기다리는 명령이 있습니다.`), Settings → Backup & Migrate (`모바일 앱에서도 그대로: 휴대폰에서도 같은 에이전트로 지난 대화를 이어갈 수 있습니다.` from `desktop/plugin.js`), `word-break: keep-all`, Malgun Gothic small labels (`--portal-font-signal`), and 0 console errors.
+- `node --test` (all tests pass), `node tools/check.mjs`, `node tools/nbsp.mjs --check`, `node tools/invisible.mjs --check`, `node tools/new-strings.mjs compare` (nothing left to handle) and `hermes plugins validate .` (security scan `safe`) all pass.
 - Loaded through the language registration code of Hermes 1.1.1 and `main` (`03425d7`) with 0 wrong entries (7,778 shown in Korean in 1.1.1; 7,820 in `main`).
 
 **Not checked**
 
-- None of the modified or next-version strings were visually inspected in a running Hermes Desktop window or web app; they were verified in source code and via automated checks only.
+- Conditional modified strings outside the screens opened above (error notices, confirmation dialogs) and the 42 new / 2 changed next-version (`03425d7`) strings were verified in source code and via automated checks rather than visually on screen.
 - Next-version strings and screens may still change before the next Hermes release.
 - Nothing was run on a Mac or on Linux.
 

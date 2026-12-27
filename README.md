@@ -152,7 +152,7 @@ hermes plugins list
 - **앱을 켠 직후**: "Loading the desktop app..." 같은 문구는 언어 팩을 불러오기 전에 나옵니다. 잠시 기다리면 한국어로 바뀝니다.
 - **Hermes 1.0.2 이하를 쓰는 경우 (약 1,200개)**: 설정 첫 화면의 설명, 라이브러리의 표 머리글, 왼쪽 메뉴의 Connections·Notifications 등이 영어로 나옵니다. **Hermes를 1.0.3 이상으로 업데이트하면** 한국어로 바뀝니다.
 - **언어 팩이 Hermes보다 오래된 경우**: Hermes에 새로 생긴 문구는 언어 팩도 업데이트해야 한국어로 나옵니다. Hermes Market으로 설치했다면 최신 버전이 아닐 수 있으니 [업데이트는 어떻게 하나요?](https://github.com/KimDaeHwan99/hermes-lang-ko-plus#업데이트는-어떻게-하나요)를 보세요.
-- **Hermes 코드에 직접 적힌 문구**: 에이전트 목록의 "Your agents", "AI accounts & keys", 화면 설정의 "No background", 추론 수준 표시의 "Med", 대화에 남는 작업 기록의 "Used 1 tool" 등은 언어 팩이 바꿀 수 없는 곳에 있습니다(Hermes 1.1.0 기준).
+- **Hermes 코드에 직접 적힌 문구**: 에이전트 목록의 "Your agents", "AI accounts & keys", 화면 설정의 "No background", 추론 수준 표시의 "Med", 대화에 남는 작업 기록의 "Used 1 tool" 등은 언어 팩이 바꿀 수 없는 곳에 있습니다(Hermes 1.1.1 기준).
 - **Hermes에 내장된 플러그인의 문구**: **에이전트 만들기** 창("New agent", "Create agent" 등), 에이전트 이름 아래의 "This device", 칸반 보드는 어떤 언어 팩을 써도 영어로 나옵니다.
 - **일부러 영어로 둔 77개**: Hermes, GitHub 같은 이름, 주소(URL), 단위처럼 번역할 내용이 없는 항목입니다.
 

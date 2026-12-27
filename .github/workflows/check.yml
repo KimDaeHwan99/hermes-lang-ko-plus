@@ -14,6 +14,9 @@ permissions:
 jobs:
   check:
     name: 검사 (${{ matrix.os }})
+    concurrency:
+      group: check-${{ github.ref }}-${{ matrix.os }}
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
     strategy:
       fail-fast: false
       matrix:

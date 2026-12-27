@@ -7,6 +7,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { test } from 'node:test';
 import { textFiles } from '../tools/invisible.mjs';
+import { matchedTo } from '../tools/new-strings.mjs';
 import { leafKeys, readCatalog, readCompanion, readLeftInEnglish, root } from '../tools/pack.mjs';
 import { releaseNotes, REPOSITORY } from '../tools/release-notes.mjs';
 
@@ -32,6 +33,23 @@ test('documents: the newest release is the same in every file', () => {
     dates.add(date);
   }
   assert.equal(dates.size, 1, `different dates for ${version}: ${[...dates].join(', ')}`);
+});
+
+test('documents: the matched Hermes version and main commit agree across files', () => {
+  const [release, commit] = matchedTo(text);
+  const bare = release.replace(/^v/, '');
+  for (const [name, phrase] of [
+    ['README.md', `Hermes ${bare}에 맞췄고`],
+    ['README.en.md', `Matched to**: Hermes ${bare}`],
+    ['README.en.md', `Hermes Agent ${bare}`],
+    ['docs/BACKGROUND.md', `Hermes ${bare}의 Desktop 영어 문구`]
+  ]) assert.ok(read(name).includes(phrase), `${name} should mention ${bare}`);
+  if (commit) {
+    for (const [name, phrase] of [
+      ['README.en.md', `main at \`${commit}\``],
+      ['docs/BACKGROUND.md', `개발 코드(\`${commit}\``]
+    ]) assert.ok(read(name).includes(phrase), `${name} should mention main commit ${commit}`);
+  }
 });
 
 test('documents: the numbers of strings are those of the pack', () => {
