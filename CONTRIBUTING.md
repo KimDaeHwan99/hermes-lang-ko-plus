@@ -42,8 +42,9 @@ Hermes가 쓰는 것은 맨 위 다섯 파일입니다. 나머지는 팩을 설�
 - [`docs/`](docs/README.md): 용어, 번역 규칙, 만든 과정, 관리 안내서와 README에 쓰는 그림.
 - [`tools/`](tools/README.md): 번역을 검사하고 새 Hermes 버전과 비교하는 도구.
 - `tests/`: 형식, 용어, 문서를 확인하는 테스트. `node --test`로 실행합니다.
-- `.github/`: 이슈와 PR의 양식. PR을 검사하고 새 버전의 릴리스를 만드는 `check.yml`, 매주 월요일에 새 문구를 찾는 `new-strings.yml`.
+- `.github/`: 이슈와 PR의 양식, `CODEOWNERS`, `dependabot.yml`. PR을 검사하고 새 버전의 릴리스를 만드는 `check.yml`, 매주 월요일에 새 문구를 찾는 `new-strings.yml`.
 - `CHANGELOG.md`, `CHANGELOG.en.md`: 버전마다 바뀐 것. 릴리스 글이 이 두 파일에서 만들어집니다.
+- [`SECURITY.md`](SECURITY.md), [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md): 보안 정책·비공개 제보 안내와 커뮤니티 행동 강령.
 
 ## English
 

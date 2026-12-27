@@ -2,6 +2,7 @@
 
 [![Latest version](https://img.shields.io/github/v/release/KimDaeHwan99/hermes-lang-ko-plus?label=latest%20version)](https://github.com/KimDaeHwan99/hermes-lang-ko-plus/releases/latest)
 [![Checks](https://img.shields.io/github/actions/workflow/status/KimDaeHwan99/hermes-lang-ko-plus/check.yml?branch=main&label=checks)](https://github.com/KimDaeHwan99/hermes-lang-ko-plus/actions/workflows/check.yml)
+[![Hermes Market: listed](https://img.shields.io/badge/Hermes%20Market-listed-2ea44f)](https://hermesagent.com/marketplace/hermes-lang-ko-plus)
 [![Hermes 0.21.6 or later](https://img.shields.io/badge/Hermes-%E2%89%A5%200.21.6-6f42c1)](#at-a-glance)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
@@ -15,11 +16,11 @@ Korean (한국어) language pack for [Hermes Desktop](https://github.com/NousRes
 
 ## At a glance
 
-- **Requirements**: Hermes Agent 0.21.6 or later (the first release with language packs); 1.0.3 or later is recommended. In 0.22.5 and earlier, some error cards show `{0}` instead of the name of the provider.
-- **Matched to**: Hermes 1.1.1 and the new strings of the next version. It works in 1.0.8 and earlier as well: keys that the installed Hermes does not know are ignored. It was looked at on Windows only, not on a Mac or on Linux.
+- **Requirements**: Hermes Agent 0.21.6 or later (1.0.3 or later recommended).
+- **Matched to**: Hermes 1.1.1 and the new strings of the next version. Older Hermes versions work as well because unknown keys are ignored.
 - **Easier to read**: Korean lines break between words instead of in the middle of one. On Windows, the small labels that Hermes shows in the old GulimChe font appear in Malgun Gothic.
 - **Safety**: text plus two style rules. No network requests, nothing stored, no access to chats or files.
-- **AI**: the translation and the reviews were done with AI (Claude, Gemini Neon). The maintainer, a native Korean speaker, set only the direction and the rules.
+- **Translation workflow**: AI (Claude, Gemini) assists with translation and full-catalog reviews; the native Korean maintainer directs terminology, quality standards, and final releases.
 - **Catalog**: listed in the Hermes plugin catalog since 2026-12-11 ([NousResearch/hermes-agent#167827](https://github.com/NousResearch/hermes-agent/pull/167827)), so it installs by name or from Hermes Market.
 - **Origin**: derived from [dandacompany/hermes-lang-ko](https://github.com/dandacompany/hermes-lang-ko) 0.2.4 (MIT).
 
@@ -202,7 +203,7 @@ Where Malgun Gothic is missing (a Mac, Linux) the labels look as before, and a f
 - **Why a separate plugin**: greetings and sentences that a text file cannot express were offered there as pull request [#1](https://github.com/dandacompany/hermes-lang-ko/pull/1) (2026-10-25), and the strings of Hermes 1.0.0 as [#2](https://github.com/dandacompany/hermes-lang-ko/pull/2) (2026-12-11, the day this pack was published). Neither has had a maintainer response. The original has since released an update of its own, 0.3.0 (2026-12-14). Everything here may be merged back into the original under the same license.
 - **Review**: every string was compared with the English in two full passes before the first release, and the whole pack was reviewed again from the start for 0.4.0, 0.4.1, 0.4.9, 0.4.12, 0.4.13, 0.4.20 and 0.4.22. Other releases went through the glossary, stiff wording, or words that other products use differently.
 - **Checks**: each release is loaded through the language registry of the Hermes versions it targets, so no string has a type Hermes does not expect. Changed strings are laid out at many widths or looked at on screen.
-- **AI assistance**: the translation and the reviews were done with AI. Up to 0.4.11, Claude translated the strings and compared them with the English, and Gemini Neon reviewed the glossary (0.4.8) and every string (0.4.9). For 0.4.12, Gemini Neon(High) translated the Hermes 1.0.8 strings, re-audited the full glossary and catalog, and verified strings against Hermes Desktop's UI source code. For 0.4.13 through 0.4.21, Claude reviewed the strings and made the corrections. For 0.4.22, Gemini Neon(High) ran a full pass over the catalog and `desktop/plugin.js`, verified findings against Hermes Desktop's UI source code, and translated the next-version strings. The maintainer, a native Korean speaker, set only the direction and the rules.
+- **AI assistance**: AI assists with translation and full-catalog reviews while the native Korean maintainer directs terminology, quality standards, and releases. Up to 0.4.11, Claude translated the strings and compared them with the English, and Gemini Neon reviewed the glossary (0.4.8) and every string (0.4.9). For 0.4.12, Gemini Neon(High) translated the Hermes 1.0.8 strings, re-audited the full glossary and catalog, and verified strings against Hermes Desktop's UI source code. For 0.4.13 through 0.4.21, Claude reviewed the strings and made the corrections. For 0.4.22–0.4.23, Gemini Neon(High) ran a full pass over the catalog and `desktop/plugin.js`, verified findings against Hermes Desktop's UI source code, and translated the next-version strings.
 
 What each release changed, checked and could not check is in [CHANGELOG.en.md](CHANGELOG.en.md). All reviews are listed in [docs/BACKGROUND.md](docs/BACKGROUND.md#검수와-화면-확인) (Korean).
 

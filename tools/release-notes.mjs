@@ -34,9 +34,10 @@ export function releaseNotes(version) {
     (_, target) => `](${new URL(target, `${REPOSITORY}/blob/v${version}/`)})`);
   const [changed, checked] = fullLinks(korean[at].body).split(/\n\n(?=\*\*확인한 것\*\*\n)/);
   const before = korean[at + 1]?.version;
+  const checkedTitle = checked?.includes('**확인하지 못한 것**') ? '확인한 것과 확인하지 못한 것' : '확인 내역';
   return [
     changed,
-    checked && fold('확인한 것과 확인하지 못한 것', checked),
+    checked && fold(checkedTitle, checked),
     fold('English', `${fullLinks(english.body)}\n\nThe pack is installed and updated inside Hermes: [install](${REPOSITORY}/blob/main/README.en.md#install), [update](${REPOSITORY}/blob/main/README.en.md#update-and-remove). The "Source code" files below are not needed.`),
     `**설치와 업데이트는 Hermes 안에서 합니다.** 아래의 "Source code" 파일은 받지 않아도 됩니다. 방법: [설치](${REPOSITORY}#설치) · [업데이트](${REPOSITORY}#업데이트는-어떻게-하나요)`,
     before && `[바뀐 파일 보기(${before} → ${version})](${REPOSITORY}/compare/v${before}...v${version})`

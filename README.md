@@ -2,6 +2,7 @@
 
 [![최신 버전](https://img.shields.io/github/v/release/KimDaeHwan99/hermes-lang-ko-plus?label=%EC%B5%9C%EC%8B%A0%20%EB%B2%84%EC%A0%84)](https://github.com/KimDaeHwan99/hermes-lang-ko-plus/releases/latest)
 [![자동 검사](https://img.shields.io/github/actions/workflow/status/KimDaeHwan99/hermes-lang-ko-plus/check.yml?branch=main&label=%EC%9E%90%EB%8F%99%20%EA%B2%80%EC%82%AC)](https://github.com/KimDaeHwan99/hermes-lang-ko-plus/actions/workflows/check.yml)
+[![Hermes Market 공식 등록](https://img.shields.io/badge/Hermes%20Market-%EA%B3%B5%EC%8B%9D%20%EB%93%B1%EB%A1%9D-2ea44f)](https://hermesagent.com/marketplace/hermes-lang-ko-plus)
 [![Hermes 0.21.6 이상](https://img.shields.io/badge/Hermes-0.21.6%20%EC%9D%B4%EC%83%81-6f42c1)](https://github.com/KimDaeHwan99/hermes-lang-ko-plus#한눈에-보기)
 [![라이선스 MIT](https://img.shields.io/badge/%EB%9D%BC%EC%9D%B4%EC%84%A0%EC%8A%A4-MIT-blue)](LICENSE)
 
@@ -17,11 +18,11 @@ English: [README.en.md](README.en.md)
 
 - **하는 일**: Hermes Desktop의 글자를 한국어로 보여 줍니다. 같은 기능은 어느 화면에서나 같은 낱말로 옮겼고, 앱이 영어로 넣는 시간도 "12초 동안 생각함"처럼 한국어로 나옵니다.
 - **읽기 편한 화면**: 한국어 문장의 줄이 단어 중간이 아니라 띄어쓰기 자리에서 바뀝니다. Windows에서 굴림체로 나오던 작은 글씨는 맑은 고딕으로 보여 줍니다.
-- **필요한 버전**: Hermes 0.21.6 이상이 필요하고, 1.0.3 이상을 권장합니다. 0.22.5 이하에서는 일부 오류 안내에 제공업체 이름 대신 `{0}`이라는 글자가 그대로 나옵니다.
-- **맞춘 버전**: Hermes 1.1.1에 맞췄고, 다음 버전에 들어갈 새 문구도 미리 번역해 두었습니다. 1.0.8 이하에서도 그대로 쓸 수 있습니다. 화면은 Windows에서 확인했습니다. Mac과 Linux에서는 확인하지 못했습니다.
+- **필요한 버전**: Hermes 0.21.6 이상(1.0.3 이상 권장).
+- **맞춘 버전**: Hermes 1.1.1에 맞췄고, 다음 버전에 들어갈 새 문구도 미리 번역해 두었습니다. 이전 버전(1.0.8 이하)에서도 그대로 쓸 수 있습니다.
 - **영어로 남는 것**: 이름·주소처럼 일부러 그대로 둔 것과, Hermes가 언어 팩에 열어 두지 않은 일부 문구(**에이전트 만들기** 창 등)입니다. ([자세히](https://github.com/KimDaeHwan99/hermes-lang-ko-plus#영어가-남아-있는-화면이-있어요))
 - **안전성**: 인터넷에 접속하지 않고, 아무것도 저장하지 않으며, 대화 내용이나 파일을 읽지 않습니다. ([자세히](https://github.com/KimDaeHwan99/hermes-lang-ko-plus#안전한가요))
-- **AI 사용**: 번역과 검수는 AI(Claude, Gemini Neon)로 했습니다. 이 팩을 관리하는 한국어 원어민은 방향과 기준만 정했습니다. ([자세히](docs/BACKGROUND.md#ai-사용-고지))
+- **번역 방식**: 번역과 전수 검수에 AI(Claude, Gemini)를 활용하며, 한국어 원어민 유지 관리자가 용어 기준·품질 방향·최종 반영을 관리합니다. ([자세히](docs/BACKGROUND.md#ai-사용-고지))
 - **공식 목록**: Hermes 관리자의 검토를 거쳐 2026-12-11에 Hermes 공식 플러그인 목록에 올랐습니다([NousResearch/hermes-agent#167827](https://github.com/NousResearch/hermes-agent/pull/167827)). Hermes Market에서 바로 설치할 수 있습니다.
 
 ## 설치

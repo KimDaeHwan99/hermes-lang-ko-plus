@@ -1,0 +1,11 @@
+# GitHub Actions 버전을 매달 확인해 최신 버전으로 업데이트하는 PR을 자동으로 올립니다.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    commit-message:
+      prefix: "ci"
+    labels:
+      - "dependencies"
