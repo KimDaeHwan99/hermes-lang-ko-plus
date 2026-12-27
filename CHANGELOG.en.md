@@ -4,6 +4,47 @@ Changes to hermes-lang-ko-plus by version, newest first. Installation and usage 
 
 한국어: [CHANGELOG.md](CHANGELOG.md)
 
+## 0.4.22 (2026-12-27)
+
+Matched to Hermes 1.1.1 and audited the entire catalog (7,827 strings) and `desktop/plugin.js` (118 entries): 56 existing strings are corrected (53 in the YAML, 3 in `desktop/plugin.js`) for literal wording, context mismatches and terminology consistency. 42 new strings and 2 changed strings of the next Hermes version are also translated ahead of its release. The audit and translations were done with AI (Gemini Neon High).
+
+**Changed**
+
+- **Background artwork heading in Settings and first-run setup (1)**: `redesign.firstTime.splash.theme.artwork.title` ("Make it beautiful") changed from "아름답게 꾸미기" to "배경 그림" to match the pack's existing wording for background artwork.
+- **8 strings that did not match the real UI context or behavior**:
+  - `boot.failure.webappDescription` now names the computer running Hermes instead of "이 컴퓨터" (this computer), which is wrong when opened from a phone or another device.
+  - `settings.gateway.userDevice.description` removes the singular demonstrative "이" to match the plural "remote and Cloud agents".
+  - `connectorsPage.tools.offTitle` and `offBody` say "연결" (connection) instead of "서버" (server), as they appear for hosted apps as well as MCP servers.
+  - `connectorsPage.accounts.removeTitle` now formats the app and account label as `{0}({1}) 계정을 제거할까요?`.
+  - `redesign.cloudMachines.disconnectConfirmDesc` and `disconnectHandSavedDesc` now match the page's label `'현재 컴퓨터'` instead of "로컬 컴퓨터".
+  - `assistant.thread.work.checking` changed from "진행 중" to "확인 중".
+- **9 strings aligned with the glossary, tone and retired-word rules**:
+  - `cron.promptPlaceholder` changed from casual speech ("보내줘…") to polite form ("보내 주세요…").
+  - `notifications.native.inputBody` changed from "응답" (AI reply) to "답변" (user answer).
+  - `desktop.steerAttachmentsIgnoredBody` removes the English parenthetical "(steer)" and replaces "턴" with "현재 응답".
+  - `redesign.agentSettingsEditor.generalPage.deleteDescription` uses "삭제합니다" (Delete) instead of "제거합니다" (Remove).
+  - Three remaining inflections of the retired verb "마치-" (`settings.toolsets.terminalBackend.needsSetupConfirmDescription*`, `updates.applyingBodyAppInstaller`) changed to "완료할"/"완료합니다", and `tests/terms.test.mjs` now guards those forms too.
+  - `redesign.lightSetup.returnHelp` uses "Nous Portal" to match its sibling string, and `settings.appearance.themeProfileNote` adds the noun "에이전트" after `{0}`.
+- **38 strings polished for natural Korean wording and punctuation (35 in YAML, 3 in `desktop/plugin.js`)**:
+  - Unified four step-failure labels (`assistant.tool.failed*`, `recovered*`) to the pack's `단계 {0}개` word order, and refined `redesign.lightSetup.gateway` ("Hermes 연결 URL"), `redesign.firstTime.held.title`, `redesign.agentOverview.whoItIs`, `settings.notifications.kinds.approval.description`, and `settings.billing.plan.cannotChange`/`notScheduleable`.
+  - Updated `desktop/plugin.js`: `connectorsPage.tools.conflictBody` ("다른 사람이"), `settings.backup.pitchPoints[1]`, and removed the trailing full stop from `commandCenter.pets.toggleFailed`.
+  - Polished 25 additional strings (`assistant.tool.memoryWriteNoted`, `delegateDone`, diff wording `변경 내용`, `첨부 항목`, `설치 정보`, `전달할`, `비상`, trailing full stops on three single-sentence toasts, and consistent quoting).
+- **42 new strings and 2 changed strings of the next Hermes version (`03425d7`)**:
+  - Translated the pending memory review dialog (34), file edit approval (2), incompatible saved-state boot recovery (3), image attachment limit (1), non-UTF-8 file preview notice (1), and desktop plugin half update failure (1).
+  - Updated the two usage statistics disclosures (`redesign.usageStats.dialog.sending`, `sharedMetrics.collectedNames`) with the feature-tests notice added on `main`.
+
+**Checked**
+
+- Verified every changed string and all 42 new / 2 changed next-version strings against the actual UI code (`.tsx`/`.ts`) of Hermes 1.1.1 and development `main` (`03425d7`).
+- `node --test` (all 57 tests pass), `node tools/check.mjs`, `node tools/nbsp.mjs --check`, `node tools/invisible.mjs --check`, `node tools/new-strings.mjs compare` (nothing left to handle) and `hermes plugins validate .` (security scan `safe`) all pass.
+- Loaded through the language registration code of Hermes 1.1.1 and `main` (`03425d7`) with 0 wrong entries (7,778 shown in Korean in 1.1.1; 7,820 in `main`).
+
+**Not checked**
+
+- None of the modified or next-version strings were visually inspected in a running Hermes Desktop window or web app; they were verified in source code and via automated checks only.
+- Next-version strings and screens may still change before the next Hermes release.
+- Nothing was run on a Mac or on Linux.
+
 ## 0.4.21 (2026-12-25)
 
 Matched to Hermes 1.1.0. The 79 new strings that 1.1.0 still showed in English are translated, and 15 strings are corrected that were wrong or sounded unnatural. 55 strings of the next Hermes version are translated ahead of its release. In Hermes 1.0.8 and earlier only 18 strings look different: those 15, and 3 whose English changes in the next version. The translation and the review were done with AI (Claude).

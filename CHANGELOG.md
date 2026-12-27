@@ -4,6 +4,47 @@ hermes-lang-ko-plus의 버전별 변경 기록입니다. 최신 버전이 맨 �
 
 English: [CHANGELOG.en.md](CHANGELOG.en.md)
 
+## 0.4.22 (2026-12-27)
+
+Hermes 1.1.1에 맞추고 번역 파일 전체(7,827개)와 화면용 스크립트(118개)를 전수 검수해, 부자연스러운 직역과 맥락·용어 불일치 문구 56개(번역 파일 53개, 스크립트 3개)를 고쳤습니다. 다음 Hermes 버전에 들어갈 새 문구 42개와 영어 원문이 바뀐 문구 2개도 미리 반영했습니다. 전수 검수와 번역은 AI(Gemini Neon High)로 했습니다.
+
+**바뀐 것**
+
+- **설정 → 화면과 초기 설정의 배경 그림 제목 수정(1개)**: 설정 화면과 초기 설정 스플래시에서 함께 쓰이는 `redesign.firstTime.splash.theme.artwork.title`의 "아름답게 꾸미기"를 팩의 기존 용어에 맞춰 "배경 그림"으로 바꿨습니다.
+- **실제 동작·화면 맥락과 어긋나던 문구 8개**:
+  - 브라우저 웹 화면 로그인 안내(`boot.failure.webappDescription`)의 "이 컴퓨터"를 "Hermes를 실행 중인 컴퓨터"로 바꿨습니다.
+  - 원격·클라우드 에이전트 기기 사용 허용 설명(`settings.gateway.userDevice.description`)에서 복수형 원문과 맞지 않던 "이"를 뺐습니다.
+  - 호스팅 앱과 MCP 서버가 함께 쓰는 꺼짐 안내 2개(`connectorsPage.tools.offTitle`, `offBody`)의 "서버"를 "연결"로 바꿨습니다.
+  - 계정 제거 확인 창 제목(`connectorsPage.accounts.removeTitle`)을 `{0}({1}) 계정을 제거할까요?`로 고쳐 앱 이름과 계정명을 분명히 구분했습니다.
+  - 클라우드 컴퓨터 연결 해제 확인 창 2개(`redesign.cloudMachines.disconnectConfirmDesc`, `disconnectHandSavedDesc`)의 "로컬 컴퓨터"를 같은 화면의 라벨인 `'현재 컴퓨터'`로 맞췄습니다.
+  - 작업 행 상태(`assistant.thread.work.checking`)의 "진행 중"을 "확인 중"으로 바꿨습니다.
+- **용어·말투·퇴출어 규칙에 맞춘 문구 9개**:
+  - 루틴 예시 프롬프트(`cron.promptPlaceholder`)의 반말("보내줘…")을 "보내 주세요…"로 고쳤습니다.
+  - 사용자 입력 대기 알림(`notifications.native.inputBody`)의 "응답"을 "답변"으로 바꿨습니다.
+  - 지시 첨부 불가 안내(`desktop.steerAttachmentsIgnoredBody`)의 "지시(steer)"와 "턴"을 "지시"와 "현재 응답"으로 바꿨습니다.
+  - 에이전트 영구 삭제 설명(`redesign.agentSettingsEditor.generalPage.deleteDescription`)의 "제거합니다"를 "삭제합니다"로 바꿨습니다.
+  - `RETIRED` 규칙을 피해 남아 있던 "마칠"·"마칩니다" 3개(`settings.toolsets.terminalBackend.needsSetupConfirmDescription*`, `updates.applyingBodyAppInstaller`)를 "완료할"·"완료합니다"로 바꾸고, `tests/terms.test.mjs`의 정규식도 보강했습니다.
+  - Hermes Light 설정 안내(`redesign.lightSetup.returnHelp`)의 "포털"을 형제 문구와 같은 "Nous Portal"로 맞췄고, 에이전트별 테마 저장 안내(`settings.appearance.themeProfileNote`)에 "에이전트"를 덧붙였습니다.
+- **부자연스러운 직역·어순·표현을 다듬은 문구 38개(번역 파일 35개, 스크립트 3개)**:
+  - `{0}개 단계 실패` 등 4개를 `단계 {0}개 실패` 어순으로 통일하고, `컴퓨터 URL` → `Hermes 연결 URL`, `제가 할 수 있습니다` → `바로 도와드릴 수 있습니다`, `어떤 에이전트인지` → `에이전트 기본 정보`, `명령이 승인 또는 거부를 기다리고 있습니다.` → `승인이나 거부를 기다리는 명령이 있습니다.`, `여기서는 이 변경을…` 2개를 자연스러운 한국어로 고쳤습니다.
+  - `desktop/plugin.js`에서 커넥터 동시 편집 충돌의 "상대방이"를 "다른 사람이"로, 백업 안내의 "같은 에이전트와 지난 기록을 이어서 대화할 수 있습니다"를 "같은 에이전트로 지난 대화를 이어갈 수 있습니다"로, 펫 켜기/끄기 실패 알림의 끝 마침표를 뺐습니다.
+  - 그 밖에 `메모리 저장 시도함` → `메모리 업데이트 시도함`, `끝남` → `완료`, diff 문구 3개의 `변경 사항` → `변경 내용`, `칩` → `첨부 항목`, `설치 명세` → `설치 정보`, `전송할` → `전달할`, `상승` → `비상`, 단독 한 문장 토스트 3개의 끝 마침표 제거 등 25개를 다듬었습니다.
+- **다음 Hermes 버전(`03425d7`)의 새 문구 42개와 원문 변경 2개**:
+  - 대기 중인 메모리 변경 검토 창(34개), 파일 편집 승인(2개), 저장 데이터 호환 실패 복구 안내(3개), 이미지 첨부 개수 제한(1개), 비 UTF-8 파일 미리보기(1개), 플러그인 데스크톱 구성 요소 업데이트 실패(1개)를 미리 번역했습니다.
+  - 사용 통계 고지 2개(`redesign.usageStats.dialog.sending`, `sharedMetrics.collectedNames`)에 다음 버전의 기능 테스트(비교를 위해 새 설치 환경에 일부 새 기능이 늦게 제공될 수 있음) 안내를 반영했습니다.
+
+**확인한 것**
+
+- 수정한 모든 문구와 다음 버전의 새 문구 42개·변경 문구 2개를 Hermes 1.1.1 및 개발 코드(`03425d7`)의 실제 화면 코드(`.tsx`/`.ts`)와 대조해 사용 위치와 인수를 확인했습니다.
+- `node --test`(57개 모두 통과), `node tools/check.mjs`, `node tools/nbsp.mjs --check`, `node tools/invisible.mjs --check`, `node tools/new-strings.mjs compare`(처리할 문구 없음), `hermes plugins validate .`(보안 검사 `safe`)를 모두 통과했습니다.
+- Hermes 1.1.1과 개발 코드(`03425d7`)의 실제 언어 등록 코드에 넣었을 때 형식이나 자리 표시자가 틀린 문구는 없었습니다(1.1.1에서 7,778개, 개발 코드에서 7,820개 등록, `wrong` 0개).
+
+**확인하지 못한 것**
+
+- 이번 버전의 수정 문구와 다음 버전용 새 문구는 실제 Hermes Desktop 창이나 웹 화면에 띄워 눈으로 확인하지 못했고, 코드와 자동 검사로만 확인했습니다.
+- 다음 버전이 정식으로 나오기 전에 문구나 화면이 또 바뀔 수 있습니다.
+- Mac과 Linux에서는 실행해 보지 않았습니다.
+
 ## 0.4.21 (2026-12-25)
 
 Hermes 1.1.0에 맞췄습니다. 1.1.0에서 영어로 나오던 새 문구 79개를 번역하고, 뜻이 틀리거나 어색하던 문구 15개를 고쳤습니다. 다음 Hermes 버전에 들어갈 새 문구 55개도 미리 번역했습니다. Hermes 1.0.8 이하에서는 문구 18개만 달라집니다(고친 15개와 다음 버전에서 영어가 바뀐 3개). 번역과 점검은 AI(Claude)로 했습니다.

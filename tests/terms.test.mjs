@@ -95,7 +95,7 @@ const RETIRED = [
   { word: /업데이트 가능/, use: '업데이트 있음 (Update available)' },
   { word: /업데이트 준비됨/, use: '업데이트 준비 완료 (Update ready)' },
   { word: /최신 상태(?:입니다|$)/m, use: '최신 버전 (up to date)' },
-  { word: /마치(?:기|면|려|지)|마쳤|마쳐|마친/, use: '완료, 마무리 (finish)' },
+  { word: /마치(?:기|면|려|지)|마칩니다|마쳤|마쳐|마친|마칠/, use: '완료, 마무리 (finish)' },
   { word: /수 없었습니다/, use: '하지 못했습니다 (could not)' },
   { word: /기다리는 중(?:…|\.{3}|$)/m, use: '대기 중 (a status label; a full sentence may say 기다리는 중입니다)' },
   { word: /시작하는 중(?:…|\.{3}|입니다|일 수|$)/m, use: '시작 중, 다시 시작 중 (Starting, Restarting)' },
@@ -313,7 +313,7 @@ const FEATURES = [
   {
     // Found in 0.4.18. The keys left out here ask the user something, or greet in a talking voice (intro).
     name: 'a reply of the agent is 응답, and only what the user answers is 답변',
-    keys: /^(?!assistant\.(approval|catalogInstall|clarify|mcpSetup)\.|firstRun\.|intro\.|profiles\.status\.needsInput$|sidebar\.row\.waitingForAnswer$|statusStack\.goalNeedsYou$|updates\.wait\.)/,
+    keys: /^(?!assistant\.(approval|catalogInstall|clarify|mcpSetup)\.|firstRun\.|intro\.|notifications\.native\.inputBody$|profiles\.status\.needsInput$|sidebar\.row\.waitingForAnswer$|statusStack\.goalNeedsYou$|updates\.wait\.)/,
     never: /답변/
   },
   {

@@ -465,7 +465,7 @@ const translations = {
   },
   commandCenter: {
     pets: {
-      toggleFailed: enabled => `펫을 ${enabled ? '켜지' : '끄지'} 못했습니다.`
+      toggleFailed: enabled => `펫을 ${enabled ? '켜지' : '끄지'} 못했습니다`
     }
   },
   composer: {
@@ -509,15 +509,15 @@ const translations = {
         const kept = '내 편집 내용은 화면에 그대로 있으며, 아무것도 저장되지 않았습니다.'
 
         if (theyOff > 0 && theyOn > 0) {
-          return `상대방이 내가 켜 둔 도구 ${theyOff}개를 끄고, 내가 끈 도구 ${theyOn}개를 켜 두었습니다. ${kept}`
+          return `다른 사람이 내가 켜 둔 도구 ${theyOff}개를 끄고, 내가 끈 도구 ${theyOn}개를 켜 두었습니다. ${kept}`
         }
 
         if (theyOff > 0) {
-          return `상대방이 내가 켜 둔 도구 ${theyOff}개를 껐습니다. ${kept}`
+          return `다른 사람이 내가 켜 둔 도구 ${theyOff}개를 껐습니다. ${kept}`
         }
 
         if (theyOn > 0) {
-          return `상대방이 내가 끈 도구 ${theyOn}개를 켜 두었습니다. ${kept}`
+          return `다른 사람이 내가 끈 도구 ${theyOn}개를 켜 두었습니다. ${kept}`
         }
 
         return kept
@@ -608,7 +608,7 @@ const translations = {
     backup: {
       pitchPoints: [
         '항상 실행: 컴퓨터가 절전 모드이거나 꺼져 있어도 에이전트가 계속 작업하고 응답하며 루틴을 실행합니다.',
-        '모바일 앱에서도 그대로: 휴대폰에서도 같은 에이전트와 지난 기록을 이어서 대화할 수 있습니다.',
+        '모바일 앱에서도 그대로: 휴대폰에서도 같은 에이전트로 지난 대화를 이어갈 수 있습니다.',
         '어디서나 같은 에이전트: 데스크톱, 웹, 모바일이 모두 한곳에 연결됩니다.',
         '지금 쓰는 에이전트는 그대로: 옮기지 않고 복사합니다.'
       ],
