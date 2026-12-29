@@ -4,6 +4,26 @@ Changes to hermes-lang-ko-plus by version, newest first. Installation and usage 
 
 한국어: [CHANGELOG.md](CHANGELOG.md)
 
+## 0.4.26 (2026-12-29)
+
+Attached byte/capacity units to numbers and placeholders across 7 strings, updated `statusStack.goalBlocked` to `목표 진행 불가` to match the Goal judge's semantics, and documented both rules in `docs/TRANSLATING.md`.
+
+**Changed**
+
+- **Byte/capacity unit spacing (7)**: attached units in `16KiB` (`agents.transcriptTruncated`), `16MB` (`commandCenter.generatePet.referenceImageTooLarge`), `512KB` (`commandCenter.maintenance.debugShareConfirmDesc`, `sendDiagnostics.privacyNotice`), `{1}MB` (`redesign.lightTools.offer`), `256MB` (`settings.config.attachmentSizeDesc`), and `32KB` (`settings.mcp.deepLinkErrorTooLarge`). This matches Korean orthography (allowing units directly after Arabic numerals), Korean UI conventions (Microsoft, Naver, Kakao, Toss), `docs/UPDATING.md` (`130MB`), and the other numeric symbol units in the pack (`%`, `ms`, `×`, `일`, `분`, `초`, `시간`, `턴`, `회`). Korean quantifier phrasing (`수백 MB`) and loanword noun units (`{0} 토큰`) remain spaced.
+- **Goal status label (1)**: changed `statusStack.goalBlocked` from `목표 차단됨` to `목표 진행 불가`. In Hermes (`hermes_cli/goals/manager.py`, `goal-display-state.ts`), `blocked` means the auxiliary judge ruled the goal unachievable as stated (`judged unachievable`), not blocked by an external policy or firewall. The wording pairs with `목표 진행 중` (`statusStack.goalActive`) and `미리보기 불가`.
+- **Translation rules (`docs/TRANSLATING.md`)**: added rules for numeric unit symbols and `목표 진행 불가`.
+
+**Checked**
+
+- Verified upstream Goal judge and badge logic (`hermes_cli/goals/manager.py`, `goal-display-state.ts`, `session-control-goal.tsx`) and English source strings.
+- All checks passed: `node --test` (58/58), `node tools/check.mjs` (0 missing against `v1.1.2` and `0ed9bc2`), `node tools/nbsp.mjs --check`, `node tools/invisible.mjs --check`, `node tools/new-strings.mjs compare` (nothing left), `node tools/upstream.mjs` (`Other values` 0/0, slash commands 0/55, `wrong` 0/0), and `hermes plugins validate .` (`safe`).
+
+**Not checked**
+
+- These edited strings were verified against upstream code, English source, the language registry, and automated tests rather than re-rendered on screen.
+- Not tested on macOS or Linux.
+
 ## 0.4.25 (2026-12-29)
 
 Korean LQA polish across line breaking, particles, terminology, punctuation, and natural Korean phrasing: updated 41 strings and 3 rules in `tools/nbsp.mjs`. Review and edits were done with AI (Gemini Neon High).

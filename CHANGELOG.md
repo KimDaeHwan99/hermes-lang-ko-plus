@@ -4,6 +4,26 @@ hermes-lang-ko-plus의 버전별 변경 기록입니다. 최신 버전이 맨 �
 
 English: [CHANGELOG.en.md](CHANGELOG.en.md)
 
+## 0.4.26 (2026-12-29)
+
+용량 단위 표기 7곳을 숫자·자리 표시자에 붙여 쓰고, Goal 기능의 판정 의미에 맞춰 `statusStack.goalBlocked`를 `목표 진행 불가`로 고쳤으며, 관련 표기 규칙을 `docs/TRANSLATING.md`에 정리했습니다.
+
+**바뀐 것**
+
+- **용량 단위 붙여쓰기(7곳)**: `16KiB`(`agents.transcriptTruncated`), `16MB`(`commandCenter.generatePet.referenceImageTooLarge`), `512KB`(`commandCenter.maintenance.debugShareConfirmDesc`, `sendDiagnostics.privacyNotice`), `{1}MB`(`redesign.lightTools.offer`), `256MB`(`settings.config.attachmentSizeDesc`), `32KB`(`settings.mcp.deepLinkErrorTooLarge`). 한글 맞춤법 제43항(아라비아 숫자 뒤 단위 붙여쓰기 허용), Microsoft·네이버·카카오·토스의 한국어 UI 관례, 이 팩의 다른 기호 단위(`%`, `ms`, `×`, `일`, `분`, `초`, `시간`, `턴`, `회`) 및 `docs/UPDATING.md`(`130MB`)와 맞췄습니다. 한글 수량 표현 뒤(`수백 MB`)와 일반 명사 단위(`{0} 토큰`)는 띄어쓰기를 유지합니다.
+- **Goal 상태 문구 개선(1곳)**: `statusStack.goalBlocked`를 `목표 차단됨`에서 `목표 진행 불가`로 바꿨습니다. Hermes의 Goal 판정 코드(`hermes_cli/goals/manager.py`, `goal-display-state.ts`)에서 `blocked`는 외부 정책·보안 차단이 아니라 목표를 달성할 수 없다고 판정(`judged unachievable`)해 멈춘 상태입니다. `목표 진행 중`(`statusStack.goalActive`)·`미리보기 불가`와 어조와 띄어쓰기를 맞췄습니다.
+- **번역 규칙 문서(`docs/TRANSLATING.md`)**: 단위 표기 규칙과 `목표 진행 불가` 말투 규칙을 추가했습니다.
+
+**확인한 것**
+
+- Hermes 원본의 Goal 판정·표시 코드(`hermes_cli/goals/manager.py`, `goal-display-state.ts`, `session-control-goal.tsx`)와 영어 원문을 확인했습니다.
+- `node --test`(58개 모두 통과), `node tools/check.mjs`(`v1.1.2` 및 `0ed9bc2` 누락 0건), `node tools/nbsp.mjs --check`, `node tools/invisible.mjs --check`, `node tools/new-strings.mjs compare`(처리할 문구 없음), `node tools/upstream.mjs`(`Other values` 0/0, 슬래시 명령 누락 0/55, `wrong` 0/0), `hermes plugins validate .`(보안 검사 `safe`)를 모두 통과했습니다.
+
+**확인하지 못한 것**
+
+- 수정한 문구는 이번에 별도로 화면에 띄워 보지 않고 원문·화면 코드·언어 등록 코드·자동 검사로 확인했습니다.
+- Mac과 Linux에서는 실행해 보지 않았습니다.
+
 ## 0.4.25 (2026-12-29)
 
 한국어 사용자 입장에서 어색한 문장, 조사, 용어·문장 부호 불일치, 줄 바꿈 규칙을 점검해 번역문 41개와 `tools/nbsp.mjs` 줄 바꿈 규칙 3곳을 개선했습니다. 검수와 수정은 AI(Gemini Neon High)로 했습니다.
