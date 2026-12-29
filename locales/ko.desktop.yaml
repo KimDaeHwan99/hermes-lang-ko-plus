@@ -7620,7 +7620,7 @@
 "statusStack.dismiss": "닫기"
 "statusStack.exit": "종료 코드 {0}"
 "statusStack.goalActive": "목표 진행 중"
-"statusStack.goalBlocked": "목표 진행 불가"
+"statusStack.goalBlocked": "목표 진행불가"
 "statusStack.goalDone": "목표 완료"
 "statusStack.goalNeedsYou": "목표에 답변 필요"
 "statusStack.goalPaused": "목표 일시 중지됨"

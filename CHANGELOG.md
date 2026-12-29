@@ -4,6 +4,24 @@ hermes-lang-ko-plus의 버전별 변경 기록입니다. 최신 버전이 맨 �
 
 English: [CHANGELOG.en.md](CHANGELOG.en.md)
 
+## 0.4.27 (2026-12-29)
+
+`statusStack.goalBlocked`와 `docs/TRANSLATING.md`의 표기를 `목표 진행 불가`에서 `목표 진행불가`로 붙여 썼습니다.
+
+**바뀐 것**
+
+- `statusStack.goalBlocked`: `목표 진행 불가` → `목표 진행불가`
+- `docs/TRANSLATING.md`: 말투 표의 `목표 진행 불가` → `목표 진행불가`
+
+**확인한 것**
+
+- `node --test`(58개 모두 통과), `node tools/check.mjs`(`v1.1.2` 및 `0ed9bc2` 누락 0건), `node tools/nbsp.mjs --check`, `node tools/invisible.mjs --check`, `node tools/new-strings.mjs compare`(처리할 문구 없음), `node tools/upstream.mjs`(`Other values` 0/0, 슬래시 명령 누락 0/55, `wrong` 0/0), `hermes plugins validate .`(보안 검사 `safe`)를 모두 통과했습니다.
+
+**확인하지 못한 것**
+
+- 수정한 문구는 이번에 별도로 화면에 띄워 보지 않고 원문·언어 등록 코드·자동 검사로 확인했습니다.
+- Mac과 Linux에서는 실행해 보지 않았습니다.
+
 ## 0.4.26 (2026-12-29)
 
 용량 단위 표기 7곳을 숫자·자리 표시자에 붙여 쓰고, Goal 기능의 판정 의미에 맞춰 `statusStack.goalBlocked`를 `목표 진행 불가`로 고쳤으며, 관련 표기 규칙을 `docs/TRANSLATING.md`에 정리했습니다.

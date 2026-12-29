@@ -66,6 +66,9 @@ Hermes가 새 인터페이스의 작은 글씨(상태 표시줄, 이름표, 짧�
 
 아래에서 **웹 화면**은 브라우저에서 여는 Hermes(`hermes webapp`, 앱과 같은 화면 코드), **앱 창**은 Hermes Desktop의 창입니다. 버전마다 확인한 것과 확인하지 못한 것은 [CHANGELOG.md](../CHANGELOG.md)에 자세히 적었습니다.
 
+- **0.4.27**
+  - 검수: `statusStack.goalBlocked`와 `docs/TRANSLATING.md`의 표기를 `목표 진행 불가` → `목표 진행불가`로 붙여 씀
+  - 화면: 별도 화면 확인 없이 원문·언어 등록 코드·자동 검사로 검증
 - **0.4.26**
   - 검수: 용량 단위 7곳(`16KiB`, `16MB`, `512KB`, `{1}MB`, `256MB`, `32KB`)을 숫자·자리 표시자에 붙여 쓰고, Hermes Goal 판정 코드(`hermes_cli/goals/manager.py`, `goal-display-state.ts`)를 확인해 `statusStack.goalBlocked`를 `목표 차단됨` → `목표 진행 불가`로 수정. 관련 규칙을 `docs/TRANSLATING.md`에 추가
   - 화면: 별도 화면 확인 없이 원본 코드·원문·언어 등록 코드·자동 검사로 검증

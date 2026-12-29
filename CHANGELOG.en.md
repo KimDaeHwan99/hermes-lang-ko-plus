@@ -4,6 +4,24 @@ Changes to hermes-lang-ko-plus by version, newest first. Installation and usage 
 
 한국어: [CHANGELOG.md](CHANGELOG.md)
 
+## 0.4.27 (2026-12-29)
+
+Closed the space in `statusStack.goalBlocked` and `docs/TRANSLATING.md` (`목표 진행 불가` → `목표 진행불가`).
+
+**Changed**
+
+- `statusStack.goalBlocked`: `목표 진행 불가` → `목표 진행불가`
+- `docs/TRANSLATING.md`: updated `목표 진행 불가` → `목표 진행불가` in the tone table.
+
+**Checked**
+
+- All checks passed: `node --test` (58/58), `node tools/check.mjs` (0 missing against `v1.1.2` and `0ed9bc2`), `node tools/nbsp.mjs --check`, `node tools/invisible.mjs --check`, `node tools/new-strings.mjs compare` (nothing left), `node tools/upstream.mjs` (`Other values` 0/0, slash commands 0/55, `wrong` 0/0), and `hermes plugins validate .` (`safe`).
+
+**Not checked**
+
+- This edited string was verified against the English source, the language registry, and automated tests rather than re-rendered on screen.
+- Not tested on macOS or Linux.
+
 ## 0.4.26 (2026-12-29)
 
 Attached byte/capacity units to numbers and placeholders across 7 strings, updated `statusStack.goalBlocked` to `목표 진행 불가` to match the Goal judge's semantics, and documented both rules in `docs/TRANSLATING.md`.
