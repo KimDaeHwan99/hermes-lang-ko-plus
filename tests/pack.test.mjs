@@ -158,11 +158,14 @@ test('line breaks: words that cannot start a line are tied to the word before th
     '지원하는 것은 {0} 사용 중일 때와 같습니다': '지원하는_것은 {0} 사용_중일_때와 같습니다',
     '로그인 시 시작 안 함': '로그인_시 시작 안_함',
     '최대 512 KB': '최대 512_KB',
-    '최근 메시지 수를 셉니다': '최근 메시지_수를 셉니다'
+    '최근 메시지 수를 셉니다': '최근 메시지_수를 셉니다',
+    '마지막 입력: {0} 전.': '마지막 입력: {0}_전.',
+    '에이전트 {0}개 더': '에이전트 {0}개_더',
+    '호출당 약 {0} 토큰(약 5분)': '호출당 약_{0} 토큰(약_5분)'
   };
   for (const [before, after] of Object.entries(tied)) assert.equal(bind(before).replaceAll('\u00a0', '_'), after);
   // Words that only begin like one of them.
-  for (const free of ['계산할 수식', '새 중단점', 'GPU에서 전부 실행', '다음 시도', '두 번호', '오류 등록', '직접 수정', '모두 수락']) assert.equal(bind(free), free);
+  for (const free of ['계산할 수식', '새 중단점', 'GPU에서 전부 실행', '다음 시도', '두 번호', '오류 등록', '직접 수정', '모두 수락', '계약 1건', '요약 3줄', '설명 더']) assert.equal(bind(free), free);
 });
 
 test('line breaks: shortcut names keep normal spaces, because their search box matches the typed phrase as a whole', () => {

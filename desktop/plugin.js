@@ -282,7 +282,7 @@ const koreanWait = wait => {
   const text = asText(wait).trim()
   if (text === 'a few seconds') return '몇 초'
   const [, count, unit] = /^about (an?|\d+) (minute|hour)s?$/.exec(text) ?? []
-  return unit ? `약 ${Number(count) || 1}${unit === 'hour' ? '시간' : '분'}` : text
+  return unit ? `약 ${Number(count) || 1}${unit === 'hour' ? '시간' : '분'}` : text
 }
 
 /** English words that Hermes puts into a sentence by itself. */
@@ -623,13 +623,13 @@ const translations = {
         rateLimited: {
           message: mins =>
             mins > 0
-              ? `🟡 지금 결제 요청이 너무 많습니다(약 ${mins}분 후 다시 시도하세요). 결제 실패가 아닙니다.`
+              ? `🟡 지금 결제 요청이 너무 많습니다(약 ${mins}분 후 다시 시도하세요). 결제 실패가 아닙니다.`
               : '🟡 지금 결제 요청이 너무 많습니다. 결제 실패가 아닙니다.'
         },
         stripeUnavailable: {
           message: mins =>
             mins > 0
-              ? `Stripe에 문제가 있습니다 — 약 ${mins}분 후 다시 시도하세요.`
+              ? `Stripe에 문제가 있습니다 — 약 ${mins}분 후 다시 시도하세요.`
               : 'Stripe에 문제가 있습니다 — 잠시 후 다시 시도하세요.'
         }
       },

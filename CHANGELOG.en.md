@@ -4,6 +4,35 @@ Changes to hermes-lang-ko-plus by version, newest first. Installation and usage 
 
 한국어: [CHANGELOG.md](CHANGELOG.md)
 
+## 0.4.25 (2026-12-29)
+
+Korean LQA polish across line breaking, particles, terminology, punctuation, and natural Korean phrasing: updated 41 strings and 3 rules in `tools/nbsp.mjs`. Review and edits were done with AI (Gemini Neon High).
+
+**Changed**
+
+- **Line breaking (`tools/nbsp.mjs`) and byte-unit spacing**:
+  - Added no-break-space rules for `{0} 전`, quantity + `더` (e.g. `에이전트 {0}개 더`), and `약` before a number or placeholder (`약 5분`, `약 {0} 토큰`).
+  - Unified 6 tight byte units (`16MB`, `512KB`, `256MB`, `32KB`, `{1}MB`) to spaced form (`16 MB`, `512 KB`, `256 MB`, `32 KB`, `{1} MB`) to match `agents.transcriptTruncated` (`16 KiB`) and `tools/nbsp.mjs`.
+- **Particle fix (1)**: changed `` `hermes config edit`로 `` to `` `hermes config edit`으로 `` in `promptNotices.desktopCommands.configFooter`.
+- **Terminology, tone, punctuation & accuracy (11)**:
+  - `settings.model.moaEnabled`: `사용` → `켜짐`.
+  - `assistant.mcpSetup.reloadFailed`: `다음 대화에 적용됩니다.` → `새 대화부터 적용됩니다.`
+  - `statusStack.goalBlocked`: `목표 진행 불가` → `목표 차단됨` to match sibling `statusStack.goal*` status labels.
+  - Removed trailing periods from 5 single-sentence toasts/errors (`settings.appearance.pet.turnOffFailed`, `turnOnFailed`, `commandCenter.pets.adoptFailed`, `commandCenter.gatewayRestartFailed`, `redesign.routines.deleted`).
+  - Tightened `settings.backup.undoneHelp` to match the English meaning accurately; clarified `settings.billing.state.autoRefill.distinctCardCaption`; unified `/btw` wording (`곁가지 질문` → `보조 질문`).
+- **Long-sentence splitting & natural phrasing (25, incl. 2 byte-unit keys)**:
+  - Split 5 overly long run-on sentences (120–148 chars) in diagnostics, voice-mode, and relay-link descriptions and simplified `음성 계층에` → `음성에`.
+  - Replaced stiff translationese (`~하기 위해`, `~에 대해`, `~을 통해`) across 17 strings and tightened 4 recently added strings (`assistant.approval.alreadyAnswered`, `permanentUnconfirmed`, `assistant.clarify.alreadyClosed`, `settings.gateway.webAccess.lanMoved`).
+
+**Checked**
+
+- All checks passed: `node --test` (58/58, including new line-break tests), `node tools/check.mjs` (0 missing against `v1.1.2` and `0ed9bc2`), `node tools/nbsp.mjs --check`, `node tools/invisible.mjs --check`, `node tools/new-strings.mjs compare` (nothing left), `node tools/upstream.mjs` (`Other values` 0/0, slash commands 0/55, `wrong` 0/0), and `hermes plugins validate .` (`safe`).
+
+**Not checked**
+
+- These edited conditional and next-version (`0ed9bc2`) strings were verified against English source, UI code, the language registry, and automated tests rather than re-rendered on screen.
+- Not tested on macOS or Linux.
+
 ## 0.4.24 (2026-12-29)
 
 Matched to Hermes 1.1.2: translated 34 new strings from v1.1.2 and 55 new strings from the next Hermes version (`0ed9bc2`; 54 in YAML, 1 in `desktop/plugin.js`), and reviewed 5 strings whose English changed (updating 3). Translation and review were done with AI (Gemini Neon High).

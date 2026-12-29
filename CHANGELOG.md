@@ -4,6 +4,37 @@ hermes-lang-ko-plus의 버전별 변경 기록입니다. 최신 버전이 맨 �
 
 English: [CHANGELOG.en.md](CHANGELOG.en.md)
 
+## 0.4.25 (2026-12-29)
+
+한국어 사용자 입장에서 어색한 문장, 조사, 용어·문장 부호 불일치, 줄 바꿈 규칙을 점검해 번역문 41개와 `tools/nbsp.mjs` 줄 바꿈 규칙 3곳을 개선했습니다. 검수와 수정은 AI(Gemini Neon High)로 했습니다.
+
+**바뀐 것**
+
+- **줄 바꿈 규칙(`tools/nbsp.mjs`) 및 용량 단위 띄어쓰기 통일**:
+  - `tools/nbsp.mjs`에 `{0} 전`, 수량 뒤 `더`(`에이전트 {0}개 더` 등), 숫자·자리 표시자 앞 `약`(`약 5분`, `약 {0} 토큰` 등)에 줄이 바뀌지 않는 공백(U+00A0)을 넣는 규칙을 추가했습니다.
+  - 붙어 있던 용량 단위 6개(`16MB`·`512KB`·`256MB`·`32KB`·`{1}MB`)를 `16 MB`·`512 KB`·`256 MB`·`32 KB`·`{1} MB`로 띄어 `agents.transcriptTruncated`(`16 KiB`) 및 `tools/nbsp.mjs` 규칙과 맞췄습니다.
+- **조사 오류 수정(1개)**: `promptNotices.desktopCommands.configFooter`의 `` `hermes config edit`로 ``를 한국어 발음에 맞춰 `` `hermes config edit`으로 ``로 고쳤습니다.
+- **용어·말투·문장 부호·정확성 통일(11개)**:
+  - `settings.model.moaEnabled`: `사용` → `켜짐` (다른 켜짐/꺼짐 스위치 라벨과 통일)
+  - `assistant.mcpSetup.reloadFailed`: `다음 대화에 적용됩니다.` → `새 대화부터 적용됩니다.`
+  - `statusStack.goalBlocked`: `목표 진행 불가` → `목표 차단됨` (다른 `statusStack.goal*` 상태 표시와 맞춤)
+  - 단독 한 문장 알림·오류 5개(`settings.appearance.pet.turnOffFailed`, `turnOnFailed`, `commandCenter.pets.adoptFailed`, `commandCenter.gatewayRestartFailed`, `redesign.routines.deleted`)의 끝 마침표 제거
+  - `settings.backup.undoneHelp`: 원문(`The agents this transfer added to {0} are removed. Nothing else there changed.`)에 맞춰 실제 동작을 정확히 적음
+  - `settings.billing.state.autoRefill.distinctCardCaption`: `결제 카드를 맞추세요` → `결제 카드를 확인해 통일하세요`
+  - `composer.commandDescs./btw`: `곁가지 질문` → `보조 질문` (`updates.wait.kindSideQuestion`과 통일)
+- **긴 문장 분리 및 자연스러운 한국어 다듬기(25개, 용량 단위 포함 2개)**:
+  - 120~148자로 길게 이어지던 진단·디버그·음성 설명 5개(`commandCenter.maintenance.debugShareConfirmDesc`, `sendDiagnostics.privacyNotice`, `redesign.agentSettingsEditor.voiceModeDescription`, `settings.fieldDescriptions.voice.voiceChatMode`, `messaging.relayLink.managedNote`)의 괄호를 풀고 문장을 나눴으며, `음성 계층에`를 `음성에`로 다듬었습니다.
+  - `~하기 위해`·`~에 대해`·`~을 통해` 등 번역투 17개(`updates.applyStatus.restarting`, `remoteDisplayBanner.message`, `settings.uninstallSection.chooseHowMuch`, `connectorsPage.vocabulary.hintReadOnly.long`, `assistant.approval.*`, `assistant.clarify.sendFailed`, `assistant.mcpSetup.sendFailed`, `profiles.soulPlaceholder`, `redesign.routines.externalSchedulerHint`, `settings.gateway.webAccess.runningPublic`, `notifications.voice.microphoneNeedsHttps`, `settings.connections.kindRemoteDesc`, `preview.versionHistory.sandboxBody`)와 최근 추가 문구 4개(`assistant.approval.alreadyAnswered`, `permanentUnconfirmed`, `assistant.clarify.alreadyClosed`, `settings.gateway.webAccess.lanMoved`)를 간결하고 자연스럽게 다듬었습니다.
+
+**확인한 것**
+
+- `node --test`(58개 모두 통과, 새 줄 바꿈 규칙 단위 테스트 포함), `node tools/check.mjs`(`v1.1.2` 및 `0ed9bc2` 누락 0건), `node tools/nbsp.mjs --check`, `node tools/invisible.mjs --check`, `node tools/new-strings.mjs compare`(처리할 문구 없음), `node tools/upstream.mjs`(`Other values` 0/0, 슬래시 명령 누락 0/55, `wrong` 0/0), `hermes plugins validate .`(보안 검사 `safe`)를 모두 통과했습니다.
+
+**확인하지 못한 것**
+
+- 수정한 조건부 문구와 다음 버전(`0ed9bc2`) 문구는 이번에 별도로 화면에 띄워 보지 않고 원문·화면 코드·언어 등록 코드·자동 검사로 확인했습니다.
+- Mac과 Linux에서는 실행해 보지 않았습니다.
+
 ## 0.4.24 (2026-12-29)
 
 Hermes 1.1.2에 맞추고 정식 버전의 새 문구 34개와 다음 Hermes 버전(`0ed9bc2`)의 새 문구 55개(번역 파일 54개, 스크립트 1개)를 번역했습니다. 영어 원문이 바뀐 문구 5개도 다시 검토해 3개를 고쳤습니다. 번역과 검수는 AI(Gemini Neon High)로 했습니다.
