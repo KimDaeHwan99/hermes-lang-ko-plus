@@ -743,6 +743,12 @@ const translations = {
     toggleToolset: (label, enabled) => `${label} 도구 모음 ${enabled ? '켜기' : '끄기'}`
   },
   statusStack: {
+    coding: {
+      revertAllCount: (count, newFolders) =>
+        newFolders > 0
+          ? `새 폴더 ${newFolders}개와 그 안의 모든 내용을 포함해 변경 사항 ${count ?? 0}개를 버립니다.`
+          : `변경 사항 ${count ?? 0}개를 버립니다.`
+    },
     control: {
       gateLastExit: code => (code === null ? '대기 중' : `종료 코드: ${code}`),
       heartbeatNext: time => `다음 실행까지 ${koreanTime(time)}`,

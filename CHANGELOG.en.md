@@ -4,6 +4,36 @@ Changes to hermes-lang-ko-plus by version, newest first. Installation and usage 
 
 한국어: [CHANGELOG.md](CHANGELOG.md)
 
+## 0.4.24 (2026-12-29)
+
+Matched to Hermes 1.1.2: translated 34 new strings from v1.1.2 and 55 new strings from the next Hermes version (`0ed9bc2`; 54 in YAML, 1 in `desktop/plugin.js`), and reviewed 5 strings whose English changed (updating 3). Translation and review were done with AI (Gemini Neon High).
+
+**Changed**
+
+- **Hermes 1.1.2 new strings (34) and reworded strings reviewed (2)**:
+  - File version history dialog (`preview.versionHistory.*`, 32): compare, restore, conflict, unsaved, sandbox, unsupported, and checkpoints-off notices. `disabledBody` gives the real navigation path: `에이전트 설정 → 실행 전에 묻기 → 체크포인트(기존 인터페이스: 설정 → 안전 → 체크포인트)`.
+  - Remote gateway sign-in switch buttons (2): `settings.gateway.signInInstead` (`대신 로그인하기`) and `settings.gateway.useTokenInstead` (`대신 세션 토큰 사용`).
+  - Reviewed `fileMenu.revealExplorer` and `fileMenu.revealFinder` (`Reveal in …` → `Show in …`); existing Korean (`파일 탐색기에서 보기`, `Finder에서 보기`) already matches and stays as-is.
+- **Next Hermes version (`0ed9bc2`) new strings (55: 54 YAML, 1 script)**:
+  - `desktop/plugin.js` (1): added `statusStack.coding.revertAllCount` as a function to branch properly when `newFolders > 0`.
+  - YAML (54): subagent steer/stop/unconfirmed notices (`agents.*`), approval/clarify closed notices (`assistant.approval.*`, `assistant.clarify.*`), missing AI provider error (`assistant.thread.errorProviderMissing.*`), blocked tool action (`assistant.tool.actions.blocked`), remote machine signed-out/updating (`boot.errors.*`, `redesign.machineVersions.*`, `settings.connections.updateSkippedRunningWork`), preparing plugins placeholder & unsaved queue warning (`composer.*`), remote machine onboarding (`onboarding.runOnMachine`), preview draft discard dialog (`previewDraft.*`), hidden rare settings note (`redesign.rareFields.*`), routine failure dismiss (`redesign.routines.actions.*`), live voice engine & billing descriptions (`redesign.voiceKinds.*`), web-access LAN address moved warning (`settings.gateway.webAccess.lanMoved*`), MCP keep sign-in / signed-out (`settings.mcp.*`), sign-in check failed (`settings.providers.signInCheckFailed`), chat pin/unpin failed (`sidebar.row.*`), review list truncation / turn diff / repo switcher / new-folder revert confirm (`statusStack.coding.*`), subagent roster delay (`statusStack.rosterDelayed`), and update-wait work kinds / Windows app update notice (`updates.wait.*`).
+- **Next Hermes version (`0ed9bc2`) reworded strings updated (3)**:
+  - `commandCenter.sectionEntries.usage.detail`: `토큰, 비용 및 스킬 활동` → `토큰 및 스킬 활동`
+  - `connectorsPage.card.reason.serverError`: `서버가 연결을 거부했습니다.` → `Hermes가 이 서버에 연결하지 못했습니다.`
+  - `inbox.emptyDesc`: removed `이 에이전트의` to match `routines` instead of `this agent's routines`.
+
+**Checked**
+
+- Opened Hermes 1.1.2's web interface (`hermes webapp`) in a test `HERMES_HOME` on Windows 11: verified Korean UI load, Desktop half toggle (`한국어 언어 팩 (hermes-lang-ko-plus)`) turned on, Settings home sections, `에이전트 → Hermes → 실행 전에 묻기 → 설정 더 보기 → 안전 및 승인 → 체크포인트` / `파일 체크포인트` / `체크포인트 한도`, and 0 browser console errors.
+- Checked UI source code for all new/changed keys plus the 4 recurring upstream checks (`gateway-connections-store.ts`, menu navigation files, `type.css`, built-in plugins i18n — `plugins.*` count 0, `plugin-i18n.ts` unchanged).
+- All checks passed: `node --test`, `node tools/check.mjs` (0 missing against both `v1.1.2` and `0ed9bc2`), `node tools/nbsp.mjs --check`, `node tools/invisible.mjs --check`, `node tools/new-strings.mjs compare` (nothing left), `node tools/upstream.mjs` (`Other values` 0, slash commands 0/55 missing, `wrong` 0 — 7,854 registered in `1.1.2`, 7,904 in `0ed9bc2`), and `hermes plugins validate .` (`safe`).
+
+**Not checked**
+
+- The file version history dialog, file-tree explorer menu, remote sign-in toggle buttons, and the 55 new / 3 changed strings of the next version (`0ed9bc2`) were verified in code and through the language registry rather than rendered on screen.
+- The next Hermes version may still change before release.
+- Not tested on macOS or Linux.
+
 ## 0.4.23 (2026-12-27)
 
 Unified 6 status labels that used `~안 됨` beside `설정되지 않음` on the same screens to `~되지 않음`, and aligned spacing in 1 MCP token cost label. The review and corrections were done with AI (Gemini Neon High).

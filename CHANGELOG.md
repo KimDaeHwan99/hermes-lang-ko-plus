@@ -4,6 +4,36 @@ hermes-lang-ko-plus의 버전별 변경 기록입니다. 최신 버전이 맨 �
 
 English: [CHANGELOG.en.md](CHANGELOG.en.md)
 
+## 0.4.24 (2026-12-29)
+
+Hermes 1.1.2에 맞추고 정식 버전의 새 문구 34개와 다음 Hermes 버전(`0ed9bc2`)의 새 문구 55개(번역 파일 54개, 스크립트 1개)를 번역했습니다. 영어 원문이 바뀐 문구 5개도 다시 검토해 3개를 고쳤습니다. 번역과 검수는 AI(Gemini Neon High)로 했습니다.
+
+**바뀐 것**
+
+- **Hermes 1.1.2 새 문구 34개와 원문 변경 2개 검토**:
+  - 파일 버전 기록 창(`preview.versionHistory.*`, 32개): 비교·복원·충돌·미저장·샌드박스·미지원·체크포인트 꺼짐 안내를 추가했습니다. 체크포인트 꺼짐 안내(`disabledBody`)는 실제 화면 경로에 맞춰 `에이전트 설정 → 실행 전에 묻기 → 체크포인트(기존 인터페이스: 설정 → 안전 → 체크포인트)`로 적었습니다.
+  - 원격 연결 로그인 전환 버튼 2개(`settings.gateway.signInInstead`, `useTokenInstead`): `대신 로그인하기`, `대신 세션 토큰 사용`.
+  - 원문 변경 2개(`fileMenu.revealExplorer`, `fileMenu.revealFinder`): `Reveal in …` → `Show in …` 변경을 검토했으며, 기존 한국어(`파일 탐색기에서 보기`, `Finder에서 보기`)가 이미 정확해 유지했습니다.
+- **다음 Hermes 버전(`0ed9bc2`) 새 문구 55개(번역 파일 54개, 스크립트 1개)**:
+  - `desktop/plugin.js`(1개): `statusStack.coding.revertAllCount`를 함수로 추가해 새 폴더 포함 여부에 따라 `새 폴더 {newFolders}개와 그 안의 모든 내용을 포함해 변경 사항 {count}개를 버립니다.` / `변경 사항 {count}개를 버립니다.`로 분기합니다.
+  - 번역 파일(54개): 하위 에이전트 제어·지시/중지 불가 안내(`agents.*`), 승인·추가 질문 닫힘 안내(`assistant.approval.*`, `assistant.clarify.*`), 제공업체 미연결 오류(`assistant.thread.errorProviderMissing.*`), 도구 차단 상태(`assistant.tool.actions.blocked`), 원격 컴퓨터 로그아웃·업데이트(`boot.errors.*`, `redesign.machineVersions.*`, `settings.connections.updateSkippedRunningWork`), 플러그인 준비 중 입력창 안내·대기열 미저장 경고(`composer.*`), 원격 컴퓨터 실행 안내(`onboarding.runOnMachine`), 미리보기 초안 버리기 창(`previewDraft.*`), 숨겨진 설정 표시(`redesign.rareFields.*`), 루틴 실패 닫기(`redesign.routines.actions.*`), 실시간 음성 엔진·과금 안내(`redesign.voiceKinds.*`), 웹 접속 LAN 주소 변경 안내(`settings.gateway.webAccess.lanMoved*`), MCP 로그인 유지·로그아웃(`settings.mcp.*`), 로그인 확인 실패(`settings.providers.signInCheckFailed`), 대화 고정·해제 실패(`sidebar.row.*`), 작업 트리 목록 축약·응답 변경 내용·저장소 전환·새 폴더 되돌리기(`statusStack.coding.*`), 하위 에이전트 업데이트 지연(`statusStack.rosterDelayed`), 업데이트 대기 작업 종류·Windows 앱 업데이트 안내(`updates.wait.*`).
+- **다음 Hermes 버전(`0ed9bc2`) 원문 변경 3개 수정**:
+  - `commandCenter.sectionEntries.usage.detail`: `토큰, 비용 및 스킬 활동` → `토큰 및 스킬 활동`
+  - `connectorsPage.card.reason.serverError`: `서버가 연결을 거부했습니다.` → `Hermes가 이 서버에 연결하지 못했습니다.`
+  - `inbox.emptyDesc`: `수신함에는 이 에이전트의 루틴이 보낸 결과가 표시됩니다.` → `수신함에는 루틴이 보낸 결과가 표시됩니다.`(이하 동일)
+
+**확인한 것**
+
+- Windows 11의 시험용 `HERMES_HOME`에서 Hermes 1.1.2 웹 화면(`hermes webapp`, 내장 브라우저)을 열어 한국어 UI 로드, `앱에서 실행` 데스크톱 스위치(`한국어 언어 팩 (hermes-lang-ko-plus)`) 활성화, 설정 홈 5개 섹션, `에이전트 → Hermes → 실행 전에 묻기 → 설정 더 보기 → 안전 및 승인 → 체크포인트`·`파일 체크포인트`·`체크포인트 한도` 표시와 콘솔 오류 0건을 직접 확인했습니다.
+- Hermes 1.1.2 및 개발 코드(`0ed9bc2`)의 실제 화면 코드와 대조해 사용 위치·인수·경로를 확인했고, 암호화 안내(`gateway-connections-store.ts`), 메뉴 구성 파일, 글꼴 토큰(`type.css`), 내장 플러그인 번역 개방 여부(`plugins.*` 0개, `plugin-i18n.ts` 변경 없음)도 모두 점검했습니다.
+- `node --test`(전체 통과), `node tools/check.mjs`(v1.1.2 및 `0ed9bc2` 누락 0건), `node tools/nbsp.mjs --check`, `node tools/invisible.mjs --check`, `node tools/new-strings.mjs compare`(처리할 문구 없음), `node tools/upstream.mjs`(`Other values` 0, 슬래시 명령 누락 0/55, `wrong` 0 — 1.1.2에서 7,854개, `0ed9bc2`에서 7,904개 등록), `hermes plugins validate .`(보안 검사 `safe`)를 모두 통과했습니다.
+
+**확인하지 못한 것**
+
+- 파일 버전 기록 창(`버전 기록`), 파일 탐색기 컨텍스트 메뉴(`파일 탐색기에서 보기`), 원격 로그인 전환 버튼(`대신 로그인하기`, `대신 세션 토큰 사용`) 및 다음 버전(`0ed9bc2`)의 조건부 새 문구 55개·변경 문구 3개는 실제 화면에 띄워 보지 못하고 코드와 언어 등록 코드·자동 검사로 확인했습니다.
+- 다음 버전이 정식으로 나오기 전에 문구나 화면이 또 바뀔 수 있습니다.
+- Mac과 Linux에서는 실행해 보지 않았습니다.
+
 ## 0.4.23 (2026-12-27)
 
 같은 화면에서 `설정되지 않음`과 섞여 보이던 `~안 됨` 상태 표시 6개를 `~되지 않음`으로 통일하고, MCP 토큰 비용 표기 1개의 띄어쓰기를 다른 토큰 문구와 맞췄습니다. 검수와 수정은 AI(Gemini Neon High)로 했습니다.

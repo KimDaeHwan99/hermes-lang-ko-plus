@@ -259,6 +259,11 @@ test('Desktop half: branches follow the English conditions', () => {
   assert.ok(said('connectorsPage.tools.conflictBody')(2, 0).includes('도구 2개를 껐습니다'));
   assert.ok(said('settings.plugins.installModal.serverNotConnected')('s', '').endsWith('않았습니다.'));
   assert.ok(said('settings.plugins.installModal.serverNotConnected')('s', 'x').endsWith('않았습니다: x'));
+  assert.equal(said('statusStack.coding.revertAllCount')(3, 0), '변경 사항 3개를 버립니다.');
+  assert.equal(
+    said('statusStack.coding.revertAllCount')(5, 2),
+    '새 폴더 2개와 그 안의 모든 내용을 포함해 변경 사항 5개를 버립니다.'
+  );
 });
 
 test('Desktop half: a name that arrives at run time needs no particle choice', () => {
